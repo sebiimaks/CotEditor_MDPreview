@@ -55,7 +55,6 @@ struct CommandBarView: View {
     @State private var position = ScrollPosition(edge: .top)
     @State private var selection: ActionCommand.ID?
     @FocusState private var focus: ActionCommand.ID?
-    @AccessibilityFocusState private var accessibilityFocus: ActionCommand.ID?
     
     
     var body: some View {
@@ -64,7 +63,7 @@ struct CommandBarView: View {
             HStack(alignment: .firstTextBaseline) {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(.secondary)
-                WindowDraggableTextField(String(localized: "Quick Actions", table: "CommandBar"), text: $model.input)
+                WindowDraggableTextField(.init("Quick Actions", table: "CommandBar"), text: $model.input)
                     .onSubmit(self.perform)
                     .fontWeight(.light)
                     .textFieldStyle(.plain)
@@ -83,7 +82,6 @@ struct CommandBarView: View {
                                 .focused($focus, equals: candidate.id)
                                 .id(candidate.id)
                                 .accessibilityElement(children: .combine)
-                                .accessibilityFocused($accessibilityFocus, equals: candidate.id)
                                 .accessibilityAddTraits(.isButton)
                                 .accessibilityAction {
                                     self.selection = candidate.id
@@ -147,7 +145,14 @@ struct CommandBarView: View {
         
         self.selection = candidate.id
         self.focus = candidate.id
-        self.accessibilityFocus = candidate.id
+        
+        // announce the command instead of moving the VoiceOver cursor to keep it in the search field
+        // -> Use the priority key as VoiceOver ignores the `accessibilitySpeechAnnouncementPriority` attribute (2026-12, macOS 27).
+        NSAccessibility.post(element: NSApplication.shared, notification: .announcementRequested, userInfo: [
+            .announcement: NSAttributedString(candidate.accessibilityLabel),
+            .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ])
+        
         return true
     }
     
@@ -181,7 +186,7 @@ private struct ActionCommandView: View {
         HStack {
             Image(systemName: self.command.kind.systemImage)
                 .resizable()
-                .aspectRatio(contentMode: .fit)
+                .scaledToFit()
                 .font(.system(size: 23))
                 .fontWeight(.light)
                 .foregroundStyle(self.isSelected ? .primary : .secondary)
@@ -232,7 +237,7 @@ private struct ActionCommandView: View {
         .padding(.horizontal, 10)
         .contentShape(.rect)  // for clicking
         .foregroundStyle(self.isSelected ? Color.selectedMenuItemText : .primary)
-        .background(self.isSelected ? Color.accentColor : .clear, in: .rect(cornerRadius: 6))
+        .background(self.isSelected ? Color.accentColor : .clear, in: .rect(cornerRadius: 7))
     }
     
     
@@ -254,7 +259,7 @@ private struct ActionCommandView: View {
     ///   - ranges: The ranges for the given `string` to highlight.
     ///   - font: The base font.
     /// - Returns: An attributed string.
-    private func attributed(_ string: String, in ranges: [Range<String.Index>], font: Font) -> sending AttributedString {
+    private func attributed(_ string: String, in ranges: [Range<String.Index>], font: Font) -> AttributedString {
         
         let attributed = AttributedString(string)
         
@@ -264,6 +269,23 @@ private struct ActionCommandView: View {
                 string[range].font = font.weight(.bold)
                 string[range].foregroundColor = self.isSelected ? Color.selectedMenuItemText : nil
             }
+    }
+}
+
+
+private extension CommandBarView.Candidate {
+    
+    /// The description of the command for assistive technologies, such as VoiceOver, in the same order as the row reads.
+    var accessibilityLabel: AttributedString {
+        
+        let strings = [String(localized: self.command.kind.label)] + self.matches.map(\.string) + self.command.paths
+        var label = AttributedString(strings.joined(separator: ", "))
+        
+        if let shortcut = self.command.shortcut {
+            label += AttributedString(", ") + shortcut.accessibilityLabel
+        }
+        
+        return label
     }
 }
 
@@ -282,8 +304,14 @@ private extension ActionCommand.Kind {
     var label: LocalizedStringResource {
         
         switch self {
-            case .command: .init("Command", table: "CommandBar", comment: "command type")
-            case .script: .init("Script", table: "CommandBar", comment: "command type")
+            case .command:
+                .init("ActionCommand.Kind.command.label",
+                      defaultValue: "Command",
+                      table: "CommandBar", comment: "noun; command type")
+            case .script:
+                .init("ActionCommand.Kind.script.label",
+                      defaultValue: "Script",
+                      table: "CommandBar", comment: "noun; command type")
         }
     }
 }
@@ -340,7 +368,7 @@ private extension Color {
               score: 0),
     ]
     
-    return CommandBarView(model: .init(), candidates: candidates)
+    CommandBarView(model: .init(), candidates: candidates)
 }
 
 

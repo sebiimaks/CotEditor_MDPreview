@@ -55,7 +55,7 @@ import TextFind
         self.defaults = defaults
         
         // observe application activation to sync find string with other apps
-        self.applicationActivationObservationTask = Task {
+        self.applicationActivationObservationTask = Task.immediate {
             for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification).map(\.name) {
                 guard let findString = NSPasteboard(name: .find).string(forType: .string) else { continue }
                 self.findString = findString
@@ -152,6 +152,10 @@ import TextFind
     private func shareFindString() {
         
         let pasteboard = NSPasteboard(name: .find)
+        
+        // keep the contents other apps set for the same string
+        guard pasteboard.string(forType: .string)?.compare(self.findString, options: .literal) != .orderedSame else { return }
+        
         pasteboard.clearContents()
         pasteboard.setString(self.findString, forType: .string)
     }

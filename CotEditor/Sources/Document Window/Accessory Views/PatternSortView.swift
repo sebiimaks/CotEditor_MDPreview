@@ -52,7 +52,7 @@ struct PatternSortView: View {
     @State private var regularExpressionSortPattern = RegularExpressionSortPattern()
     @State private var options = SortOptions()
     
-    @State private var attributedSampleLine: AttributedString
+    @State private var highlightRange: Range<String.Index>?
     @State private var error: SortPatternError?
     
     
@@ -69,8 +69,6 @@ struct PatternSortView: View {
         self.sampleLine = sampleLine
         self.sampleFontName = sampleFontName
         self.completionHandler = completionHandler
-        
-        self.attributedSampleLine = AttributedString(sampleLine)
     }
     
     
@@ -78,14 +76,10 @@ struct PatternSortView: View {
         
         VStack(alignment: .leading) {
             Section(.init("Sample:", table: "PatternSort")) {
-                GroupBox {
-                    Text(self.attributedSampleLine)
-                        .font(.custom(self.sampleFontName ?? "", size: 0))
-                        .truncationMode(.tail)
-                        .lineLimit(1)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .help(.init("Sample line to check which part of a line will be used for sorting.", table: "PatternSort", comment: "tooltip"))
-                }.padding(.bottom)
+                SampleLineView(line: self.sampleLine, highlightRange: self.highlightRange)
+                    .font(.custom(self.sampleFontName ?? "", size: 0))
+                    .help(.init("Sample line to check which part of a line will be used for sorting.", table: "PatternSort", comment: "tooltip"))
+                    .padding(.bottom)
             }
             
             Grid(alignment: .leadingFirstTextBaseline, verticalSpacing: 14) {
@@ -125,15 +119,15 @@ struct PatternSortView: View {
                     Text("Sort option:", tableName: "PatternSort")
                     
                     VStack(alignment: .leading) {
-                        Toggle(.init("Ignore case", table: "PatternSort"),
+                        Toggle(.init("Ignore case", table: "PatternSort", comment: "verb; checkbox"),
                                isOn: $options.ignoresCase)
-                        Toggle(.init("Respect language rules", table: "PatternSort"),
+                        Toggle(.init("Respect language rules", table: "PatternSort", comment: "verb; checkbox"),
                                isOn: $options.isLocalized)
-                        Toggle(.init("Treat numbers as numeric values", table: "PatternSort"),
+                        Toggle(.init("Treat numbers as numeric values", table: "PatternSort", comment: "verb; checkbox"),
                                isOn: $options.numeric)
-                        Toggle(.init("Keep the first line at the top", table: "PatternSort"),
+                        Toggle(.init("Keep the first line at the top", table: "PatternSort", comment: "verb; checkbox"),
                                isOn: $options.keepsFirstLine)
-                        Toggle(.init("In descending order", table: "PatternSort"),
+                        Toggle(.init("In descending order", table: "PatternSort", comment: "checkbox"),
                                isOn: $options.descending)
                     }
                 }
@@ -141,7 +135,8 @@ struct PatternSortView: View {
                 .accessibilityElement(children: .contain)
             }
             
-            SubmitButtonGroup(.init("Sort", table: "PatternSort", comment: "button label"), helpAnchor: "howto_pattern_sort", action: self.submit) .disabled(self.error != nil)
+            SubmitButtonGroup(.init("Sort", table: "PatternSort", comment: "verb; button"), helpAnchor: "howto_pattern_sort", action: self.submit)
+                .disabled(self.error != nil)
                 .padding(.top)
         }
         .onAppear {
@@ -160,7 +155,10 @@ struct PatternSortView: View {
         switch self.sortKey {
             case .entire: return EntireLineSortPattern()
             case .column: return self.columnSortPattern
-            case .regularExpression: return self.regularExpressionSortPattern
+            case .regularExpression:
+                var pattern = self.regularExpressionSortPattern
+                pattern.group = pattern.group.clamped(to: 0...pattern.numberOfCaptureGroups)
+                return pattern
         }
     }
     
@@ -184,24 +182,17 @@ struct PatternSortView: View {
     /// Validates the current sort pattern and applies the result to the view.
     ///
     /// - Returns: Whether the sort pattern is valid.
-    @discardableResult
-    private func validate() -> Bool {
-        
-        self.attributedSampleLine.backgroundColor = nil
+    @discardableResult private func validate() -> Bool {
         
         do {
             try self.sortPattern.validate()
         } catch {
+            self.highlightRange = nil
             self.error = error
             return false
         }
         self.error = nil
-        
-        if let range = self.sortPattern.range(for: self.sampleLine),
-           let attrRange = Range<AttributedString.Index>(range, in: self.attributedSampleLine)
-        {
-            self.attributedSampleLine[attrRange].backgroundColor = .accentColor.opacity(0.3)
-        }
+        self.highlightRange = self.sortPattern.range(for: self.sampleLine)
         
         return true
     }
@@ -245,13 +236,13 @@ struct RegularExpressionSortPatternView: View {
                 Text("Pattern:", tableName: "PatternSort")
                     .accessibilityLabeledPair(role: .label, id: "pattern", in: self.accessibility)
                 VStack(alignment: .leading, spacing: 6) {
-                    RegexTextField(text: $pattern.searchPattern, prompt: String(localized: "Regular Expression", table: "PatternSort", comment: "placeholder for regular expression pattern field"))
+                    RegexTextField(text: $pattern.searchPattern, prompt: String(localized: "Regular Expression", table: "PatternSort", comment: "noun; placeholder"))
                         .leadingInset(18)
                         .overlay(alignment: .leadingLastTextBaseline) {
                             Menu {
                                 let patterns = UserDefaults.standard[.regexPatternSortHistory]
                                 
-                                Section(.init("Recents", table: "PatternSort", comment: "menu header")) {
+                                Section(.init("Recents", table: "PatternSort", comment: "menu item header")) {
                                     ForEach(patterns, id: \.self) { pattern in
                                         Button(pattern) {
                                             self.pattern.searchPattern = pattern
@@ -260,7 +251,7 @@ struct RegularExpressionSortPatternView: View {
                                 }
                                 
                                 if !patterns.isEmpty {
-                                    Button(.init("Clear Recents", table: "PatternSort"), role: .destructive, action: self.clearRecents)
+                                    Button(.init("Clear Recents", table: "PatternSort", comment: "verb; menu item"), role: .destructive, action: self.clearRecents)
                                 }
                             } label: {
                                 EmptyView()
@@ -295,10 +286,10 @@ struct RegularExpressionSortPatternView: View {
         }
         
         HStack(alignment: .firstTextBaseline) {
-            Toggle(.init("Use captured group:", table: "PatternSort"), isOn: $pattern.usesCaptureGroup)
+            Toggle(.init("Use capture group:", table: "PatternSort"), isOn: $pattern.usesCaptureGroup)
             StepperNumberField(value: $pattern.group, default: 1, in: 0...self.pattern.numberOfCaptureGroups)
                 .disabled(!self.pattern.usesCaptureGroup)
-                .accessibilityLabel(.init("Use captured group:", table: "PatternSort"))
+                .accessibilityLabel(.init("Use capture group:", table: "PatternSort"))
         }
     }
     
@@ -341,11 +332,11 @@ extension SortPatternError: @retroactive LocalizedError {
             case .emptyPattern:
                 String(localized: "Empty pattern",
                        table: "PatternSort",
-                       comment: "error message (“pattern” is a regular expression pattern)")
+                       comment: "error message; “pattern” is a regular expression pattern")
             case .invalidRegularExpressionPattern:
                 String(localized: "Invalid pattern",
                        table: "PatternSort",
-                       comment: "error message (“pattern” is a regular expression pattern)")
+                       comment: "error message; “pattern” is a regular expression pattern")
         }
     }
     

@@ -25,10 +25,10 @@
 //
 
 import AppKit
-import Combine
 import Defaults
 import Invisible
 import LineEnding
+import Shortcut
 import SyntaxFormat
 import StringUtils
 import TextEditing
@@ -85,7 +85,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     // MARK: Public Properties
     
     var lineEnding: LineEnding = .lf
-    var defaultFontType: FontType = .standard
     
     var theme: Theme?  { didSet { self.applyTheme() } }
     
@@ -107,15 +106,15 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     var syntaxCompletionWords: [Syntax.CompletionWord] = []
     var completionWordTypes: CompletionWordTypes = []
     
-    var showsPageGuide = false  { didSet { self.setNeedsDisplay(self.frame, avoidAdditionalLayout: true) } }
-    var pageGuideColumn: Int = 80  { didSet { self.setNeedsDisplay(self.frame, avoidAdditionalLayout: true)} }
+    var showsPageGuide = false  { didSet { self.setNeedsDisplay(self.bounds, avoidAdditionalLayout: true) } }
+    var pageGuideColumn: Int = 80  { didSet { self.setNeedsDisplay(self.bounds, avoidAdditionalLayout: true)} }
     var overscrollRate: Double = 0  { didSet { self.invalidateOverscrollRate() } }
     
     var highlightsBraces = false
     var highlightsSelectionInstance = false  { didSet { self.invalidateInstanceHighlights() } }
     var selectionInstanceHighlightDelay: Double = 0.5  // seconds
     
-    var highlightsCurrentLines = false  { didSet { self.setNeedsDisplay(self.frame, avoidAdditionalLayout: true) } }
+    var highlightsCurrentLines = false  { didSet { self.setNeedsDisplay(self.bounds, avoidAdditionalLayout: true) } }
     var needsUpdateLineHighlight = true {
         
         didSet {
@@ -136,6 +135,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     var deferredMagnification: CGFloat = 0
     
     var customSurroundPair: Pair<String>?
+    var numberingRule: NumberingRule = .init()
     
     var accessibilityHelpProvider: (() -> String?)?
     
@@ -145,12 +145,11 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     private static let textContainerInset = NSSize(width: 4, height: 6)
     
     private let minimumNonContiguousLayoutLength = 5_000_000
+    private let maximumInitialContiguousLayoutLength = 200_000
     private let minimumAutomaticCompletionLength = 3
     private let automaticCompletionDelay: TimeInterval = 0.25
     
     private let textFinder = TextFinder()
-    
-    private var spaceWidth: Double = 0
     
     private var quotePairRules: [QuotePairRule] = []
     private var matchingSymbolPairs: [SymbolPair]  { SymbolPair.braces + self.quotePairRules.map(\.pair) }
@@ -173,9 +172,10 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.trimTrailingWhitespace(keepingEditingPoint: true)
     }
     
-    private var fontObservers: Set<AnyCancellable> = []
+    private var fontObservers: Set<DefaultsObservation> = []
     private var windowOpacityObserver: NSKeyValueObservation?
     private var keyStateObservers: [any NSObjectProtocol] = []
+    private var undoObserver: any NSObjectProtocol?
     
     
     // MARK: Lifecycle
@@ -204,6 +204,11 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         self.autoresizingMask = .width
         self.textContainerInset = Self.textContainerInset
         
+        layoutManager.allowsNonContiguousLayout = textStorage.length > self.maximumInitialContiguousLayoutLength
+        
+        layoutManager.tabWidth = self.tabWidth
+        textContainer.tabWidth = self.tabWidth
+        
         // set NSTextView behaviors
         self.allowsUndo = true
         self.isRichText = false
@@ -215,6 +220,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -273,8 +279,11 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     
     override var rangesForUserTextChange: [NSValue]? {
         
+        // -> Sorting is costly with a lot of selections, and this is invoked on every draw.
+        guard !self.insertionLocations.isEmpty else { return self.selectedRanges }
+        
         // use sub-insertion points also for multi-text editing
-        self.insertionRanges as [NSValue]
+        return self.insertionRanges as [NSValue]
     }
     
     
@@ -289,6 +298,21 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     override func accessibilityHelp() -> String? {
         
         self.accessibilityHelpProvider?() ?? super.accessibilityHelp()
+    }
+    
+    
+    override func accessibilityHitTest(_ point: NSPoint) -> Any? {
+        
+        // workaround the issue that NSTextView fixes the attributes and lists the links in the entire text to hit-test (2026-12, macOS 27)
+        let hitsLink = MainActor.assumeIsolated {
+            let range = self.accessibilityRange(for: point)
+            
+            return range.length > 0
+                && !self.isLargeDocument
+                && self.textStorage?.attribute(.link, at: range.location, effectiveRange: nil) != nil
+        }
+        
+        return hitsLink ? super.accessibilityHitTest(point) : self
     }
     
     
@@ -311,12 +335,20 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         guard super.resignFirstResponder() else { return false }
         
-        defer {
-            self.invalidateInsertionIndicatorDisplayMode()
-            self.invalidateAutomaticPeriodSubstitution()
-        }
+        // -> The receiver is still the first responder of the window at this point.
+        self.invalidateInsertionIndicatorDisplayMode(isResigning: true)
+        self.invalidateAutomaticPeriodSubstitution(isResigning: true)
         
         return true
+    }
+    
+    
+    override func viewWillMove(toWindow newWindow: NSWindow?) {
+        
+        super.viewWillMove(toWindow: newWindow)
+        
+        // -> `resignFirstResponder()` is not invoked when the focused view is removed from the window.
+        self.invalidateAutomaticPeriodSubstitution(isResigning: true)
     }
     
     
@@ -351,13 +383,25 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 NotificationCenter.default.addObserver(forName: NSWindow.didResignKeyNotification, object: window, queue: .main) { [unowned self] _ in
                     MainActor.assumeIsolated { [unowned self] in
                         self.invalidateInsertionIndicatorDisplayMode()
-                        self.invalidateAutomaticPeriodSubstitution()
+                        self.invalidateAutomaticPeriodSubstitution(isResigning: true)
                     }
                 },
             ]
+            
+            // observe text edits to correct the color of the text restored by undo/redo
+            self.undoObserver.map(NotificationCenter.default.removeObserver)
+            self.undoObserver = NotificationCenter.default.addObserver(forName: NSTextStorage.willProcessEditingNotification, object: self.textStorage, queue: .main) { [unowned self] _ in
+                MainActor.assumeIsolated { [unowned self] in
+                    if let undoManager = self.undoManager, undoManager.isUndoing || undoManager.isRedoing {
+                        self.normalizeTextColor()
+                    }
+                }
+            }
         } else {
             self.keyStateObservers.forEach(NotificationCenter.default.removeObserver)
             self.keyStateObservers.removeAll()
+            self.undoObserver.map(NotificationCenter.default.removeObserver)
+            self.undoObserver = nil
             self.windowOpacityObserver = nil
             self.instanceHighlightTask?.cancel()
             self.instanceHighlightTask = nil
@@ -379,6 +423,17 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         self.needsUpdateInsertionIndicators = true
         self.needsUpdateLineHighlight = true
+    }
+    
+    
+    override func resize(withOldSuperviewSize oldSize: NSSize) {
+        
+        super.resize(withOldSuperviewSize: oldSize)
+        
+        // update the overscroll amount also when only the visible area is resized, such as by splitting the editor
+        if !self.inLiveResize {
+            self.overscrollResizingDebouncer.schedule()
+        }
     }
     
     
@@ -437,6 +492,27 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         }
         
         self.isPerformingRectangularSelection = false
+    }
+    
+    
+    override func keyDown(with event: NSEvent) {
+        
+        let bindings = KeyBindingManager.shared.textKeyBindings
+        
+        guard
+            bindings.isCustomized,
+            !self.hasMarkedText(),
+            !self.isShowingCompletion
+        else { return super.keyDown(with: event) }
+        
+        switch bindings.action(for: event, layoutOrientation: self.layoutOrientation) {
+            case .perform(let command):
+                self.doCommand(by: command.action)
+            case .suppress:
+                break
+            case nil:
+                super.keyDown(with: event)
+        }
     }
     
     
@@ -525,17 +601,12 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         }
         
         // smart outdent with certain symbols
-        if self.isAutomaticIndentEnabled, replacementRange.isEmpty {
-            let levelToReduce = self.string.smartOutdentLevel(with: plainString, indentWidth: self.tabWidth, tokens: self.indentTokens, in: self.rangeForUserTextChange)
-            for _ in 0..<levelToReduce {
-                // select the whole space run for a single indent level beforehand
-                // -> Otherwise, `deleteBackward(_:)` deletes only a single character per level when the automatic tab expansion is disabled.
-                if let deletionRange = self.string.rangeForSoftTabDeletion(in: self.rangeForUserTextChange, tabWidth: self.tabWidth) {
-                    self.setSelectedRangesWithUndo(self.selectedRanges.map(\.rangeValue))
-                    self.selectedRange = deletionRange
-                }
-                self.deleteBackward(nil)
-            }
+        if self.isAutomaticIndentEnabled, replacementRange.isEmpty,
+           let deletionRange = self.string.rangeForSmartOutdent(with: plainString, indentWidth: self.tabWidth, tokens: self.indentTokens, in: self.rangeForUserTextChange)
+        {
+            self.setSelectedRangesWithUndo(self.selectedRanges.map(\.rangeValue))
+            self.selectedRange = deletionRange
+            self.deleteBackward(nil)
         }
         
         super.insertText(plainString, replacementRange: replacementRange)
@@ -620,7 +691,8 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
            self.rangeForUserTextChange.isEmpty,
            let lastCharacter = self.string.character(before: self.rangeForUserTextChange),
            let nextCharacter = self.string.character(after: self.rangeForUserTextChange),
-           self.matchingSymbolPairs.contains(where: { $0.begin == Character(lastCharacter) && $0.end == Character(nextCharacter) })
+           self.matchingSymbolPairs.contains(where: { $0.begin == Character(lastCharacter) && $0.end == Character(nextCharacter) }),
+           self.textStorage?.attribute(.autoBalancedClosingBracket, at: self.rangeForUserTextChange.location, effectiveRange: nil) as? Bool == true
         {
             self.setSelectedRangesWithUndo(self.selectedRanges.map(\.rangeValue))
             self.selectedRange = NSRange(location: self.rangeForUserTextChange.location - 1, length: 2)
@@ -759,7 +831,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         // send notification asynchronously
         // -> `self.selectedRange` may not be updated yet at this timing.
-        Task { @MainActor [weak self] in
+        Task { [weak self] in
             guard let self, self.rangesForUserTextChange ?? self.selectedRanges != currentRanges else { return }
             NotificationCenter.default.post(DidLiveChangeSelectionMessage(), subject: self)
         }
@@ -830,6 +902,20 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
+    override func smartInsert(beforeStringFor pasteString: String, replacing charRangeToReplace: NSRange) -> String? {
+        
+        // avoid adding a space after an additional word separator when replacing a part of a token, such as `bar` in `foo.bar`
+        if !charRangeToReplace.isEmpty,
+           !(self.string as NSString).rangeOfCharacter(from: Self.additionalWordSeparators, options: [.anchored, .backwards],
+                                                       range: NSRange(0..<charRangeToReplace.lowerBound)).isNotFound
+        {
+            return nil
+        }
+        
+        return super.smartInsert(beforeStringFor: pasteString, replacing: charRangeToReplace)
+    }
+    
+    
     override func menu(for event: NSEvent) -> NSMenu? {
         
         guard let menu = super.menu(for: event) else { return nil }
@@ -845,7 +931,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         // add "Copy as Rich Text" menu item
         let copyIndex = menu.indexOfItem(withTarget: nil, andAction: #selector(copy(_:)))
         if copyIndex >= 0 {  // -1 == not found
-            menu.insertItem(withTitle: String(localized: "Copy as Rich Text", table: "MainMenu"),
+            menu.insertItem(withTitle: String(localized: "Copy as Rich Text", table: "MainMenu", comment: "verb; menu item"),
                             action: #selector(copyWithStyle),
                             keyEquivalent: "",
                             at: copyIndex + 1)
@@ -854,38 +940,25 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         // add "Select All" menu item
         let pasteIndex = menu.indexOfItem(withTarget: nil, andAction: #selector(paste))
         if pasteIndex >= 0 {  // -1 == not found
-            menu.insertItem(withTitle: String(localized: "Select All", table: "MainMenu"),
+            menu.insertItem(withTitle: String(localized: "Select All", table: "MainMenu", comment: "verb; menu item"),
                             action: #selector(selectAll),
                             keyEquivalent: "",
                             at: pasteIndex + 1)
         }
         
         // add "Straighten Quotes" menu item in Substitutions submenu
-        for item in menu.items {
-            guard let submenu = item.submenu else { continue }
-            
+        for case let submenu in menu.items.compactMap(\.submenu) {
             let index = submenu.indexOfItem(withTarget: nil, andAction: Selector(("replaceQuotesInSelection:")))
             
             guard index >= 0 else { continue }  // -1 == not found
             
-            submenu.insertItem(withTitle: String(localized: "Straighten Quotes", table: "MainMenu"),
+            submenu.insertItem(withTitle: String(localized: "Straighten Quotes", table: "MainMenu", comment: "verb; menu item"),
                                action: #selector(straightenQuotesInSelection),
                                keyEquivalent: "",
                                at: index + 1)
         }
         
         return menu
-    }
-    
-    
-    override var typingAttributes: [NSAttributedString.Key: Any] {
-        
-        didSet {
-            // -> The font can differ from the specified text font while typing marked text.
-            guard self.hasMarkedText() != true else { return }
-            
-            (self.textContainer as? TextContainer)?.indentAttributes = typingAttributes
-        }
     }
     
     
@@ -904,8 +977,9 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 self.didChangeValue(for: \.font)
             }
             
-            self.spaceWidth = font.width(of: " ")
-            (self.textContainer as? TextContainer)?.spaceWidth = self.spaceWidth
+            (self.textContainer as? TextContainer)?.spaceWidth = font.width(of: " ")
+            
+            self.textStorage?.beginEditing()
             
             if let textStorage {
                 if font.isFixedPitch {
@@ -923,14 +997,16 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             (self.layoutManager as? LayoutManager)?.textFont = font
             
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
             
             // set to the super after updating textStorage attributes in `.invalidateDefaultParagraphStyle()`
             // to avoid the strange issue that letters change into undefined after specific characters.
             // Change the font in characters.md to reproduce this issue (2022-05, macOS 12)
             super.font = font
+            self.textStorage?.endEditing()
+            
             self.typingAttributes[.font] = font
+            
+            self.invalidateRestorableState()
         }
     }
     
@@ -982,11 +1058,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         super.draw(dirtyRect)
         
         // draw page guide
-        if self.showsPageGuide {
+        if self.showsPageGuide,
+           let textContainer = self.textContainer as? TextContainer,
+           let spaceWidth = textContainer.spaceWidth
+        {
             let column = CGFloat(self.pageGuideColumn)
             let inset = self.textContainerInset.width
-            let linePadding = self.textContainer?.lineFragmentPadding ?? 0
-            let x = self.spaceWidth * column + inset + linePadding + 2  // +2 px for an esthetic adjustment
+            let x = spaceWidth * column + inset + textContainer.lineFragmentPadding + 2  // +2 px for an esthetic adjustment
             let isRTL = (self.baseWritingDirection == .rightToLeft)
             
             let guideRect = NSRect(x: isRTL ? self.bounds.width - x : x,
@@ -1011,10 +1089,10 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         // scroll line by line if an arrow key is pressed
         // -> Perform only when the scroll target is nearby the visible area.
-        //    Otherwise, the scroll doesn't reach the bottom with command+down arrow
+        //    Otherwise, the scroll doesn't reach the bottom with command-Down Arrow
         //    in the noncontiguous layout mode. (2018-12, macOS 10.14)
         guard NSEvent.modifierFlags.contains(.numericPad),
-              range.upperBound < self.string.length,  // workaround for Command+Down arrow
+              range.upperBound < self.string.length,  // workaround for Command-Down Arrow
               let rect = self.boundingRect(for: range)
         else { return super.scrollRangeToVisible(range) }
         
@@ -1156,6 +1234,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                  #selector(duplicateLine),
                  #selector(deleteLine),
                  #selector(joinLines),
+                 #selector(insertNumbers),
                  #selector(trimTrailingWhitespace(_:)),
                  #selector(patternSort),
                  #selector(insertSnippet),
@@ -1183,13 +1262,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                             if menuItem.keyEquivalent == NSEvent.SpecialKey.rightArrow.string {
                                 menuItem.keyEquivalent = NSEvent.SpecialKey.upArrow.string
                             }
-                            menuItem.title = String(localized: "Select Column Up", table: "MainMenu")
+                            menuItem.title = String(localized: "Select Column Up", table: "MainMenu", comment: "verb; menu item")
                         case .vertical:
                             if menuItem.keyEquivalent == NSEvent.SpecialKey.upArrow.string {
                                 menuItem.keyEquivalent = NSEvent.SpecialKey.rightArrow.string
                             }
                             menuItem.title = String(localized: "Select Column Right", table: "MainMenu",
-                                                    comment: "vertical orientation version of the Select Column Up command")
+                                                    comment: "verb; menu item; vertical orientation version of the Select Column Up command")
                         @unknown default:
                             assertionFailure()
                     }
@@ -1203,13 +1282,13 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                             if menuItem.keyEquivalent == NSEvent.SpecialKey.leftArrow.string {
                                 menuItem.keyEquivalent = NSEvent.SpecialKey.downArrow.string
                             }
-                            menuItem.title = String(localized: "Select Column Down", table: "MainMenu")
+                            menuItem.title = String(localized: "Select Column Down", table: "MainMenu", comment: "verb; menu item")
                         case .vertical:
                             if menuItem.keyEquivalent == NSEvent.SpecialKey.downArrow.string {
                                 menuItem.keyEquivalent = NSEvent.SpecialKey.leftArrow.string
                             }
                             menuItem.title = String(localized: "Select Column Left", table: "MainMenu",
-                                                    comment: "vertical orientation version of the Select Column Down command")
+                                                    comment: "verb; menu item; vertical orientation version of the Select Column Down command")
                         @unknown default:
                             assertionFailure()
                     }
@@ -1229,9 +1308,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 return self.isEditable && !self.selectedRange.isEmpty
                 
             case #selector(toggleComment):
-                (item as? NSMenuItem)?.title = self.canUncomment(partly: false)
-                    ? String(localized: "Uncomment", table: "MainMenu")
-                    : String(localized: "Comment Out", table: "MainMenu")
                 return self.isEditable && (!self.commentDelimiters.inlines.isEmpty || !self.commentDelimiters.blocks.isEmpty)
             
             case #selector(commentOut):
@@ -1255,25 +1331,32 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     
     // MARK: Public Accessors
     
+    /// Whether the document is large enough to avoid processing the entire text during editing.
+    var isLargeDocument: Bool {
+        
+        self.string.length > self.minimumNonContiguousLayoutLength
+    }
+    
+    
     /// Tab width in number of spaces.
     var tabWidth: Int = 4 {
         
         didSet {
             tabWidth = max(1, tabWidth)
-            (self.layoutManager as? LayoutManager)?.tabWidth = tabWidth
             
             guard tabWidth != oldValue else { return }
             
+            (self.layoutManager as? LayoutManager)?.tabWidth = tabWidth
+            (self.textContainer as? TextContainer)?.tabWidth = tabWidth
+            
             self.invalidateRestorableState()
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
         }
     }
     
     
     /// The line height multiple.
-    var lineHeight: Double = 1.2 {
+    var lineHeight: Double = 1.3 {
         
         didSet {
             lineHeight = (lineHeight > 0) ? lineHeight : 1
@@ -1281,8 +1364,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             guard lineHeight != oldValue else { return }
             
             self.invalidateDefaultParagraphStyle()
-            self.needsUpdateLineHighlight = true
-            self.needsUpdateInsertionIndicators = true
         }
     }
     
@@ -1370,13 +1451,23 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     func setFont(type: FontType, defaults: UserDefaults = .standard) {
         
         self.fontObservers = [
-            defaults.publisher(for: .fontKey(for: type), initial: true)
-                .sink { [unowned self] _ in self.font = defaults.font(for: type) },
-            defaults.publisher(for: .ligature(for: type), initial: true)
-                .sink { [unowned self] in self.ligature = $0 ? .standard : .none },
-            defaults.publisher(for: .antialias(for: type), initial: true)
-                .sink { [unowned self] in self.usesAntialias = $0 },
+            defaults.observe(.fontKey(for: type), initial: true) { [unowned self] _ in
+                self.font = defaults.font(for: type)
+            },
+            defaults.observe(.ligature(for: type), initial: true) { [unowned self] in
+                self.ligature = $0 ? .standard : .none
+            },
+            defaults.observe(.antialias(for: type), initial: true) { [unowned self] in
+                self.usesAntialias = $0
+            },
         ]
+    }
+    
+    
+    /// Trims trailing whitespace immediately if the automatic trimming is scheduled.
+    func performScheduledWhitespaceTrimming() {
+        
+        self.trimTrailingWhitespaceTask.fire()
     }
     
     
@@ -1412,11 +1503,10 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         // set to paste board
         let pboard = NSPasteboard.general
         pboard.clearContents()
-        pboard.declareTypes([.rtf] + self.writablePasteboardTypes, owner: nil)
-        if pboard.canReadItem(withDataConformingToTypes: [NSPasteboard.PasteboardType.multipleTextSelection.rawValue]) {
+        pboard.writeObjects([pasteboardString])
+        if selections.count > 1 {
             pboard.setPropertyList(propertyList, forType: .multipleTextSelection)
         }
-        pboard.writeObjects([pasteboardString])
     }
     
     
@@ -1478,6 +1568,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         // -> Reduce the text color update as much as possible since it updates
         //    the color in the Color panel (2025-11, macOS 26.2)
         if self.textColor != theme.text.color {
+            self.textStorage?.beginEditing()
             self.textColor = theme.text.color
             
             // workaround for a TextKit issue where textColor update can leave
@@ -1485,6 +1576,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             if let font {
                 self.textStorage?.addAttribute(.font, value: font, range: self.string.nsRange)
             }
+            self.textStorage?.endEditing()
             
         } else if self.typingAttributes[.foregroundColor] as? NSColor != theme.text.color {
             // for case when the textView was created for sub split editor
@@ -1515,16 +1607,45 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     }
     
     
+    /// Updates the color of the text in the edited range of the text storage to the current theme color.
+    ///
+    /// The standard undo operation restores texts with the attributes attached at the time they were removed,
+    /// in which the text color can be outdated if the theme has changed since then.
+    ///
+    /// - Note: Call this method only while the text storage is processing editing.
+    private func normalizeTextColor() {
+        
+        guard
+            let textStorage = self.textStorage,
+            let textColor = self.theme?.text.color
+        else { return }
+        
+        assert(!textStorage.editedRange.isNotFound)
+        
+        textStorage.enumerateAttribute(.foregroundColor, in: textStorage.editedRange) { value, range, _ in
+            guard value as? NSColor != textColor else { return }
+            
+            textStorage.addAttribute(.foregroundColor, value: textColor, range: range)
+        }
+    }
+    
+    
     /// Updates the app-wide automatic period substitution behavior based on the receiver's `mode`.
     ///
     /// Workaround for that the view-specific API to customize this behavior is currently unavailable (2024-11, macOS 15, FB13669125).
-    private func invalidateAutomaticPeriodSubstitution() {
+    ///
+    /// - Parameters:
+    ///   - isResigning: Whether the receiver is losing the focus.
+    private func invalidateAutomaticPeriodSubstitution(isResigning: Bool = false) {
+        
+        // leave the behavior to the focused editor
+        guard self.window?.firstResponder == self else { return }
         
         let key = "NSAutomaticPeriodSubstitutionEnabled"
-        if self.window?.firstResponder == self {
-            UserDefaults.standard.set(self.isAutomaticPeriodSubstitutionEnabled, forKey: key)
-        } else {
+        if isResigning {
             UserDefaults.standard.removeObject(forKey: key)
+        } else if self.window?.isKeyWindow == true {
+            UserDefaults.standard.set(self.isAutomaticPeriodSubstitutionEnabled, forKey: key)
         }
     }
     
@@ -1533,6 +1654,9 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     private func invalidateDefaultParagraphStyle() {
         
         assert(Thread.isMainThread)
+        
+        // wait for the initial font to apply the line height and tab width together
+        guard let spaceWidth = (self.textContainer as? TextContainer)?.spaceWidth else { return }
         
         let paragraphStyle = (self.defaultParagraphStyle ?? .default).mutable
         
@@ -1543,27 +1667,27 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         paragraphStyle.lineHeightMultiple = self.lineHeight
         
         // calculate tab interval
-        if let font = self.font {
-            paragraphStyle.tabStops = []
-            paragraphStyle.defaultTabInterval = CGFloat(self.tabWidth) * font.width(of: " ")
-        }
+        paragraphStyle.tabStops = []
+        paragraphStyle.defaultTabInterval = CGFloat(self.tabWidth) * spaceWidth
         
         // update the paragraph style only when it actually changed
         // -> This condition is certainly met on the first time because the initial values of defaultParagraphStyle are zero. (2024-02, macOS 14)
         if paragraphStyle.lineHeightMultiple != self.defaultParagraphStyle?.lineHeightMultiple ||
            paragraphStyle.defaultTabInterval != self.defaultParagraphStyle?.defaultTabInterval
         {
+            (self.layoutManager as? LayoutManager)?.lineHeightMultiple = paragraphStyle.lineHeightMultiple
             self.defaultParagraphStyle = paragraphStyle
             self.typingAttributes[.paragraphStyle] = paragraphStyle
             self.textStorage?.addAttribute(.paragraphStyle, value: paragraphStyle, range: self.string.range)
-            (self.layoutManager as? LayoutManager)?.lineHeightMultiple = paragraphStyle.lineHeightMultiple
-            self.needsUpdateInsertionIndicators = true
         }
         
         // tell line height also to scroll view so that scroll view can scroll line by line
         if let lineHeight = (self.layoutManager as? LayoutManager)?.lineHeight {
             self.enclosingScrollView?.lineScroll = lineHeight
         }
+        
+        self.needsUpdateLineHighlight = true
+        self.needsUpdateInsertionIndicators = true
     }
     
     
@@ -1573,7 +1697,10 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         guard let layoutManager = self.layoutManager as? LayoutManager else { return }
         
         let visibleRect = self.visibleRect
-        let inset = self.overscrollRate * (visibleRect.height - layoutManager.lineHeight)
+        
+        // exclude the area behind the bars
+        let contentAreaRect = self.convert(NSRect(origin: .zero, size: self.contentAreaSize), from: self.enclosingScrollView?.contentView)
+        let inset = self.overscrollRate * (contentAreaRect.height - layoutManager.lineHeight)
         
         // halve inset since the input value will be added to both top and bottom
         let height = max((inset / 2).rounded(.down), Self.textContainerInset.height)
@@ -1606,9 +1733,7 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         
         // disable non-contiguous layout on vertical layout (2016-06, OS X 10.11 - macOS 26)
         // -> Otherwise by vertical layout, the view scrolls occasionally a bit on typing.
-        self.layoutManager?.allowsNonContiguousLayout = (self.layoutOrientation == .vertical)
-            ? false
-            : self.string.length > self.minimumNonContiguousLayoutLength
+        self.layoutManager?.allowsNonContiguousLayout = (self.layoutOrientation != .vertical) && self.isLargeDocument
     }
     
     
@@ -1624,7 +1749,9 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
     
     
     /// Highlights all instances of the selection.
-    private func highlightInstances() async throws {
+    ///
+    /// - Throws: `CancellationError`.
+    private func highlightInstances() async throws(CancellationError) {
         
         guard
             self.highlightsSelectionInstance,
@@ -1636,9 +1763,12 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
         else { return }
         
         let selectedRange = self.selectedRange
-        let ranges = try await Self.instanceRanges(in: self.string.immutable, at: selectedRange)
+        let ranges: [NSRange] = try await { @concurrent [string = self.string.immutable] () async throws(CancellationError) in
+            try string.instanceRangesOfWord(at: selectedRange)
+                .filter { $0 != selectedRange }
+        }()
         
-        try Task.checkCancellation()
+        guard !Task.isCancelled else { throw CancellationError() }
         
         guard
             self.highlightsSelectionInstance,
@@ -1647,10 +1777,9 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
             self.insertionLocations.isEmpty,
             self.selectedRanges.count == 1,
             let lower = ranges.first?.lowerBound,
-            let upper = ranges.last?.upperBound
+            let upper = ranges.last?.upperBound,
+            let layoutManager = self.layoutManager
         else { return }
-        
-        guard let layoutManager = self.layoutManager else { return }
         
         let color = self.textHighlightColor.withAlphaComponent(0.3)
         layoutManager.groupTemporaryAttributesUpdate(in: NSRange(lower..<upper)) {
@@ -1658,20 +1787,6 @@ final class EditorTextView: NSTextView, CurrentLineHighlighting, MultiCursorEdit
                 layoutManager.addTemporaryAttribute(.roundedBackgroundColor, value: color, forCharacterRange: range)
             }
         }
-    }
-    
-    
-    /// Finds the ranges of the instances of the word at the given range in the background.
-    ///
-    /// - Parameters:
-    ///   - string: The string to find in.
-    ///   - selectedRange: The range of the selected word.
-    /// - Returns: The found ranges excluding the selected range itself.
-    /// - Throws: `CancellationError`
-    @concurrent private static func instanceRanges(in string: String, at selectedRange: NSRange) async throws -> [NSRange] {
-        
-        try string.instanceRangesOfWord(at: selectedRange)
-            .filter { $0 != selectedRange }
     }
 }
 
@@ -1808,7 +1923,7 @@ extension EditorTextView {
             self.partialCompletionWord = (self.string as NSString).substring(with: charRange)
         }
         
-        // fix that underscore is treated as the right arrow key
+        // fix that underscore is treated as the Right Arrow key
         let movement = if flag,
                           let event = self.window?.currentEvent,
                           event.type == .keyDown,

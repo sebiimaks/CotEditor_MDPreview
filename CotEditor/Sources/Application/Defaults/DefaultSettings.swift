@@ -26,6 +26,7 @@
 
 import AppKit.NSFont
 import Defaults
+import RMate
 import StringUtils
 
 struct DefaultSettings {
@@ -38,6 +39,7 @@ struct DefaultSettings {
             .noDocumentOnLaunchOption: NoDocumentOnLaunchOption.untitledDocument.rawValue,
             .enablesAutosaveInPlace: true,
             .documentConflictOption: DocumentConflictOption.revert.rawValue,
+            .syncsSettings: true,
             .suppressesInconsistentLineEndingAlert: false,
             .checksUpdatesForBeta: false,
             
@@ -56,8 +58,9 @@ struct DefaultSettings {
             .pinsThemeAppearance: false,
             
             // Window
-            .windowTabbing: -1,  // = Respect System Setting
+            .windowTabbing: -1,  // = Use System Setting
             .showLineNumbers: true,
+            .showsGitChanges: true,
             .showInvisibles: false,
             .showInvisibleNewLine: true,
             .showInvisibleTab: true,
@@ -126,6 +129,12 @@ struct DefaultSettings {
                 FileDropItem(format: "url(\"<<<RELATIVE-PATH>>>\")",
                              scope: "CSS"),
             ].map(\.dictionary),
+            
+            // Integration
+            .enablesRemoteEditing: false,
+            .prefersEditorConfig: true,
+            .folderAccessBookmarks: [:],
+            .remoteEditingPort: RMateServer.defaultPort,
             
             // Donation
             .donationBadgeType: BadgeType.mug.rawValue,

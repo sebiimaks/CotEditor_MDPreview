@@ -25,7 +25,6 @@
 
 import AppKit
 import SwiftUI
-import Combine
 import ControlUI
 import Defaults
 
@@ -51,7 +50,7 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
     
     private var versionBrowserObservers: [any NSObjectProtocol] = []
     
-    private var defaultsObserver: AnyCancellable?
+    private var defaultsObserver: DefaultsObservation?
     
     
     // MARK: Split View Controller Methods
@@ -68,6 +67,7 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -103,11 +103,9 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         
         let contentViewController = ContentViewController(document: self.document)
         self.contentViewItem = NSSplitViewItem(viewController: contentViewController)
+        self.statusBarModel.splitState = self.documentViewController?.splitState
         let statusBarController = NSSplitViewItemAccessoryViewController()
-        statusBarController.view = NSHostingView(rootView: VStack(spacing: 0) {
-            Divider()
-            StatusBar(model: self.statusBarModel)
-        })
+        statusBarController.view = NSHostingView(rootView: StatusBar(model: self.statusBarModel))
         statusBarController.isHidden = !UserDefaults.standard[.showStatusBar]
         statusBarController.automaticallyAppliesContentInsets = false
         self.contentViewItem.addBottomAlignedAccessoryViewController(statusBarController)
@@ -126,6 +124,11 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         self.inspectorViewItem.isCollapsed = true
         self.inspectorViewItem.titlebarSeparatorStyle = .none
         self.addSplitViewItem(self.inspectorViewItem)
+        
+        // observe user defaults for status bar
+        self.defaultsObserver = UserDefaults.standard.observe(.showStatusBar) {
+            statusBarController.animator().isHidden = !$0
+        }
     }
     
     
@@ -133,20 +136,28 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         
         super.viewWillAppear()
         
-        // -> Set the `autosaveName` first after the view is placed in the window.
-        //    Otherwise, the last state won’t be applied (2025-07, macOS 26).
-        // -> Need to set *both* identifier and autosaveName to make autosaving work.
-        let autosaveName = (self.directoryDocument == nil) ? "WindowContentSplitView" : "DirectoryWindowContentSplitView"
-        self.splitView.identifier = NSUserInterfaceItemIdentifier(autosaveName)
-        self.splitView.autosaveName = autosaveName
-        
-        // keep open sidebar at the beginning
-        self.sidebarViewItem?.isCollapsed = false
+        // set up only at the first appearance
+        if self.splitView.autosaveName == nil {
+            // -> Set the `autosaveName` first after the view is placed in the window.
+            //    Otherwise, the last state won’t be applied (2025-07, macOS 26).
+            // -> Need to set *both* identifier and autosaveName to make autosaving work.
+            let autosaveName = (self.directoryDocument == nil) ? "WindowContentSplitView" : "DirectoryWindowContentSplitView"
+            self.splitView.identifier = NSUserInterfaceItemIdentifier(autosaveName)
+            self.splitView.autosaveName = autosaveName
+            
+            // keep open sidebar at the beginning
+            self.sidebarViewItem?.isCollapsed = false
+            
+            // move focus to the editor
+            // -> The editor doesn’t automatically receive focus
+            //    when keyboard navigation is enabled in system settings. (2025-11, macOS 26)
+            self.focusEditor()
+        }
         
         // forcibly collapse sidebar while version browse
         self.versionBrowserObservers.forEach(NotificationCenter.default.removeObserver)
-        if self.sidebarViewItem != nil, let window = self.view.window {
-            self.versionBrowserObservers = [
+        self.versionBrowserObservers = if self.sidebarViewItem != nil, let window = self.view.window {
+            [
                 NotificationCenter.default.addObserver(forName: NSWindow.willEnterVersionBrowserNotification, object: window, queue: .main) { [weak self] _ in
                     MainActor.assumeIsolated {
                         guard
@@ -172,18 +183,8 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
                 },
             ]
         } else {
-            self.versionBrowserObservers.removeAll()
+            []
         }
-        
-        // move focus to the editor
-        // -> The editor doesn’t automatically receive focus
-        //    when keyboard navigation is enabled in system settings. (2025-11, macOS 26)
-        self.focusEditor()
-        
-        // observe user defaults for status bar
-        let statusBarController = self.contentViewItem.bottomAlignedAccessoryViewControllers.first
-        self.defaultsObserver = UserDefaults.standard.publisher(for: .showStatusBar)
-            .sink { statusBarController?.animator().isHidden = !$0 }
     }
     
     
@@ -198,9 +199,6 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
             self.sidebarViewItem?.isCollapsed = sidebarStateCache
             self.sidebarStateCache = nil
         }
-        
-        self.defaultsObserver?.cancel()
-        self.defaultsObserver = nil
     }
     
     
@@ -237,8 +235,8 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
             case #selector(toggleSidebar):
                 // The menu item is not validated when the responder has no sidebar (2025-03, macOS 15).
                 (item as? NSMenuItem)?.title = self.sidebarViewItem?.isCollapsed == false
-                    ? String(localized: "Hide Sidebar", table: "MainMenu")
-                    : String(localized: "Show Sidebar", table: "MainMenu")
+                    ? String(localized: "Hide Sidebar", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Show Sidebar", table: "MainMenu", comment: "verb; menu item")
                 (item as? NSMenuItem)?.toolTip = self.sidebarAvailabilityHint
                 return self.canToggleSidebar
                 
@@ -254,8 +252,8 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
                 
             case #selector(toggleInspector):
                 (item as? NSMenuItem)?.title = self.inspectorViewItem.isCollapsed == false
-                    ? String(localized: "Hide Inspector", table: "MainMenu")
-                    : String(localized: "Show Inspector", table: "MainMenu")
+                    ? String(localized: "Hide Inspector", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Show Inspector", table: "MainMenu", comment: "verb; menu item")
                 
             case #selector(showDocumentInspector):
                 (item as? NSMenuItem)?.state = self.isInspectorShown(pane: .document) ? .on : .off
@@ -268,8 +266,8 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
                 
             case #selector(toggleStatusBar):
                 (item as? NSMenuItem)?.title = UserDefaults.standard[.showStatusBar]
-                    ? String(localized: "Hide Status Bar", table: "MainMenu")
-                    : String(localized: "Show Status Bar", table: "MainMenu")
+                    ? String(localized: "Hide Status Bar", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Show Status Bar", table: "MainMenu", comment: "verb; menu item")
                 
             default: break
         }
@@ -298,15 +296,19 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         
         guard
             let sidebarViewItem,
-            let viewController = sidebarViewItem.viewController as? NSTabViewController
+            let tabViewController = sidebarViewItem.viewController as? NSTabViewController
         else { return assertionFailure() }
         
         sidebarViewItem.animator().isCollapsed = false
-        viewController.selectedTabViewItemIndex = pane.rawValue
+        tabViewController.selectedTabViewItemIndex = pane.rawValue
         
         // move focus
-        let paneTabviewItem = viewController.tabViewItems[viewController.selectedTabViewItemIndex]
-        self.view.window?.makeFirstResponderDiscardingMarkedText(paneTabviewItem.viewController)
+        if let paneView = tabViewController.tabViewItems[tabViewController.selectedTabViewItemIndex].viewController?.view,
+           let window = self.view.window
+        {
+            window.discardMarkedTextIfNeeded()
+            window.selectKeyView(following: paneView)
+        }
     }
     
     
@@ -460,6 +462,7 @@ final class WindowContentViewController: NSSplitViewController, NSToolbarItemVal
         self.contentViewController.document = self.document
         self.inspectorViewController.document = self.document
         self.statusBarModel.document = self.document
+        self.statusBarModel.splitState = self.documentViewController?.splitState
         
         if self.directoryDocument != nil {
             self.contentViewController.view.setAccessibilityLabel(self.document?.displayName ?? "")

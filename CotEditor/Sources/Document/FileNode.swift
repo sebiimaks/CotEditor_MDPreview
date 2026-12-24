@@ -33,6 +33,7 @@ final class FileNode {
     
     struct FilterState {
         
+        var isMatched: Bool
         var matchedRange: NSRange?
         var hasMatchedDescendant: Bool
     }
@@ -68,6 +69,32 @@ final class FileNode {
     }
     
     
+    /// The path from the root node, which is empty for the root node itself.
+    var pathFromRoot: String {
+        
+        ([self] + self.parents)
+            .dropLast()
+            .reversed()
+            .map(\.file.name)
+            .joined(separator: "/")
+    }
+    
+    
+    /// Whether the file can be renamed.
+    var isRenamable: Bool {
+        
+        self.parent?.file.isWritable == true && !self.file.isUserImmutable
+    }
+    
+    
+    /// Whether the file can be moved to another folder or the Trash.
+    var isMovable: Bool {
+        
+        // -> Moving a folder to another folder requires the write permission of the folder itself.
+        self.isRenamable && (!self.file.isDirectory || self.file.isWritable)
+    }
+    
+    
     /// The children of the node by reading them lazily.
     var children: [FileNode]? {
         
@@ -97,22 +124,29 @@ final class FileNode {
         
         guard
             let children, !children.isEmpty,
-            self.filterState != nil,
-            !sequence(first: self, next: \.parent).contains(where: { $0.filterState?.matchedRange != nil })
+            self.filterState != nil
         else { return children }
         
-        return children.filter { $0.filterState.map { $0.hasMatchedDescendant || $0.matchedRange != nil } ?? false }
+        // -> A matched folder shows all its children but the ones excluded from the filter.
+        guard !sequence(first: self, next: \.parent).contains(where: { $0.filterState?.isMatched == true }) else {
+            return children.filter { $0.filterState != nil }
+        }
+        
+        return children.filter { $0.filterState.map { $0.isMatched || $0.hasMatchedDescendant } ?? false }
     }
-    
+}
+
+
+private nonisolated extension FileNode {
     
     /// The sort order for display.
-    private nonisolated static let sortOrder: [KeyPathComparator<FileNode>] = [
+    static let sortOrder: [KeyPathComparator<FileNode>] = [
         KeyPathComparator(\.file.isFolder, comparator: BoolComparator()),
         KeyPathComparator(\.file.name, comparator: .localizedStandard),
     ]
     
     /// The sort order for display.
-    private nonisolated static let fileSortOrder: [KeyPathComparator<File>] = [
+    static let fileSortOrder: [KeyPathComparator<File>] = [
         KeyPathComparator(\.isFolder, comparator: BoolComparator()),
         KeyPathComparator(\.name, comparator: .localizedStandard),
     ]
@@ -122,7 +156,7 @@ final class FileNode {
     ///
     /// - Parameter filename: The name of the file to evaluate.
     /// - Returns: `true` if the file should be accepted.
-    private nonisolated static func accepts(filename: String) -> Bool {
+    static func accepts(filename: String) -> Bool {
         
         ![".DS_Store", ".git"].contains(filename)
     }
@@ -134,7 +168,7 @@ final class FileNode {
     ///   - fileURL: The directory URL whose contents should be read.
     /// - Returns: An array of `File` objects representing the accepted child items, sorted for display.
     /// - Throws: An error if reading the directory contents or initializing `File` metadata fails.
-    private nonisolated static func readChildFiles(at fileURL: URL) throws -> [File] {
+    static func readChildFiles(at fileURL: URL) throws -> [File] {
         
         try FileManager.default
             .contentsOfDirectory(at: fileURL, includingPropertiesForKeys: Array(File.metadataResourceKeys))
@@ -142,22 +176,10 @@ final class FileNode {
             .map { try File(at: $0) }
             .sorted(using: Self.fileSortOrder)
     }
-    
-    
-    /// Reads and returns the immediate child files for the given directory URL in the background.
-    ///
-    /// - Parameters:
-    ///   - fileURL: The directory URL whose contents should be read.
-    /// - Returns: An array of `File` objects representing the accepted child items, sorted for display.
-    /// - Throws: An error if reading the directory contents or initializing `File` metadata fails.
-    @concurrent private static func childFiles(at fileURL: URL) async throws -> [File] {
-        
-        try Self.readChildFiles(at: fileURL)
-    }
 }
 
 
-extension FileNode: Equatable, Hashable {
+extension FileNode: Hashable {
     
     static func == (lhs: FileNode, rhs: FileNode) -> Bool {
         
@@ -228,7 +250,7 @@ extension FileNode {
             return node
         }
         
-        guard let child = children.first(where: { $0.file.fileURL.isAncestor(of: fileURL) }) else { return nil }
+        guard let child = children.first(where: { $0.file.isDirectory && $0.file.fileURL.isAncestor(of: fileURL) }) else { return nil }
         
         return child.node(at: fileURL, inCache: inCache)
     }
@@ -243,30 +265,39 @@ extension FileNode {
     /// - Returns: The node updated, or `nil` if the tree did not change.
     func invalidateChildren(at fileURL: URL) -> FileNode? {
         
+        let filename = fileURL.lastPathComponent
+        
         guard
-            Self.accepts(filename: fileURL.lastPathComponent),
+            Self.accepts(filename: filename),
             self.file.isDirectory,
             let children = self.cachedChildren
         else { return nil }
         
         guard fileURL.deletingLastPathComponent() == self.file.fileURL else {
+            let path = fileURL.path(percentEncoded: false)
+            
             return children
+                // skip the folders that cannot contain the fileURL not to traverse the whole cache
+                .filter { $0.cachedChildren != nil && path.utf8.starts(with: $0.file.fileURL.path(percentEncoded: false).utf8) }
                 .compactMap { $0.invalidateChildren(at: fileURL) }
                 .first
         }
         
-        if fileURL.isReachable {
-            if let child = children.first(where: { $0.file.fileURL == fileURL }) {
-                let file: File
-                do {
-                    file = try File(at: fileURL)
-                } catch {
-                    Logger.app.error("Failed reading file metadata: \(error)")
-                    return self
-                }
-                
+        // compare the name, as the old name of a case-only renaming is also reachable on case-insensitive volumes
+        if (try? fileURL.resourceValues(forKeys: [.nameKey]).name) == filename {
+            let file: File
+            do {
+                file = try File(at: fileURL)
+            } catch {
+                Logger.app.error("Failed reading file metadata: \(error)")
+                return self
+            }
+            
+            // -> Find by name, as the URL has a trailing slash only while the item is a folder.
+            if let child = children.first(where: { $0.file.name == filename }) {
                 if child.file.isDirectory != file.isDirectory || child.file.isAlias != file.isAlias || child.file.kind != file.kind {
-                    self.cachedChildren = nil
+                    child.removeFromParent()
+                    self.addNode(FileNode(file: file, parent: self))
                     return self
                 }
                 
@@ -277,20 +308,12 @@ extension FileNode {
                 
             } else {
                 // -> The fileURL is added.
-                let file: File
-                do {
-                    file = try File(at: fileURL)
-                } catch {
-                    Logger.app.error("Failed reading file metadata: \(error)")
-                    return self
-                }
-                
                 self.addNode(FileNode(file: file, parent: self))
                 return self
             }
             
         } else {
-            if let index = children.firstIndex(where: { $0.file.fileURL.lastPathComponent == fileURL.lastPathComponent }) {
+            if let index = children.firstIndex(where: { $0.file.name == filename }) {
                 // -> The file is deleted.
                 self.cachedChildren?.remove(at: index)
                 return self
@@ -308,14 +331,10 @@ extension FileNode {
     /// - Parameter fileURL: The new file URL.
     func move(to fileURL: URL) {
         
-        let keepsHidden = self.file.isHidden && !self.file.name.starts(with: ".")
-        
         self.file.name = fileURL.lastPathComponent
         self.file.fileURL = fileURL.standardizedFileURL
         self.file.invalidateKind()
-        if !keepsHidden {
-            self.file.isHidden = self.file.name.starts(with: ".")
-        }
+        self.file.isHidden = (try? self.file.fileURL.resourceValues(forKeys: [.isHiddenKey]).isHidden) ?? self.file.name.starts(with: ".")
         
         self.moveChildren(to: self.file.fileURL)
     }
@@ -328,15 +347,11 @@ extension FileNode {
         
         assert(!newName.isEmpty)
         
-        let keepsHidden = self.file.isHidden && !self.file.name.starts(with: ".")
-        
         self.file.name = newName
         self.file.fileURL = self.file.fileURL.deletingLastPathComponent()
             .appending(path: newName, directoryHint: self.file.isDirectory ? .isDirectory : .notDirectory)
         self.file.invalidateKind()
-        if !keepsHidden {
-            self.file.isHidden = newName.starts(with: ".")
-        }
+        self.file.isHidden = (try? self.file.fileURL.resourceValues(forKeys: [.isHiddenKey]).isHidden) ?? newName.starts(with: ".")
         self.moveChildren(to: self.file.fileURL)
         
         self.parent?.cachedChildren?.sort(using: Self.sortOrder)
@@ -360,39 +375,45 @@ extension FileNode {
     }
     
     
-    /// Adds a node at the receiver.
+    /// Adds a node at the receiver by keeping the sort order.
     ///
     /// - Parameter node: The file node to add.
     func addNode(_ node: FileNode) {
         
         assert(self.file.isDirectory)
         
-        self.cachedChildren?.append(node)
-        self.cachedChildren?.sort(using: Self.sortOrder)
+        guard let index = self.cachedChildren?.partitioningIndex(where: { Self.sortOrder.compare($0, node) == .orderedDescending }) else { return }
+        
+        self.cachedChildren?.insert(node, at: index)
     }
     
     
     /// Removes the receiver from the node tree.
     func removeFromParent() {
         
-        self.parent?.cachedChildren?.removeFirst(self)
+        self.parent?.cachedChildren?.removeFirst(element: self)
     }
     
     
     /// Updates this node’s filter state based on a search string and whether any descendant matched.
     ///
     /// - Parameters:
-    ///   - searchString: The text to search for within the file name.
+    ///   - searchString: The text to search for within the file name, or an empty string to match any name.
     ///   - hasMatchedDescendant: `true` if any descendant of this node matched the search string; otherwise, `false`.
     /// - Returns: `true` if this node’s name directly matches `searchString`; otherwise, `false`.
     @discardableResult func updateFilter(with searchString: String, hasMatchedDescendant: Bool) -> Bool {
         
-        let match: NSRange = (self.parent == nil)
+        var match: NSRange = (self.parent == nil)
             ? .notFound
             : (self.file.name as NSString).range(of: searchString, options: .caseInsensitive)
-        let isMatched = !match.isNotFound
+        // workaround the issue that combining marks can be found as an empty range (2026-11, macOS 27.2, FB25611882)
+        if !match.isNotFound && match.isEmpty {
+            match = (self.file.name as NSString).range(of: searchString, options: .literal)
+        }
+        let isMatched = (self.parent != nil) && (searchString.isEmpty || !match.isNotFound)
         
-        self.filterState = FilterState(matchedRange: isMatched ? match : nil,
+        self.filterState = FilterState(isMatched: isMatched,
+                                       matchedRange: match.isNotFound ? nil : match,
                                        hasMatchedDescendant: hasMatchedDescendant)
         
         return isMatched
@@ -404,27 +425,41 @@ extension FileNode {
     /// - Note: This method updates the `filterState` property of each visited node.
     ///
     /// - Parameters:
-    ///   - searchString: The text to search for within the file name.
+    ///   - searchString: The text to search for within the file name, or an empty string to match any name.
     ///   - includesHiddenFiles: If `true`, includes hidden files and folders in the search.
+    ///   - isIncluded: A closure that returns whether to search the given node and its descendants.
     /// - Returns: An array of nodes that match the search string within this subtree.
-    /// - Throws: `CancellationError` or errors on file reading.
-    @discardableResult func filter(with searchString: String, includesHiddenFiles: Bool) async throws -> [FileNode] {
+    /// - Throws: `CancellationError`.
+    @discardableResult func filter(with searchString: String, includesHiddenFiles: Bool, isIncluded: (FileNode) -> Bool = { _ in true }) async throws(CancellationError) -> [FileNode] {
         
-        assert(!searchString.isEmpty)
-        
-        try Task.checkCancellation()
+        guard !Task.isCancelled else { throw CancellationError() }
         
         var matchedDescendants: [FileNode] = []
         if self.file.isDirectory {
             // async read files in background
             if self.cachedChildren == nil {
-                self.cachedChildren = try await Self.childFiles(at: self.file.fileURL)
-                    .map { FileNode(file: $0, parent: self) }
+                do {
+                    let files: [File] = try await { @concurrent [fileURL = self.file.fileURL] () async throws in
+                        try Self.readChildFiles(at: fileURL)
+                    }()
+                    
+                    // keep the children if already read synchronously during the await
+                    if self.cachedChildren == nil {
+                        self.cachedChildren = files.map { FileNode(file: $0, parent: self) }
+                    }
+                } catch {
+                    Logger.app.error("Failed reading folder contents: \(error)")
+                }
             }
             
-            if let children {
+            if let children = self.cachedChildren {
                 for child in children where includesHiddenFiles || !child.file.isHidden {
-                    matchedDescendants += try await child.filter(with: searchString, includesHiddenFiles: includesHiddenFiles)
+                    guard isIncluded(child) else {
+                        child.removeFilterStates()
+                        continue
+                    }
+                    
+                    matchedDescendants += try await child.filter(with: searchString, includesHiddenFiles: includesHiddenFiles, isIncluded: isIncluded)
                 }
             }
         }
@@ -453,7 +488,7 @@ extension FileNode {
         guard let children = self.cachedChildren else { return }
         
         for child in children {
-            child.file.fileURL = fileURL.appending(component: child.file.name)
+            child.file.fileURL = fileURL.appending(component: child.file.name, directoryHint: child.file.isDirectory ? .isDirectory : .notDirectory)
             child.moveChildren(to: child.file.fileURL)
         }
     }

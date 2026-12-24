@@ -46,8 +46,7 @@ struct FolderFindSavedScopesView: View {
     }
     
     
-    var scopes: [String: FileScope]
-    var savedScopeNames: Set<String>
+    var savedScopes: FolderFindSavedScopes
     var changeHandler: (_ change: Change) -> Void = { _ in }
     
     @Environment(\.dismiss) private var dismiss
@@ -63,25 +62,33 @@ struct FolderFindSavedScopesView: View {
             Text("Saved scopes:", tableName: "Document")
             
             List(selection: $selection) {
-                ForEach(self.scopes.keys.sorted(using: .localizedStandard), id: \.self) { name in
+                ForEach(self.savedScopes.sortedNames, id: \.self) { name in
                     Text(name)
                         .listRowSeparator(.hidden)
                 }
             }
             .safeAreaBar(edge: .bottom) {
-                self.bottomAccessoryView
-                    .padding(6)
+                if #available(macOS 27, *) {
+                    self.bottomAccessoryView
+                        .padding(6)
+                } else {
+                    VStack(spacing: 0) {
+                        Divider()
+                        self.bottomAccessoryView
+                            .padding(6)
+                    }
+                }
             }
             .scrollEdgeEffectStyle(.hard, for: .bottom)
             .listStyle(.plain)
-            .clipShape(.rect(cornerRadius: 6, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator))
+            .clipShape(.rect(cornerRadius: 7))
+            .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
             .contextMenu(forSelectionType: String.self) { selections in
                 if selections.count == 1, let selection = selections.first {
                     self.contextMenu(for: selection)
                 }
             } primaryAction: { selections in
-                if let name = selections.first, let scope = self.scopes[name] {
+                if let name = selections.first, let scope = self.savedScopes.scopes[name] {
                     self.editingItem = EditingScope(name: name, scope: scope)
                 }
             }
@@ -91,20 +98,20 @@ struct FolderFindSavedScopesView: View {
                     self.selection = nil
                 }
             }
-            .animation(.default, value: self.scopes.keys)
+            .animation(.default, value: self.savedScopes.sortedNames)
             .frame(minWidth: 140, idealWidth: 240, minHeight: 180)
             
             HStack {
                 Spacer()
                 
-                Button(.ok, role: .close) {
+                Button(role: .close) {
                     self.dismiss()
                 }
                 .keyboardShortcut(.defaultAction)
             }
         }
         .sheet(isPresented: $isAddingScope) {
-            FolderFindFileScopeView(fileScope: FileScope(), name: "", savedScopeNames: self.savedScopeNames) { fileScope, name in
+            FolderFindFileScopeView(fileScope: FileScope(), name: "", savedScopeNames: self.savedScopes.reservedNames) { fileScope, name in
                 guard let name else { return assertionFailure() }
                 
                 self.changeHandler(.add(name: name, fileScope: fileScope))
@@ -114,7 +121,7 @@ struct FolderFindSavedScopesView: View {
             .presentationSizing(FolderFindFileScopeView.sheetPresentationSizing)
         }
         .sheet(item: $editingItem) { item in
-            FolderFindFileScopeView(fileScope: item.scope, name: item.name, savedScopeNames: self.savedScopeNames) { fileScope, name in
+            FolderFindFileScopeView(fileScope: item.scope, name: item.name, savedScopeNames: self.savedScopes.reservedNames) { fileScope, name in
                 guard let name else { return assertionFailure() }
                 
                 self.selection = name
@@ -129,15 +136,14 @@ struct FolderFindSavedScopesView: View {
     /// The action buttons to place at the bottom of the list.
     @ContentBuilder private var bottomAccessoryView: some View {
         
-        HStack(alignment: .firstTextBaseline) {
+        HStack {
             Button {
                 self.isAddingScope = true
             } label: {
                 Label(.init("Action.add.label", defaultValue: "Add"), systemImage: "plus")
-                    .padding(2)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.add.tooltip", defaultValue: "Add new item"))
-            .frame(width: 16)
             
             Button {
                 if let name = self.selection {
@@ -146,28 +152,26 @@ struct FolderFindSavedScopesView: View {
                 }
             } label: {
                 Label(.init("Action.delete.label", defaultValue: "Delete"), systemImage: "minus")
-                    .padding(2)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.delete.tooltip", defaultValue: "Delete selected items"))
-            .frame(width: 16)
             .disabled(self.selection == nil)
             
             Button {
-                if let name = self.selection, let scope = self.scopes[name] {
+                if let name = self.selection, let scope = self.savedScopes.scopes[name] {
                     self.editingItem = EditingScope(name: name, scope: scope)
                 }
             } label: {
                 Label(.init("Action.edit.ellipsis.label", defaultValue: "Edit…"), systemImage: "pencil")
-                    .padding(2)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.edit.tooltip", defaultValue: "Edit selected item"))
-            .frame(width: 16)
             .disabled(self.selection == nil)
             
             Spacer()
         }
-        .labelStyle(.iconOnly)
         .buttonStyle(.borderless)
+        .labelStyle(.iconOnly)
     }
     
     
@@ -193,9 +197,9 @@ struct FolderFindSavedScopesView: View {
     /// - Parameter name: The name of the scope to duplicate.
     private func duplicateScope(_ name: String) {
         
-        guard let scope = self.scopes[name] else { return }
+        guard let scope = self.savedScopes.scopes[name] else { return }
         
-        let newName = name.appendingUniqueNumber(in: self.savedScopeNames)
+        let newName = name.appendingUniqueNumber(in: self.savedScopes.reservedNames)
         
         self.changeHandler(.add(name: newName, fileScope: scope))
         self.selection = newName
@@ -210,7 +214,9 @@ struct FolderFindSavedScopesView: View {
         "Swift": FileScope(rules: [.init(target: .fileExtension, comparison: .isEqualTo, value: "swift")]),
         "No Builds": FileScope(rules: [.init(target: .filePath, comparison: .doesNotContain, value: "build")]),
     ]
+    let savedScopes = FolderFindSavedScopes()
+    savedScopes.update(scopes.mapValues { try! JSONEncoder().encode($0) })
     
-    FolderFindSavedScopesView(scopes: scopes, savedScopeNames: Set(scopes.keys))
+    return FolderFindSavedScopesView(savedScopes: savedScopes)
         .scenePadding()
 }

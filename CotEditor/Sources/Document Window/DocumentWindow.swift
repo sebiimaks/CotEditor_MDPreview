@@ -95,13 +95,6 @@ final class DocumentWindow: NSWindow {
     }
     
     
-    override var isOpaque: Bool {
-        
-        willSet { self.willChangeValue(for: \.isOpaque) }
-        didSet { self.didChangeValue(for: \.isOpaque) }
-    }
-    
-    
     // MARK: Actions
     
     override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
@@ -140,8 +133,8 @@ final class DocumentWindow: NSWindow {
 
 extension DocumentWindow {
     
-    /// The temporal tabbing preference (remember to set it to `nil` after use).
-    static var tabbingPreference: NSWindow.UserTabbingPreference?
+    /// The tabbing preference override for the current document opening operation.
+    @TaskLocal static var tabbingPreference: NSWindow.UserTabbingPreference?
     
     
     // MARK: Window Methods
@@ -169,6 +162,7 @@ extension DocumentWindow {
             self.tabbingMode != .disallowed,
             let shortcut = Shortcut(keyDownEvent: event),
             shortcut.modifiers == [.command],
+            shortcut.keyEquivalent.count == 1,
             let number = Int(shortcut.keyEquivalent), number > 0,
             let group = self.tabGroup,
             let window = (number == 9) ? group.windows.last : group.windows[safe: number - 1]  // 1-based to 0-based

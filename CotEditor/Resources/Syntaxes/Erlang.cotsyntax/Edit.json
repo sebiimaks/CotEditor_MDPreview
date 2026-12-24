@@ -30,6 +30,9 @@
       {
         "begin" : "try",
         "end" : "end"
+      },
+      {
+        "begin" : "->"
       }
     ]
   },
@@ -38,6 +41,11 @@
       "begin" : "\"",
       "end" : "\"",
       "escapeCharacter" : "\\"
+    },
+    {
+      "begin" : "\"\"\"",
+      "end" : "\"\"\"",
+      "isMultiline" : true
     },
     {
       "begin" : "'",

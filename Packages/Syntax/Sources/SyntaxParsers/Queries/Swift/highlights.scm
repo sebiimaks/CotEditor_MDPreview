@@ -84,14 +84,55 @@
   "case" @keywords)
 (switch_entry
   "fallthrough" @keywords)
+((simple_identifier) @keywords
+  (#eq? @keywords "fallthrough"))
 (switch_entry
   (default_keyword) @keywords)
+(discard_statement
+  "discard" @keywords)
+
+; pattern matching
+(if_statement
+  ["case" "as" "is"] @keywords)
+(guard_statement
+  ["case" "as" "is"] @keywords)
+(while_statement
+  ["case" "as" "is"] @keywords)
+(pattern
+  ["case" "as" "is"] @keywords)
+(check_expression
+  "is" @keywords)
 
 (init_declaration
   "init" @keywords)
 
 (deinit_declaration
   "deinit" @keywords)
+
+(operator_declaration
+  ["prefix" "infix" "postfix" "operator"] @keywords)
+(precedence_group_declaration
+  "precedencegroup" @keywords)
+(macro_declaration
+  "macro" @keywords)
+
+; parameter packs
+(type_parameter_pack
+  "each" @keywords)
+(value_parameter_pack
+  "each" @keywords)
+
+; contextual expression keywords
+(consume_expression
+  ["consume" "copy"] @keywords)
+(unsafe_expression
+  "unsafe" @keywords)
+(for_statement
+  "unsafe" @keywords)
+
+; inline array types: [count of Element]
+(array_type
+  "of" @keywords)
 
 ; modifiers (public/private, mutating, override, weak…)
 [
@@ -102,6 +143,7 @@
   (parameter_modifier)
   (inheritance_modifier)
   (mutation_modifier)
+  (property_behavior_modifier)
 ] @keywords
 
 ; self/super
@@ -198,6 +240,9 @@
 (type_parameter
   (type_identifier) @variables)
 
+(array_type
+  count: (simple_identifier) @variables)
+
 (inheritance_constraint
   (identifier
     (simple_identifier) @variables))
@@ -226,7 +271,7 @@
 ; ----------------------------
 
 (boolean_literal) @values
-"nil" @values
+(nil_literal) @values
 
 
 ; MARK: Numbers

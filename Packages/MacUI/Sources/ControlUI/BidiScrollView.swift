@@ -40,12 +40,6 @@ public final class BidiScrollView: NSScrollView {
     }
     
     
-    // MARK: Private Properties
-    
-    /// The number of content inset changes in the current runloop turn.
-    private var insetsChangeCount = 0
-    
-    
     // MARK: Lifecycle
     
     public override init(frame frameRect: NSRect) {
@@ -56,6 +50,7 @@ public final class BidiScrollView: NSScrollView {
     }
     
     
+    @available(*, unavailable)
     public required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -73,25 +68,14 @@ public final class BidiScrollView: NSScrollView {
             // -> The automatic content inset adjustment varies insets
             //    depending on the scroll position or the document state,
             //    which can cause an infinite layout loop (2026-07, macOS 27, FB23993752).
+            //    Not required on macOS 27.2 or later (2026-12, macOS 27.2).
             var insets = newValue
-            if self.automaticallyAdjustsContentInsets {
+            if #unavailable(macOS 27.2), self.automaticallyAdjustsContentInsets {
                 insets = NSEdgeInsets(top: self.safeAreaInsets.top, left: 0,
                                       bottom: self.safeAreaInsets.bottom, right: 0)
             }
             
             guard insets != super.contentInsets else { return }
-            
-            // limit the number of inset changes per runloop turn to break an infinite layout loop
-            // -> The safe area insets themselves oscillate during the layout pass
-            //    for the first window presentation while the window chrome is being resolved
-            //    (2026-07, macOS 27, FB23993752).
-            self.insetsChangeCount += 1
-            if self.insetsChangeCount == 1 {
-                DispatchQueue.main.async { [weak self] in
-                    self?.insetsChangeCount = 0
-                }
-            }
-            guard self.insetsChangeCount <= 2 else { return }
             
             super.contentInsets = insets
         }
@@ -134,6 +118,13 @@ public final class BidiScrollView: NSScrollView {
         
         var insets = NSEdgeInsets()
         
+        // keep the clip view, and the horizontal ruler above it, out of the area under the toolbar
+        // -> Regardless of the ruler visibility; otherwise, toggling it changes the content insets
+        //    of the clip view, which the document view size doesn't follow.
+        if self.hasHorizontalRuler {
+            insets.top = self.safeAreaInsets.top
+        }
+        
         // reserve the areas for the visible ruler views
         if self.rulersVisible {
             if self.hasVerticalRuler, let rulerView = self.verticalRulerView, !rulerView.isHidden {
@@ -147,7 +138,7 @@ public final class BidiScrollView: NSScrollView {
                 }
             }
             if self.hasHorizontalRuler, let rulerView = self.horizontalRulerView, !rulerView.isHidden {
-                insets.top = rulerView.requiredThickness
+                insets.top += rulerView.requiredThickness
             }
         }
         
@@ -195,17 +186,27 @@ public final class BidiScrollView: NSScrollView {
         // -> The automatic content insets vary depending on the visible content position,
         //    and applying them to the clip view moves the content,
         //    which can cause an infinite layout loop (2026-07, macOS 27, FB23993752).
-        let insets = NSEdgeInsets(top: self.safeAreaInsets.top, left: 0,
+        //    The top one is unnecessary when the clip view frame itself avoids the area.
+        let insets = NSEdgeInsets(top: self.hasHorizontalRuler ? 0 : self.safeAreaInsets.top, left: 0,
                                   bottom: self.safeAreaInsets.bottom, right: 0)
         
         // avoid dirtying the layout by re-applying the same insets
         guard insets != self.contentView.contentInsets else { return }
         
-        self.contentView.contentInsets = insets
+        let clipView = self.contentView
+        let documentTop = clipView.documentView?.frame.minY ?? 0
+        let isAtTop = clipView.bounds.minY <= documentTop - clipView.contentInsets.top
+        
+        clipView.contentInsets = insets
         
         // constrain the scroll position within the new insets
         // -> The scroll position is not re-clamped automatically on inset changes.
-        self.contentView.scroll(to: self.contentView.constrainBoundsRect(self.contentView.bounds).origin)
+        //    Keep the document top-aligned if it was; otherwise, a larger top inset hides its beginning.
+        var bounds = clipView.bounds
+        if isAtTop {
+            bounds.origin.y = documentTop - insets.top
+        }
+        clipView.scroll(to: clipView.constrainBoundsRect(bounds).origin)
     }
     
     

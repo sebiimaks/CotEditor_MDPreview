@@ -4,12 +4,6 @@
     "%@ icon" : {
       "comment" : "%@ is application name",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Икона %@"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -40,6 +34,18 @@
             "value" : "Icône %@"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ आइकन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ikon"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -49,7 +55,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”アイコン"
+            "value" : "%@アイコン"
           }
         },
         "ko" : {
@@ -79,13 +85,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@"
+            "value" : "Значок %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ simgesi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Іконка %@"
           }
         },
         "zh-Hans" : {
@@ -109,24 +121,18 @@
       }
     },
     "About %@" : {
-      "comment" : "%@ is app name",
+      "comment" : "window title; %@ is app name",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Относно %@"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O aplikaci %@"
+            "value" : "O aplikaci %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über „%@“"
+            "value" : "Über %@"
           }
         },
         "en-GB" : {
@@ -145,6 +151,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À propos de %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ के बारे में"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A %@ névjegye"
           }
         },
         "it" : {
@@ -195,6 +213,12 @@
             "value" : "%@ Hakkında"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -218,16 +242,10 @@
     "and everyone who supports CotEditor!" : {
       "comment" : "last line of the Special Thanks section",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "и всички, които подкрепят CotEditor!"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "a všem, kteří podporují CotEditor!"
+            "value" : "a všem, kteří podporují CotEditor!"
           }
         },
         "de" : {
@@ -252,6 +270,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ainsi que tous ceux qui soutiennent CotEditor !"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "और उन सभी को जो CotEditor का समर्थन करते हैं!"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "és mindenki, aki támogatja a CotEditort!"
           }
         },
         "it" : {
@@ -293,13 +323,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "и все кто поддерживает CotEditor!"
+            "value" : "и всех, кто поддерживает CotEditor!"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ve CotEditor’u destekleyen herkes!"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "і всім, хто підтримує CotEditor!"
           }
         },
         "zh-Hans" : {
@@ -325,12 +361,6 @@
     "Code Contributors" : {
       "comment" : "section heading",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сътрудници на кода"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -340,7 +370,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Code-Beitragenden"
+            "value" : "Code-Beitragende"
           }
         },
         "en-GB" : {
@@ -359,6 +389,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contributeurs du code"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड योगदानकर्ता"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kód közreműködői"
           }
         },
         "it" : {
@@ -382,7 +424,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Code Bijdragers"
+            "value" : "Codebijdragers"
           }
         },
         "pl" : {
@@ -409,6 +451,12 @@
             "value" : "Kod Katkıcıları"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Учасники розробки"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -431,12 +479,6 @@
     },
     "CotEditor is an open source program\nlicensed under the Apache License, Version 2.0." : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor е програма с отворен код,\nлицензирана под Apache License, Version 2.0."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -467,28 +509,40 @@
             "value" : "CotEditor est un programme open source\nsous licence Apache, version 2.0."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor एक ओपन सोर्स प्रोग्राम है\nजो Apache License, Version 2.0 के अंतर्गत लाइसेंस प्राप्त है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A CotEditor nyílt forráskódú program,\namely az Apache License 2.0 licenc alatt érhető el."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor è un programma Open-Source,\nrilasciato sotto la licenza Apache, Versione 2.0."
+            "value" : "CotEditor è un programma open source\nrilasciato sotto la licenza Apache, versione 2.0."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditorはオープンソースプログラムとして\nApache License, Version 2.0でライセンスされてます。"
+            "value" : "CotEditorはオープンソースプログラムとして\nApache License, Version 2.0でライセンスされています。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor는 오픈소스 프로그램이며,\nApache License, Version 2.0으로 보호됩니다."
+            "value" : "CotEditor는 오픈 소스 프로그램이며,\nApache License, Version 2.0에 따라 배포됩니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor is een open source programma\ngelicentieerd onder de Apache-licentie, versie 2.0."
+            "value" : "CotEditor is een opensourceprogramma\ngelicentieerd onder de Apache-licentie, versie 2.0."
           }
         },
         "pl" : {
@@ -506,13 +560,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor — программа с открытым исходным кодом,\nлицензированная Apache License, версия 2.0."
+            "value" : "CotEditor — программа с открытым исходным кодом,\nраспространяемая по лицензии Apache License, версия 2.0."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor, Apacha Lisansı Sürüm 2.0 altında\nlisanslanmış açık kaynaklı bir programdır."
+            "value" : "CotEditor, Apache Lisansı Sürüm 2.0 altında\nlisanslanmış açık kaynaklı bir programdır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor — програма з відкритим вихідним кодом, що розповсюджується за ліцензією Apache License, Version 2.0."
           }
         },
         "zh-Hans" : {
@@ -537,12 +597,6 @@
     },
     "CotEditor uses the following awesome technologies. We are deeply grateful to the people who make their valuable work available to us." : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CotEditor използва следните страхотни технологии. Ние сме дълбоко благодарни на тези, които ни позволиха да използваме тяхната ценна работа."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -573,6 +627,18 @@
             "value" : "CotEditor utilise les technologies géniales suivantes. Nous sommes très reconnaissants envers les personnes qui mettent leur précieux travail à notre disposition."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor निम्नलिखित बेहतरीन तकनीकों का उपयोग करता है। हम उन लोगों के गहराई से आभारी हैं जो अपना बहुमूल्य कार्य हमें उपलब्ध कराते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A CotEditor az alábbi nagyszerű technológiákat használja. Őszintén hálásak vagyunk mindazoknak, akik értékes munkájukat elérhetővé teszik számunkra."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -588,7 +654,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor는 다음과 같은 멋진 기술을 활용합니다. 가치있는 작업물을 사용할 수 있게 해주신 분들께 매우 감사드립니다."
+            "value" : "CotEditor는 다음과 같은 멋진 기술을 활용합니다. 가치 있는 작업물을 사용할 수 있게 해주신 분들께 매우 감사드립니다."
           }
         },
         "nl" : {
@@ -621,6 +687,12 @@
             "value" : "CotEditor aşağıdaki muhteşem teknolojileri kullanır. Değerli çalışmalarını kullanmamıza izin veren herkese şükran borçluyuz."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor використовує наведені нижче чудові технології. Ми щиро вдячні людям, які зробили результати своєї цінної роботи доступними для нас."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -642,18 +714,12 @@
       }
     },
     "Credits" : {
-      "comment" : "button label",
+      "comment" : "noun; pane",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Кредити"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kredity"
+            "value" : "Poděkování"
           }
         },
         "de" : {
@@ -678,6 +744,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crédits"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रेडिट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Közreműködők"
           }
         },
         "it" : {
@@ -707,7 +785,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uznania"
+            "value" : "Podziękowania"
           }
         },
         "pt" : {
@@ -726,6 +804,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emeği Geçenler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подяки"
           }
         },
         "zh-Hans" : {
@@ -750,12 +834,6 @@
     },
     "License" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Лиценз"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -784,6 +862,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Licence"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लाइसेंस"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenc"
           }
         },
         "it" : {
@@ -834,6 +924,12 @@
             "value" : "Lisans"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ліцензія"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -855,14 +951,8 @@
       }
     },
     "Licenses" : {
-      "comment" : "button label",
+      "comment" : "noun; pane",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Лицензи"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -891,6 +981,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Licences"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लाइसेंस"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licencek"
           }
         },
         "it" : {
@@ -941,6 +1043,12 @@
             "value" : "Lisanslar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ліцензії"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -964,12 +1072,6 @@
     "Localization" : {
       "comment" : "section heading",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Локализация"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1000,6 +1102,18 @@
             "value" : "Localisation"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लोकलाइज़ेशन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Honosítás"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1015,7 +1129,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "번역"
+            "value" : "현지화"
           }
         },
         "nl" : {
@@ -1039,13 +1153,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Авторы переводов"
+            "value" : "Локализация"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yerelleştirme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локалізація"
           }
         },
         "zh-Hans" : {
@@ -1068,73 +1188,79 @@
         }
       }
     },
-    "only on non-AppStore version" : {
+    "only in the non-App Store version" : {
       "comment" : "annotation for the Sparkle framework license",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "само във версията извън App Store"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "pouze u verzí mimo App Store"
+            "value" : "pouze u verzí mimo App Store"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "nur bei der non-AppStore version"
+            "value" : "nur in der Version außerhalb des App Store"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "only on non-AppStore version"
+            "value" : "only in the non-App Store version"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo en la versión fuera de la AppStore"
+            "value" : "Solo en la versión fuera de App Store"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "uniquement la version non-AppStore"
+            "value" : "uniquement dans la version hors App Store"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केवल गैर-App Store वर्शन पर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "csak az App Store-on kívüli verzióban"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "solo sulla versione non sull’AppStore"
+            "value" : "solo nella versione non distribuita tramite App Store"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "非AppStore版のみ"
+            "value" : "非App Store版のみ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "비 AppStore 버전에만 해당"
+            "value" : "App Store 외부에서 배포된 버전에만 해당"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "alleen op niet-AppStore versie"
+            "value" : "alleen in de versie buiten de App Store"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "tylko w wersji poza App Store"
+            "value" : "tylko w wersji poza App Store"
           }
         },
         "pt" : {
@@ -1146,13 +1272,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "только в версии не из AppStore"
+            "value" : "только в версии не из App Store"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "yalnızca App Store olmayan sürümde"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "лише у версії не з App Store"
           }
         },
         "zh-Hans" : {
@@ -1164,25 +1296,19 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "僅「非Mac App Store」發行版有使用到该模组"
+            "value" : "僅「非Mac App Store」發行版有使用到該模組"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "僅非App Store版本使用"
+            "value" : "僅於非App Store版本使用"
           }
         }
       }
     },
     "original developer" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "оригинален разработчик"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1211,6 +1337,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "développeur original"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मूल डेवलपर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eredeti fejlesztő"
           }
         },
         "it" : {
@@ -1252,13 +1390,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "начальный разработчик"
+            "value" : "первоначальный разработчик"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ilk geliştirici"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "первинний розробник"
           }
         },
         "zh-Hans" : {
@@ -1284,12 +1428,6 @@
     "Special Thanks" : {
       "comment" : "section heading",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Специални благодарности"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1318,6 +1456,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un grand merci"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विशेष धन्यवाद"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Külön köszönet"
           }
         },
         "it" : {
@@ -1368,6 +1518,12 @@
             "value" : "Özel Teşekkürler"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Особлива подяка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1391,12 +1547,6 @@
     "The CotEditor Project" : {
       "comment" : "section heading",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проектът CotEditor"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1425,6 +1575,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le projet CotEditor"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor परियोजना"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A CotEditor-projekt"
           }
         },
         "it" : {
@@ -1466,13 +1628,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Основной автор"
+            "value" : "Проект CotEditor"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CotEditor Projesi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проєкт CotEditor"
           }
         },
         "zh-Hans" : {
@@ -1498,12 +1666,6 @@
     "Version %@ (%@)" : {
       "comment" : "%1$@ is version number and %2$@ is build number",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Версия %1$@ (%2$@)"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1540,6 +1702,18 @@
             "value" : "Version %1$@ (%2$@)"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्शन %1$@ (%2$@)"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@) verzió"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1549,7 +1723,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "バージョン %1$@（%2$@）"
+            "value" : "バージョン%1$@（%2$@）"
           }
         },
         "ko" : {
@@ -1586,6 +1760,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sürüm %1$@ (%2$@)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версія %1$@ (%2$@)"
           }
         },
         "zh-Hans" : {

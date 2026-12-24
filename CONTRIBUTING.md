@@ -13,7 +13,7 @@ Create a new issue using the “Bug report” template.
 
 Before submitting an issue, please do the following:
 
-- Confirm that you are using the latest versions of both CotEditor and macOS, and that the issue still occurs in those versions.
+- Confirm that the issue persists with the latest version of CotEditor and the latest updates for your current major version of macOS.
 - Confirm that the issue is specific to CotEditor. If possible, try performing the same steps in TextEdit and verify that the issue does not occur there.
 - Search for existing issues related to your problem. If you find a similar issue, add your case to that thread instead of creating a new issue. Multiple reports of the same issue can be very helpful in identifying the cause. When adding your case, please include your environment details, such as the versions of CotEditor and macOS you are using.
 
@@ -64,8 +64,9 @@ You have two options for adding a new localization to CotEditor. Choose one of t
         - Packages/EditorCore/Sources/FileEncoding/Resources/
         - Packages/EditorCore/Sources/LineEnding/Resources/
         - Packages/EditorCore/Sources/StringUtils/Resources/
+        - Packages/MacUI/Sources/Shortcut/Resources/
         - Packages/Syntax/Sources/SyntaxFormat/Resources/
-    - Note that you don’t need to localize the UnicodeBlock.xcstrings file in Packages/EditorCore/Sources/CharacterInfo/. It will be handled by @1024jp based on Apple’s localization data.
+    - Note that you don’t need to localize the UnicodeBlock.xcstrings file in Packages/EditorCore/Sources/CharacterInfo/Resources/. It will be handled by @1024jp based on Apple’s localization data.
 - Option 2: Contact the maintainer directly and work with a provided localization template (.xcloc file):
     - Ask the maintainer (@1024jp) for the localization template (.xcloc file) for your language, either by creating a new issue on GitHub or by email. Upon receiving the .xcloc file, open it in Xcode and fill in each cell in your language’s column. Once you have completed it, send the template file back to the maintainer.
 
@@ -82,18 +83,20 @@ Localization updates generally occur once every few months. If a localization ma
 Currently, we already have maintainers for:
 
 - English (UK)
-- Bulgarian
 - Chinese, Simplified
 - Chinese, Traditional
 - Chinese (Hong Kong)
 - Czech
 - German
+- Hindi
+- Hungarian
 - Italian
 - Japanese
 - Korean
 - Polish
 - Portuguese
 - Russian
+- Ukrainian
 - Turkish
 
 We are now looking for new maintainers for:
@@ -124,6 +127,14 @@ Pay attention to how Apple treats punctuation and symbols. For example, Apple ge
 
 Recent versions of Xcode include a translation skill at `~/Library/Developer/Xcode/CodingAssistant/codex/skills/__xcode/translation/`. Although the skill is intended for agentic coding, its `references` directory contains useful style guides for several languages. If you have Xcode installed and a guide is available for your language, we recommend consulting it as well.
 
+##### Understanding localization comments
+
+Localization comments help you understand a string’s intended meaning and where it appears. Terms such as `verb`, `noun`, and `adjective` clarify how an English word is used: for example, “Count” can mean the action of counting (`verb`) or the resulting number (`noun`). Comments may combine this information with the type of UI element.
+
+Capitalization conventions can vary depending on where text appears, so some comments identify the UI element, such as a menu item or checkbox. These conventions also differ by language. Consult the style for your language and follow it when translating.
+
+Comments may also provide other context to help with translation, so be sure to read them. If a comment says “refer to Apple’s translation” or similar, consult resources such as the [Apple Localization Terms Glossary for macOS](https://applelocalization.com/macos) mentioned above and use Apple’s wording whenever possible.
+
 
 ### Syntaxes
 
@@ -153,7 +164,7 @@ Please follow the style of the existing code in CotEditor.
 - Respect the existing coding style.
 - Leave reasonable comments.
 - Never omit `self` except in `willSet`/`didSet`.
-- Add `final` to classes and extension methods by default.
+- Add `final` to classes and methods in class extensions by default.
 - Insert a blank line after a class or function declaration.
   ```swift
   /// Says moof.

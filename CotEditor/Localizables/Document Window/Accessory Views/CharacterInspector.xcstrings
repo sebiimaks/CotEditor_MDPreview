@@ -4,16 +4,10 @@
     "<a letter consisting of %lld characters>" : {
       "comment" : "%lld is always 2 or more.",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "<буква, съставена от %lld знака>"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "<písmeno složené z %lld znaků>"
+            "value" : "<písmeno složené z %lld znaků>"
           }
         },
         "de" : {
@@ -31,13 +25,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "<una letra que consta de %lld caracteres>"
+            "value" : "<una letra que consta de %lld caracteres>"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "<un symbole constitué de %lld caractères>"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<%lld वर्णों से बना एक अक्षर>"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<%lld kódpontból álló karakter>"
           }
         },
         "it" : {
@@ -88,6 +94,12 @@
             "value" : "<%lld karakterden oluşan bir harf>"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<літера, що складається з %lld символів>"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -110,12 +122,6 @@
     },
     "Block:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блок:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -146,6 +152,18 @@
             "value" : "Bloc :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokk:"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -167,7 +185,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block:"
+            "value" : "Blok:"
           }
         },
         "pl" : {
@@ -194,6 +212,12 @@
             "value" : "Blok:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блок:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -209,19 +233,13 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "字區："
+            "value" : "區塊："
           }
         }
       }
     },
     "Category:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "категория:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -250,6 +268,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Catégorie :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्रेणी :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategória:"
           }
         },
         "it" : {
@@ -300,6 +330,12 @@
             "value" : "Kategori:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категорія:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -322,12 +358,6 @@
     },
     "Code Point:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Кодова точка:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -355,7 +385,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Point de Code :"
+            "value" : "Point de code :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड पॉइंट :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kódpont:"
           }
         },
         "it" : {
@@ -397,13 +439,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Точка в коде:"
+            "value" : "Кодовая точка:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kod noktası:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кодова точка:"
           }
         },
         "zh-Hans" : {
@@ -421,7 +469,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "代碼位："
+            "value" : "碼位："
           }
         }
       }
@@ -429,12 +477,6 @@
     "deprecated" : {
       "comment" : "badge for when the inspected character is deprecated in the latest Unicode specification",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "отхвърлено"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -444,7 +486,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "abgelehnt"
+            "value" : "veraltet"
           }
         },
         "en-GB" : {
@@ -465,6 +507,18 @@
             "value" : "déprécié"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अप्रचलित"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "elavult"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -480,7 +534,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "제거됨"
+            "value" : "사용 비권장"
           }
         },
         "nl" : {
@@ -498,19 +552,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "depreciado"
+            "value" : "obsoleto"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "запрещен"
+            "value" : "не рекомендуется"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "kullanımdan kaldırıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "застарілий"
           }
         },
         "zh-Hans" : {
@@ -535,12 +595,6 @@
     },
     "No Block" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Без блок"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -562,7 +616,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No bloque"
+            "value" : "Sin bloque"
           }
         },
         "fr" : {
@@ -571,10 +625,22 @@
             "value" : "Pas de bloc"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई ब्लॉक नहीं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nincs blokk"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun Blocco"
+            "value" : "Nessun blocco"
           }
         },
         "ja" : {
@@ -592,7 +658,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen block"
+            "value" : "Geen blok"
           }
         },
         "pl" : {
@@ -619,6 +685,12 @@
             "value" : "Blok Yok"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без блоку"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -634,19 +706,13 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無字區"
+            "value" : "無區塊"
           }
         }
       }
     },
     "Unknown" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Неизвестно"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -677,10 +743,22 @@
             "value" : "Inconnu"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अज्ञात"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ismeretlen"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sconosciuta"
+            "value" : "Sconosciuto"
           }
         },
         "ja" : {
@@ -725,6 +803,12 @@
             "value" : "Bilinmeyen"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Невідомо"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -747,12 +831,6 @@
     },
     "Version:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Версия:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -781,6 +859,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्शन :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verzió:"
           }
         },
         "it" : {
@@ -829,6 +919,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sürüm:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версія:"
           }
         },
         "zh-Hans" : {

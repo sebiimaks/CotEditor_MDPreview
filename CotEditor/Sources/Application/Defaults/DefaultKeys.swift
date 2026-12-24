@@ -34,6 +34,7 @@ extension DefaultKeys {
     static let noDocumentOnLaunchOption = RawRepresentableDefaultKey<NoDocumentOnLaunchOption>("noDocumentOnLaunchOption")
     static let enablesAutosaveInPlace = DefaultKey<Bool>("enablesAutosaveInPlace")
     static let documentConflictOption = RawRepresentableDefaultKey<DocumentConflictOption>("documentConflictOption")
+    static let syncsSettings = DefaultKey<Bool>("syncsSettings")
     static let suppressesInconsistentLineEndingAlert = DefaultKey<Bool>("suppressesInconsistentLineEndingAlert")
     static let checksUpdatesForBeta = DefaultKey<Bool>("checksUpdatesForBeta")
     
@@ -56,6 +57,7 @@ extension DefaultKeys {
     static let windowWidth = DefaultKey<Double?>("windowWidth")
     static let windowHeight = DefaultKey<Double?>("windowHeight")
     static let showLineNumbers = DefaultKey<Bool>("showLineNumbers")
+    static let showsGitChanges = DefaultKey<Bool>("showsGitChanges")
     static let showInvisibles = DefaultKey<Bool>("showInvisibles")
     static let showInvisibleNewLine = DefaultKey<Bool>("showInvisibleNewLine")
     static let showInvisibleTab = DefaultKey<Bool>("showInvisibleTab")
@@ -108,6 +110,14 @@ extension DefaultKeys {
     // Snippets
     static let snippets = DefaultKey<[[String: String]]>("snippets")
     static let fileDropArray = DefaultKey<[[String: String]]>("fileDropArray")
+    
+    // Integration
+    static let enablesRemoteEditing = DefaultKey<Bool>("enablesRemoteEditing")
+    static let prefersEditorConfig = DefaultKey<Bool>("prefersEditorConfig")
+    static let gitExecutablePath = DefaultKey<String?>("gitExecutablePath")
+    static let gitGlobalIgnoreFileBookmark = DefaultKey<Data?>("gitGlobalIgnoreFileBookmark")
+    static let folderAccessBookmarks = DefaultKey<[String: Data]>("folderAccessBookmarks")
+    static let remoteEditingPort = DefaultKey<Int>("remoteEditingPort")
     
     // Donation
     static let donationBadgeType = RawRepresentableDefaultKey<BadgeType>("donationBadgeType")

@@ -41,6 +41,18 @@
             "value" : "toutes les"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "az összes"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -74,19 +86,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "todas"
+            "value" : "todas as"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "все"
+            "value" : "всем"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "tümü"
+            "value" : "tümüyle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "усім"
           }
         },
         "zh-Hans" : {
@@ -149,6 +167,18 @@
             "value" : "l’une des"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी एक"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bármely"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -182,19 +212,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "qualquer uma"
+            "value" : "qualquer uma das"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "любые"
+            "value" : "хотя бы одному"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "herhangi biri"
+            "value" : "herhangi biriyle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "будь-якій"
           }
         },
         "zh-Hans" : {
@@ -257,6 +293,18 @@
             "value" : "Satisfaire à"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नीचे दी गई शर्तों में से"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájlok, amelyek megfelelnek"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -302,7 +350,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aşağıdaki koşullardan"
+            "value" : "Aşağıdaki koşulların"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповідає"
           }
         },
         "zh-Hans" : {
@@ -332,7 +386,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "z následujících podmínek:"
+            "value" : "z následujících podmínek:"
           }
         },
         "de" : {
@@ -363,6 +417,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "conditions suivantes :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "से मेल खाएँ :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alábbi feltételnek:"
           }
         },
         "it" : {
@@ -398,7 +464,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "das condições a seguir:"
+            "value" : "condições a seguir:"
           }
         },
         "ru" : {
@@ -410,7 +476,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ile eşleştir:"
+            "value" : "eşleştir:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "з наведених умов:"
           }
         },
         "zh-Hans" : {
@@ -472,6 +544,18 @@
             "value" : "Le périmètre contient une règle sans valeur."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्कोप में बिना मान वाला एक नियम है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hatókör érték nélküli szabályt tartalmaz."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -518,6 +602,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kapsamda değeri olmayan bir kural var."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Область містить правило без значення."
           }
         },
         "zh-Hans" : {
@@ -579,6 +669,18 @@
             "value" : "Le périmètre contient une expression régulière non valide."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्कोप में एक अमान्य रेगुलर एक्सप्रेशन है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A hatókör érvénytelen reguláris kifejezést tartalmaz."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -627,6 +729,12 @@
             "value" : "Kapsamda geçersiz bir düzenli ifade var."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Область містить некоректний регулярний вираз."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -651,12 +759,6 @@
       "comment" : "This is immediately followed by the value field.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "съдържа"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -691,6 +793,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "contient"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शामिल है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tartalmazza"
           }
         },
         "it" : {
@@ -741,6 +855,12 @@
             "value" : "içeriyor"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "містить"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -765,12 +885,6 @@
       "comment" : "This is immediately followed by the value field.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "не съдържа"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -805,6 +919,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ne contient pas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शामिल नहीं है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nem tartalmazza"
           }
         },
         "it" : {
@@ -855,6 +981,12 @@
             "value" : "içermiyor"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не містить"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -879,12 +1011,6 @@
       "comment" : "This is immediately followed by the value field.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "завършва с"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -919,6 +1045,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "se termine par"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इससे समाप्त होता है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "így végződik"
           }
         },
         "it" : {
@@ -969,6 +1107,12 @@
             "value" : "ile bitiyor"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "закінчується на"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -993,12 +1137,6 @@
       "comment" : "This is immediately followed by the value field.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "е"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1026,13 +1164,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "es/está"
+            "value" : "es"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "est"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ez"
           }
         },
         "it" : {
@@ -1083,6 +1233,12 @@
             "value" : "eşittir"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "є"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1107,12 +1263,6 @@
       "comment" : "This is immediately followed by the value field.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "не е"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1140,13 +1290,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "no es/está"
+            "value" : "no es"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "n’est pas"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नहीं है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nem ez"
           }
         },
         "it" : {
@@ -1195,6 +1357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "eşit değildir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не є"
           }
         },
         "zh-Hans" : {
@@ -1257,6 +1425,18 @@
             "value" : "correspond à l’expression régulière"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेगुलर एक्सप्रेशन से मेल खाता है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "egyezik a reguláris kifejezéssel"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1296,13 +1476,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "совпадает с регулярным выражением"
+            "value" : "соответствует регулярному выражению"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "düzenli ifade ile eşleşir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "відповідає регулярному виразу"
           }
         },
         "zh-Hans" : {
@@ -1329,12 +1515,6 @@
       "comment" : "This is immediately followed by the value field.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "започва с"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1369,6 +1549,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "commence par"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इससे शुरू होता है"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "így kezdődik"
           }
         },
         "it" : {
@@ -1419,6 +1611,12 @@
             "value" : "ile başlıyor"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "починається з"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1442,12 +1640,6 @@
     "FileScope.Rule.Target.fileExtension.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разширение на файл"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1482,6 +1674,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Extension de fichier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल एक्सटेंशन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájlkiterjesztés"
           }
         },
         "it" : {
@@ -1532,6 +1736,12 @@
             "value" : "Dosya uzantısı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розширення файлу"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1555,12 +1765,6 @@
     "FileScope.Rule.Target.filename.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Име на файл"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1595,6 +1799,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom du fichier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल नाम"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájlnév"
           }
         },
         "it" : {
@@ -1645,6 +1861,12 @@
             "value" : "Dosya adı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імʼя файлу"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1668,16 +1890,10 @@
     "FileScope.Rule.Target.filePath.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Път към файл"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cesta k souboru"
+            "value" : "Cesta k souboru"
           }
         },
         "de" : {
@@ -1710,6 +1926,18 @@
             "value" : "Chemin du fichier"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल पथ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájl útvonala"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1737,7 +1965,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ruta de archivo"
+            "value" : "Ścieżka pliku"
           }
         },
         "pt" : {
@@ -1756,6 +1984,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dosya yolu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шлях до файлу"
           }
         },
         "zh-Hans" : {
@@ -1779,6 +2013,7 @@
       }
     },
     "Save as Named Scope…" : {
+      "comment" : "verb; button",
       "localizations" : {
         "cs" : {
           "stringUnit" : {
@@ -1808,6 +2043,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Enregistrer comme périmètre nommé…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नामित स्कोप के रूप में सहेजें…"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentés elnevezett hatókörként…"
           }
         },
         "it" : {
@@ -1858,6 +2105,12 @@
             "value" : "Adlı Kapsam Olarak Kaydet…"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зберегти як іменовану область…"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1881,12 +2134,6 @@
     "ScopeSaveView.field.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Име"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1921,6 +2168,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नाम"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Név"
           }
         },
         "it" : {
@@ -1971,6 +2230,12 @@
             "value" : "Ad"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назва"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1992,14 +2257,9 @@
       }
     },
     "ScopeSaveView.label" : {
+      "comment" : "refer to Apple’s translation in AppKit.framework",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запази като:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2034,6 +2294,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrer sous :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐसे सहेजें :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentés mint:"
           }
         },
         "it" : {
@@ -2082,6 +2354,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Farklı Kaydet:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зберегти як:"
           }
         },
         "zh-Hans" : {

@@ -44,7 +44,7 @@ struct UnicodeInputView: View {
                     .accessibilityHidden(self.character == nil)
                     .frame(minWidth: 30, minHeight: 30)
                 
-                Text(self.characterInformation ?? String(localized: "Invalid code", table: "UnicodeInput"))
+                Text(self.characterInformation ?? String(localized: "Invalid code", table: "UnicodeInput", comment: "noun; message"))
                     .help(self.characterInformation ?? "")
                     .controlSize(.small)
                     .textSelection(.enabled)
@@ -57,29 +57,31 @@ struct UnicodeInputView: View {
                 .onSubmit(self.submit)
                 .inset(.leading, 18)
                 .monospacedDigit()
+                .accessibilityLabel(.init("Unicode code point", table: "UnicodeInput", comment: "noun; accessibility label"))
                 .overlay(alignment: .leadingFirstTextBaseline) {
                     Menu {
                         let scalars = UserDefaults.standard[.unicodeHistory]
                             .compactMap(UTF32.CodeUnit.init(codePoint:))
                             .compactMap(UnicodeScalar.init)
                         
-                        Section(.init("Recents", table: "UnicodeInput", comment: "menu header")) {
+                        Section(.init("Recents", table: "UnicodeInput", comment: "menu item header")) {
                             ForEach(scalars, id: \.self) { scalar in
                                 Button {
                                     self.codePoint = scalar.codePoint
                                 } label: {
-                                    Text(AttributedString(scalar.codePoint.padding(toLength: 9, withPad: " ", startingAt: 0)) +
+                                    Text(AttributedString(scalar.codePoint.padding(toLength: 9, withPad: " ", startingAt: 0), attributes: .init()
+                                        .font(Font(NSFont.alternativeMonospacedSystemFont())
+                                             )) +
                                          AttributedString(scalar.name ?? "–", attributes: .init()
                                             .foregroundColor(.secondary)
                                             .font(.footnote)
                                          ))
-                                    .monospacedDigit()
                                 }
                             }
                         }
                         
                         if !scalars.isEmpty {
-                            Button(.init("Clear Recents", table: "UnicodeInput", comment: "button label"),
+                            Button(.init("Clear Recents", table: "UnicodeInput", comment: "verb; menu item"),
                                    role: .destructive, action: self.clearRecents)
                         }
                     } label: {

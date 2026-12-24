@@ -26,6 +26,11 @@
 /// The object invokes the registered action after a specific time interval elapses since the last call.
 @MainActor final class Debouncer {
     
+    // MARK: Public Properties
+    
+    var isScheduled: Bool  { self.task != nil }
+    
+    
     // MARK: Private Properties
     
     private let action: @MainActor @Sendable () -> Void
@@ -65,7 +70,7 @@
         
         self.task?.cancel()
         self.task = Task { [weak self] in
-            try await Task.sleep(for: delay)
+            try await Task.sleep(for: delay, tolerance: delay / 5)
             try Task.checkCancellation()
             
             guard let self else { return }

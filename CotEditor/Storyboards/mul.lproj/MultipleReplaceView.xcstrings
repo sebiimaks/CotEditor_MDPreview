@@ -5,12 +5,6 @@
       "comment" : "Class = \"NSButtonCell\"; title = \"In Selection\"; ObjectID = \"4lm-Fu-Fcf\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В Избор"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45,6 +39,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dans la sélection"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चयन में"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kijelölésben"
           }
         },
         "it" : {
@@ -86,13 +92,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В выбранном"
+            "value" : "В выделенном"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçimde Bul"
+            "value" : "Seçimde"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вибраному"
           }
         },
         "zh-Hans" : {
@@ -116,15 +128,9 @@
       }
     },
     "5Ey-vx-5Sm.title" : {
-      "comment" : "Class = \"NSTextFieldCell\"; title = \"Perform replacement using these rules in succession from the top down:\"; ObjectID = \"5Ey-vx-5Sm\";",
+      "comment" : "Class = \"NSTextFieldCell\"; title = \"Replace using these rules in order, from top to bottom:\"; ObjectID = \"5Ey-vx-5Sm\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Извършете подмяна, като използвате тези правила последователно отгоре надолу:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -134,31 +140,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unter Verwendung dieser Regeln nacheinander von oben nach unten durch ersetzen:"
+            "value" : "Mit diesen Regeln der Reihe nach von oben nach unten ersetzen:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Perform replacement using these rules in succession from the top down:"
+            "value" : "Replace using these rules in order, from top to bottom:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perform replacement using these rules in succession from the top down:"
+            "value" : "Replace using these rules in order, from top to bottom:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Realice el reemplazo utilizando estas reglas en sucesión de arriba hacia abajo:"
+            "value" : "Reemplaza usando estas reglas en orden, de arriba abajo:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remplacer le texte en appliquant ces règles successivement, du haut vers le bas :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इन नियमों का उपयोग करके ऊपर से नीचे क्रमिक रूप से प्रतिस्थापन करें :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csere ezekkel a szabályokkal, sorban, fentről lefelé:"
           }
         },
         "it" : {
@@ -182,19 +200,19 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voer vervanging uit door deze regels opeenvolgend van boven naar beneden te gebruiken:"
+            "value" : "Vervang met deze regels, op volgorde van boven naar beneden:"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wykonaj zastąpienie używając poniższych reguł w kolejności od góry do dołu:"
+            "value" : "Wykonaj zastąpienie, używając poniższych reguł w kolejności od góry do dołu:"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar estas regras consecutivamente para substituir:"
+            "value" : "Substitua o texto usando estas regras em sequência, de cima para baixo:"
           }
         },
         "ru" : {
@@ -207,6 +225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Değişimi bu kuralları yukarıdan aşağı sırada kullanarak gerçekleştir:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виконувати заміну за цими правилами послідовно згори вниз:"
           }
         },
         "zh-Hans" : {
@@ -233,12 +257,6 @@
       "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Highlight all matches of the replacement rules.\"; ObjectID = \"99C-Bz-ySi\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отбележи всички съвпадения по правилата за замяна."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -248,7 +266,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle Treffer der Ersetzungsregeln markieren."
+            "value" : "Markiere alle Treffer der Ersetzungsregeln."
           }
         },
         "en" : {
@@ -266,13 +284,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resalte todas las coincidencias de las reglas de reemplazo."
+            "value" : "Resaltar todas las coincidencias de las reglas de reemplazo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mettre en surbrillance toutes les correspondances des règles de remplacement."
+            "value" : "Surlignez toutes les correspondances des règles de remplacement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रतिस्थापन नियमों के सभी मिलान हाइलाइट करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A csereszabályok összes találatának kiemelése."
           }
         },
         "it" : {
@@ -302,7 +332,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wyróżnij wszystkie dopasowania reguł zastąpienia."
+            "value" : "Wyróżnij wszystkie dopasowania reguł zastąpienia"
           }
         },
         "pt" : {
@@ -314,13 +344,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выделите все совпадения правил замены."
+            "value" : "Выделить все совпадения правил замены."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Değişim kurallarının tüm eşleşmelerini vurgula"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підсвітити всі збіги за правилами заміни."
           }
         },
         "zh-Hans" : {
@@ -347,12 +383,6 @@
       "comment" : "Class = \"NSTableColumn\"; headerCell.title = \"IC\"; ObjectID = \"d3o-yf-jB4\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IC"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -387,6 +417,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IC"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IC"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KN"
           }
         },
         "it" : {
@@ -437,6 +479,12 @@
             "value" : "BY"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IC"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -458,15 +506,9 @@
       }
     },
     "d3o-yf-jB4.headerToolTip" : {
-      "comment" : "Class = \"NSTableColumn\"; headerToolTip = \"Ignore Cases\"; ObjectID = \"d3o-yf-jB4\";",
+      "comment" : "Class = \"NSTableColumn\"; headerToolTip = \"Ignore Case\"; ObjectID = \"d3o-yf-jB4\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Игнориране на регистъра"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -482,13 +524,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Ignore Cases"
+            "value" : "Ignore Case"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignore Cases"
+            "value" : "Ignore Case"
           }
         },
         "es" : {
@@ -501,6 +543,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorer la casse"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केस अनदेखा करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kis- és nagybetűk azonosak"
           }
         },
         "it" : {
@@ -518,7 +572,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "대소문자 무시"
+            "value" : "대소문자를 구분하지 않습니다."
           }
         },
         "nl" : {
@@ -548,7 +602,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Harf Biçimlerini Yok Say"
+            "value" : "Büyük-Küçük Harf Fark Etmez"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ігнорувати регістр"
           }
         },
         "zh-Hans" : {
@@ -575,12 +635,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Invalid rules will be skipped.\"; ObjectID = \"gRf-KM-GZo\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Невалидните правила ще бъдат пропуснати."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -614,7 +668,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les règles invalides seront sautées."
+            "value" : "Les règles non valides seront sautées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमान्य नियम छोड़ दिए जाएँगे।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az érvénytelen szabályok kimaradnak."
           }
         },
         "it" : {
@@ -665,6 +731,12 @@
             "value" : "Geçersiz kurallar atlanacaktır."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Некоректні правила буде пропущено."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -689,12 +761,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"5 REPLACED\"; ObjectID = \"HU0-YI-OIX\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "5 ЗАМЕНЕН"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -708,12 +774,6 @@
       "comment" : "Class = \"NSButton\"; ibExternalAccessibilityDescription = \"Advanced options\"; ObjectID = \"i8z-Xa-PxI\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разширени опции"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -723,7 +783,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erweitere Optionen"
+            "value" : "Erweiterte Optionen"
           }
         },
         "en" : {
@@ -748,6 +808,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Options avancées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उन्नत विकल्प"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haladó beállítások"
           }
         },
         "it" : {
@@ -798,6 +870,12 @@
             "value" : "Gelişmiş seçenekler"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розширені параметри"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -822,12 +900,6 @@
       "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Show advanced options\"; ObjectID = \"i8z-Xa-PxI\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Покажи разширените опции"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -837,7 +909,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erweitere Optionen einblenden"
+            "value" : "Erweiterte Optionen einblenden"
           }
         },
         "en" : {
@@ -864,6 +936,18 @@
             "value" : "Afficher les options avancées"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उन्नत विकल्प दिखाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haladó beállítások megjelenítése"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -879,7 +963,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "고급 옵션 보기"
+            "value" : "고급 옵션을 표시합니다."
           }
         },
         "nl" : {
@@ -897,7 +981,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostrar opções avançadas"
+            "value" : "Mostrar Opções Avançadas"
           }
         },
         "ru" : {
@@ -910,6 +994,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gelişmiş seçenekleri göster"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати розширені параметри"
           }
         },
         "zh-Hans" : {
@@ -933,43 +1023,37 @@
       }
     },
     "I23-3I-yq5.ibShadowedToolTip" : {
-      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to ignore character case on search.\"; ObjectID = \"I23-3I-yq5\";",
+      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to ignore case when searching.\"; ObjectID = \"I23-3I-yq5\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Изберете, за да игнорирате главните и главни букви при търсене."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chcete-li při hledání ignorovat velikost písmen vyberte tuto volbu."
+            "value" : "Chcete-li při hledání ignorovat velikost písmen, vyberte tuto volbu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auswählen, um beim Suchen Groß-/Kleinschreibung zu ignorieren."
+            "value" : "Wähle diese Option, um beim Suchen Groß-/Kleinschreibung zu ignorieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Select to ignore character case on search."
+            "value" : "Select to ignore case when searching."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to ignore character case on search."
+            "value" : "Select to ignore case when searching."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccione para ignorar las mayúsculas y minúsculas de los caracteres en la búsqueda."
+            "value" : "Seleccionar para ignorar las mayúsculas y minúsculas en la búsqueda."
           }
         },
         "fr" : {
@@ -978,10 +1062,22 @@
             "value" : "Sélectionnez pour ignorer la casse lors de la recherche."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोज में वर्ण केस अनदेखा करने के लिए चुनें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha bejelöli, a keresés nem különbözteti meg a kis- és nagybetűket."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selezionare per ignorare maiuscole/minuscole nella ricerca."
+            "value" : "Seleziona per ignorare maiuscole/minuscole nella ricerca."
           }
         },
         "ja" : {
@@ -993,7 +1089,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "대소문자를 무시하고 검색하려면 선택하십시오."
+            "value" : "대소문자를 구분하지 않고 검색합니다."
           }
         },
         "nl" : {
@@ -1005,7 +1101,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zaznacz, aby ignorować wielkość liter przy wyszukiwaniu."
+            "value" : "Zaznacz, aby ignorować wielkość liter podczas wyszukiwania"
           }
         },
         "pt" : {
@@ -1017,13 +1113,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите чтобы игнорировать регистр символов при поиске"
+            "value" : "Установите флажок, чтобы игнорировать регистр символов при поиске."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aramada harf biçimini yok saymak için seçin."
+            "value" : "Aramada büyük-küçük harf farkını yok say"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкніть, щоб ігнорувати регістр символів під час пошуку."
           }
         },
         "zh-Hans" : {
@@ -1050,12 +1152,6 @@
       "comment" : "Class = \"NSButtonCell\"; title = \"Highlight All\"; ObjectID = \"kdu-Ni-M64\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Маркирай всички"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1090,6 +1186,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout surligner"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी हाइलाइट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Összes kiemelése"
           }
         },
         "it" : {
@@ -1140,6 +1248,12 @@
             "value" : "Tümünü Vurgula"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підсвітити все"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1164,12 +1278,6 @@
       "comment" : "Class = \"NSTableColumn\"; headerToolTip = \"Enable\"; ObjectID = \"KTe-1r-oHM\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Активиране"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1197,13 +1305,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Habilitar"
+            "value" : "Activar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सक्षम करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Engedélyezés"
           }
         },
         "it" : {
@@ -1221,7 +1341,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜짐"
+            "value" : "대치 규칙을 활성화합니다."
           }
         },
         "nl" : {
@@ -1239,7 +1359,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative"
+            "value" : "Ativar"
           }
         },
         "ru" : {
@@ -1252,6 +1372,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etkinleştir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкнути"
           }
         },
         "zh-Hans" : {
@@ -1278,12 +1404,6 @@
       "comment" : "Class = \"NSButtonCell\"; title = \"Replace All\"; ObjectID = \"LI2-Hh-D6g\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Замени всички"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1318,6 +1438,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout remplacer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी बदलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Összes cseréje"
           }
         },
         "it" : {
@@ -1368,6 +1500,12 @@
             "value" : "Tümünü Değiştir"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замінити всі"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1389,43 +1527,37 @@
       }
     },
     "Lk4-Ym-IrV.ibShadowedToolTip" : {
-      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to search with regular expression.\"; ObjectID = \"Lk4-Ym-IrV\";",
+      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to search using regular expressions.\"; ObjectID = \"Lk4-Ym-IrV\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Изберете за търсене с регулярен израз."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chcete-li hledat pomocí regulárního výrazu vyberte tuto volbu."
+            "value" : "Chcete-li hledat pomocí regulárního výrazu, vyberte tuto volbu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auswählen, um mit regulärem Ausdruck zu suchen."
+            "value" : "Wähle diese Option, um mit einem regulären Ausdruck zu suchen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Select to search with regular expression."
+            "value" : "Select to search using regular expressions."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to search with regular expression."
+            "value" : "Select to search using regular expressions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccione para buscar con expresión regular."
+            "value" : "Seleccionar para buscar con expresiones regulares."
           }
         },
         "fr" : {
@@ -1434,10 +1566,22 @@
             "value" : "Sélectionnez pour rechercher à l’aide d’une expression régulière."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेगुलर एक्सप्रेशन से खोजने के लिए चुनें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha bejelöli, a keresés reguláris kifejezéssel történik."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selezionare per la ricerca di un’espressione regolare."
+            "value" : "Seleziona per cercare con le espressioni regolari."
           }
         },
         "ja" : {
@@ -1449,19 +1593,19 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정규표현식으로 검색하려면 선택하십시오."
+            "value" : "정규 표현식으로 검색합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecteer om te zoeken met reguliere expressie."
+            "value" : "Selecteer om te zoeken met reguliere expressies."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zaznacz, aby szukać z użyciem wyrażenia regularnego."
+            "value" : "Zaznacz, aby szukać z użyciem wyrażenia regularnego"
           }
         },
         "pt" : {
@@ -1473,13 +1617,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите чтобы использовать поиск по регулярному выражению."
+            "value" : "Установите флажок, чтобы использовать регулярные выражения при поиске."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Düzenli ifade ile aramak için seçin."
+            "value" : "Düzenli ifadeyle ara"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкніть, щоб шукати за регулярним виразом."
           }
         },
         "zh-Hans" : {
@@ -1506,12 +1656,6 @@
       "comment" : "Class = \"NSTableColumn\"; headerCell.title = \"Replace With\"; ObjectID = \"nRC-aM-NZ2\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заменете с"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1521,7 +1665,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ersetze mit"
+            "value" : "Ersetzen durch"
           }
         },
         "en" : {
@@ -1539,13 +1683,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reemplazar Con"
+            "value" : "Reemplazar con"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remplacer par"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इससे बदलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csere erre"
           }
         },
         "it" : {
@@ -1569,7 +1725,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vervang met"
+            "value" : "Vervang door"
           }
         },
         "pl" : {
@@ -1596,6 +1752,12 @@
             "value" : "Şununla Değiştir"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замінити на"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1611,7 +1773,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "取代"
+            "value" : "取代為"
           }
         }
       }
@@ -1620,12 +1782,6 @@
       "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Replace all matches according to the replacement rules.\"; ObjectID = \"Nth-za-4Ad\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заменете всички съвпадения според правилата за замяна."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1635,7 +1791,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle Treffer gemäß den Ersetzungsregeln ersetzen."
+            "value" : "Ersetze alle Treffer gemäß den Ersetzungsregeln."
           }
         },
         "en" : {
@@ -1653,13 +1809,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reemplace todas las coincidencias de acuerdo con las reglas de reemplazo."
+            "value" : "Reemplazar todas las coincidencias según las reglas de reemplazo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remplace toutes les correspondances selon les règles de remplacement."
+            "value" : "Remplacez toutes les correspondances selon les règles de remplacement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रतिस्थापन नियमों के अनुसार सभी मिलान बदलें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az összes találat cseréje a csereszabályok szerint."
           }
         },
         "it" : {
@@ -1689,7 +1857,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zastąp wszystkie dopasowania zgodnie z regułami zastąpienia."
+            "value" : "Zastąp wszystkie dopasowania zgodnie z regułami zastąpienia"
           }
         },
         "pt" : {
@@ -1701,13 +1869,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Замените все совпадения в соответствии с правилами замены."
+            "value" : "Заменить все совпадения в соответствии с правилами замены."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tüm eşleşmeleri değişim kurallarına göre değiştir."
+            "value" : "Tüm eşleşmeleri değişim kurallarına göre değiştir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замінити всі збіги відповідно до правил заміни."
           }
         },
         "zh-Hans" : {
@@ -1731,55 +1905,61 @@
       }
     },
     "pfM-xk-MrN.ibShadowedToolTip" : {
-      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to replace text only in selection.\"; ObjectID = \"pfM-xk-MrN\";",
+      "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to replace only in the selection.\"; ObjectID = \"pfM-xk-MrN\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Изберете, за да замените текст само в селекцията."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chcete-li nahradit text pouze ve výběru vyberte tuto volbu."
+            "value" : "Chcete-li nahradit text pouze ve výběru, vyberte tuto volbu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auswählen, um nur in der Auswahl zu suchen."
+            "value" : "Wähle diese Option, um nur Text in der Auswahl zu ersetzen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Select to replace text only in selection."
+            "value" : "Select to replace only in the selection."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select to replace text only in selection."
+            "value" : "Select to replace only in the selection."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccione para reemplazar el texto solo en la selección."
+            "value" : "Seleccionar para reemplazar texto solo en la selección."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélectionnez pour rechercher le texte seulement dans la sélection."
+            "value" : "Sélectionnez pour remplacer le texte seulement dans la sélection."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केवल चयन में टेक्स्ट बदलने के लिए चुनें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha bejelöli, a csere csak a kijelölt szövegre terjed ki."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selezionare per ricercare testo solo all’interno della selezione."
+            "value" : "Seleziona per sostituire il testo solo nella selezione."
           }
         },
         "ja" : {
@@ -1791,7 +1971,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택된 부분에서만 텍스트를 대치하려면 선택하십시오."
+            "value" : "선택한 부분에서만 텍스트를 대치합니다."
           }
         },
         "nl" : {
@@ -1803,37 +1983,43 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zaznacz, aby zastąpić tekst jedynie w zaznaczeniu."
+            "value" : "Zaznacz, aby zastąpić tekst tylko w zaznaczeniu"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecione para buscar apenas no texto da seleção."
+            "value" : "Selecione para substituir o texto apenas na seleção."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите, чтобы заменить текст только в выделенном."
+            "value" : "Установите флажок, чтобы заменять текст только в выделенном."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yalnızca seçimde metin değiştirmek için seçin."
+            "value" : "Yalnızca seçili metni değiştir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкніть, щоб замінювати текст лише у вибраному."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选中仅在选择范围内进行文本查找。"
+            "value" : "选中后，仅替换所选范围内的文本。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選中僅在選擇範圍內進行文字尋找。"
+            "value" : "勾選後，僅取代所選範圍內的文字。"
           }
         },
         "zh-HK" : {
@@ -1848,12 +2034,6 @@
       "comment" : "Class = \"NSButton\"; ibShadowedToolTip = \"Select to use this replacement rule.\"; ObjectID = \"PuQ-No-wC1\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Изберете, за да използвате това правило за заместване."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1863,7 +2043,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auswählen, um diese Regel zu benutzen."
+            "value" : "Wähle diese Option, um diese Regel zu benutzen."
           }
         },
         "en" : {
@@ -1881,13 +2061,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seleccione para usar esta regla de reemplazo."
+            "value" : "Seleccionar para usar esta regla de reemplazo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sélectionnez pour utiliser cette règle de remplacement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस प्रतिस्थापन नियम को उपयोग करने के लिए चुनें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha bejelöli, a csere ezt a szabályt is alkalmazza."
           }
         },
         "it" : {
@@ -1905,7 +2097,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 대치 규칙을 사용하려면 선택하십시오."
+            "value" : "이 대치 규칙을 사용합니다."
           }
         },
         "nl" : {
@@ -1917,25 +2109,31 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zaznacz, aby użyć tej reguły zastąpienia."
+            "value" : "Zaznacz, aby użyć tej reguły zastąpienia"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selecione esta regra na para usar na substituição"
+            "value" : "Selecione para usar esta regra de substituição."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите, чтобы использовать это правило замены."
+            "value" : "Установите флажок, чтобы использовать это правило замены."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu değişim kuralını kullanmak için seç."
+            "value" : "Bu değişim kuralını kullan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкніть, щоб використовувати це правило заміни."
           }
         },
         "zh-Hans" : {
@@ -1962,12 +2160,6 @@
       "comment" : "Class = \"NSTableColumn\"; headerCell.title = \"Description\"; ObjectID = \"Rhy-iE-CIC\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Описание"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2002,6 +2194,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Description"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विवरण"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leírás"
           }
         },
         "it" : {
@@ -2052,6 +2256,12 @@
             "value" : "Açıklama"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опис"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2076,12 +2286,6 @@
       "comment" : "Class = \"NSTableColumn\"; headerCell.title = \"RE\"; ObjectID = \"VtR-Qz-MBf\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RE"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2116,6 +2320,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RE"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RE"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RK"
           }
         },
         "it" : {
@@ -2166,6 +2382,12 @@
             "value" : "Dİ"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RE"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2190,12 +2412,6 @@
       "comment" : "Class = \"NSTableColumn\"; headerToolTip = \"Regular Expression\"; ObjectID = \"VtR-Qz-MBf\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Редовен израз"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2223,13 +2439,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expresión Regular"
+            "value" : "Expresión regular"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Expression régulière"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेगुलर एक्सप्रेशन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguláris kifejezés"
           }
         },
         "it" : {
@@ -2247,7 +2475,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정규표현식"
+            "value" : "정규 표현식을 사용합니다."
           }
         },
         "nl" : {
@@ -2280,6 +2508,12 @@
             "value" : "Düzenli İfade"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регулярний вираз"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2304,12 +2538,6 @@
       "comment" : "Class = \"NSTableColumn\"; headerCell.title = \"Find\"; ObjectID = \"zee-UW-TVR\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Търсене"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2344,6 +2572,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ढूँढें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keresés"
           }
         },
         "it" : {
@@ -2392,6 +2632,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bul"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пошук"
           }
         },
         "zh-Hans" : {

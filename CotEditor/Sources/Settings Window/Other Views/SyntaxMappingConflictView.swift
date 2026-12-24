@@ -66,6 +66,7 @@ struct SyntaxMappingConflictView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Syntax Mapping Conflicts", tableName: "SyntaxMappingConflict", comment: "heading")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
                 .accessibilityHeading(.h1)
             Text("The following file mapping rules are registered in multiple syntaxes. CotEditor uses the first syntax automatically. To resolve conflicts, edit each syntax definition.", tableName: "SyntaxMappingConflict")
             
@@ -82,7 +83,7 @@ struct SyntaxMappingConflictView: View {
             HStack {
                 HelpLink(anchor: "syntax_file_mapping")
                 Spacer()
-                Button(.ok, role: .close) {
+                Button(role: .close) {
                     self.dismiss()
                 }.keyboardShortcut(.defaultAction)
             }
@@ -99,16 +100,16 @@ private struct ConflictTable: View {
     
     typealias Item = FileMappingConflict
     
-    var name: LocalizedStringResource
+    var nameResource: LocalizedStringResource
     @State var items: [Item]
     
     @State private var selection: Item.ID?
     @State private var sortOrder = [KeyPathComparator(\Item.name)]
     
     
-    init(_ name: LocalizedStringResource, items: [Item]) {
+    init(_ nameResource: LocalizedStringResource, items: [Item]) {
         
-        self.name = name
+        self.nameResource = nameResource
         self.items = items
     }
     
@@ -117,11 +118,11 @@ private struct ConflictTable: View {
         
         Section {
             Table(self.items, selection: $selection, sortOrder: $sortOrder) {
-                TableColumn(self.name, value: \.name)
-                TableColumn(.init("Used syntax", table: "SyntaxMappingConflict", comment: "table column header"), value: \.primarySyntax) {
+                TableColumn(self.nameResource, value: \.name)
+                TableColumn(.init("Syntax in use", table: "SyntaxMappingConflict", comment: "table column header"), value: \.primarySyntax) {
                     Text($0.primarySyntax).fontWeight(.semibold)
                 }
-                TableColumn(.init("Duplicated syntaxes", table: "SyntaxMappingConflict", comment: "table column header"), sortUsing: KeyPathComparator(\.duplicatedSyntaxes.first)) {
+                TableColumn(.init("Duplicate syntaxes", table: "SyntaxMappingConflict", comment: "table column header"), sortUsing: KeyPathComparator(\.duplicatedSyntaxes.first)) {
                     Text($0.duplicatedSyntaxes, format: .list(type: .and, width: .narrow))
                 }
             }
@@ -132,7 +133,7 @@ private struct ConflictTable: View {
             .frame(minHeight: 80, idealHeight: 120)
             
         } header: {
-            Text(self.name).fontWeight(.medium)
+            Text(self.nameResource).fontWeight(.medium)
         }
     }
 }

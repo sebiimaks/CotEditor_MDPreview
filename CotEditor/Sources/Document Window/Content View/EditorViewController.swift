@@ -26,7 +26,6 @@
 
 import AppKit
 import SwiftUI
-import Combine
 import Defaults
 
 final class EditorViewController: NSSplitViewController {
@@ -38,20 +37,22 @@ final class EditorViewController: NSSplitViewController {
     
     // MARK: Private Properties
     
-    private let document: Document
+    private let document: TextDocument
     private let splitState: SplitState
     
     private lazy var outlineNavigator = OutlineNavigator()
     private lazy var textViewController = EditorTextViewController(document: self.document)
-    @ViewLoading private var navigationBarItem: NSSplitViewItem
+    private lazy var textViewItem = NSSplitViewItem(viewController: self.textViewController)
+    private var navigationBarItem: NSSplitViewItem?
+    private var navigationBarController: NSSplitViewItemAccessoryViewController?
     
     private var outlineObserver: Task<Void, Never>?
-    private var defaultObservers: Set<AnyCancellable> = []
+    private var defaultObservers: Set<DefaultsObservation> = []
     
     
     // MARK: Lifecycle
     
-    init(document: Document, splitState: SplitState) {
+    init(document: TextDocument, splitState: SplitState) {
         
         self.document = document
         self.splitState = splitState
@@ -60,6 +61,7 @@ final class EditorViewController: NSSplitViewController {
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -72,14 +74,18 @@ final class EditorViewController: NSSplitViewController {
         
         self.splitView.isVertical = false
         
-        // setup navigation bar
-        let navigationBar = NavigationBar(outlineNavigator: self.outlineNavigator, splitState: self.splitState)
-        self.navigationBarItem = NSSplitViewItem(viewController: NSHostingController(rootView: navigationBar))
-        self.navigationBarItem.isCollapsed = !UserDefaults.standard[.showNavigationBar]
-        self.addSplitViewItem(self.navigationBarItem)
+        self.addSplitViewItem(self.textViewItem)
         
-        // setup text view controller
-        self.addChild(self.textViewController)
+        // setup navigation bar
+        self.updateNavigationBarPlacement()
+        self.defaultObservers = [
+            UserDefaults.standard.observe(.showNavigationBar) { [weak self] in
+                self?.setNavigationBarHidden(!$0, animate: true)
+            },
+            UserDefaults.standard.observe(.prefersOpaqueBarBackground) { [weak self] _ in
+                self?.updateNavigationBarPlacement()
+            },
+        ]
         
         self.outlineNavigator.textView = self.textView
         
@@ -99,10 +105,6 @@ final class EditorViewController: NSSplitViewController {
                 self?.outlineNavigator.items = items
             }
         }
-        self.defaultObservers = [
-            UserDefaults.standard.publisher(for: .showNavigationBar)
-                .sink { [weak self] in self?.navigationBarItem.animator().isCollapsed = !$0 },
-        ]
     }
     
     
@@ -111,7 +113,6 @@ final class EditorViewController: NSSplitViewController {
         super.viewDidDisappear()
         
         self.outlineObserver?.cancel()
-        self.defaultObservers.removeAll()
     }
     
     
@@ -128,9 +129,9 @@ final class EditorViewController: NSSplitViewController {
         
         switch item.action {
             case #selector(toggleNavigationBar):
-                (item as? NSMenuItem)?.title = !self.navigationBarItem.isCollapsed
-                    ? String(localized: "Hide Navigation Bar", table: "MainMenu")
-                    : String(localized: "Show Navigation Bar", table: "MainMenu")
+                (item as? NSMenuItem)?.title = !self.isNavigationBarHidden
+                    ? String(localized: "Hide Navigation Bar", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Show Navigation Bar", table: "MainMenu", comment: "verb; menu item")
                 
             case #selector(openOutlineMenu):
                 return self.outlineNavigator.items?.isEmpty == false
@@ -153,14 +154,21 @@ final class EditorViewController: NSSplitViewController {
     /// Toggles visibility of navigation bar with fancy animation (sync all documents).
     @IBAction func toggleNavigationBar(_ sender: Any?) {
         
-        UserDefaults.standard[.showNavigationBar].toggle()
+        // toggle based on the actual state, because the outline menu command shows the bar without changing the setting
+        let isHidden = !self.isNavigationBarHidden
+        
+        UserDefaults.standard[.showNavigationBar] = !isHidden
+        self.setNavigationBarHidden(isHidden, animate: true)
     }
     
     
     /// Shows the menu items of the outline menu in the navigation bar.
     @IBAction func openOutlineMenu(_ sender: Any) {
         
-        self.navigationBarItem.isCollapsed = false
+        // place the outline menu in the window before opening it
+        self.setNavigationBarHidden(false)
+        self.view.layoutSubtreeIfNeeded()
+        
         self.outlineNavigator.isOutlinePickerPresented = true
     }
     
@@ -176,5 +184,65 @@ final class EditorViewController: NSSplitViewController {
     @IBAction func selectNextItemOfOutlineMenu(_ sender: Any?) {
         
         self.outlineNavigator.selectNextItem()
+    }
+    
+    
+    // MARK: Private Methods
+    
+    /// Whether the navigation bar is currently hidden.
+    private var isNavigationBarHidden: Bool {
+        
+        self.navigationBarController?.isHidden ?? self.navigationBarItem?.isCollapsed ?? true
+    }
+    
+    
+    /// Places the navigation bar either over the text view, to blend it with the toolbar, or above the text view, to keep both opaque.
+    private func updateNavigationBarPlacement() {
+        
+        let isOpaque = if #available(macOS 27.3, *) {
+            UserDefaults.standard[.prefersOpaqueBarBackground]
+        } else {
+            // avoid using the accessory, which has no background in the lower split pane (2026-07, macOS 27-beta.3, fixed in macOS 27.3, FB23877520)
+            true
+        }
+        
+        guard isOpaque ? self.navigationBarItem == nil : self.navigationBarController == nil else { return }
+        
+        let navigationBar = NavigationBar(outlineNavigator: self.outlineNavigator, splitState: self.splitState, isOpaque: isOpaque)
+        if isOpaque {
+            self.textViewItem.topAlignedAccessoryViewControllers = []
+            self.navigationBarController = nil
+            
+            let item = NSSplitViewItem(viewController: NSHostingController(rootView: navigationBar))
+            self.insertSplitViewItem(item, at: 0)
+            self.navigationBarItem = item
+        } else {
+            if let item = self.navigationBarItem {
+                self.removeSplitViewItem(item)
+                self.navigationBarItem = nil
+            }
+            
+            let controller = NSSplitViewItemAccessoryViewController()
+            controller.view = NSHostingView(rootView: navigationBar)
+            controller.automaticallyAppliesContentInsets = false
+            self.textViewItem.addTopAlignedAccessoryViewController(controller)
+            self.navigationBarController = controller
+        }
+        self.setNavigationBarHidden(!UserDefaults.standard[.showNavigationBar])
+    }
+    
+    
+    /// Shows or hides the navigation bar.
+    ///
+    /// - Parameters:
+    ///   - isHidden: Whether to hide the navigation bar.
+    ///   - animate: Whether to animate the change.
+    private func setNavigationBarHidden(_ isHidden: Bool, animate: Bool = false) {
+        
+        if let controller = self.navigationBarController {
+            (animate ? controller.animator() : controller).isHidden = isHidden
+        } else if let item = self.navigationBarItem {
+            (animate ? item.animator() : item).isCollapsed = isHidden
+        }
     }
 }

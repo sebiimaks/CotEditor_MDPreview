@@ -48,9 +48,17 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
     
     typealias NSViewType = NSScrollView
     
+    var titleKey: LocalizedStringResource?
     @Binding var text: String?
     
     @Environment(\.isEnabled) private var isEnabled
+    
+    
+    init(_ titleKey: LocalizedStringResource? = nil, text: Binding<String?>) {
+        
+        self.titleKey = titleKey
+        self._text = text
+    }
     
     
     func makeNSView(context: Context) -> NSScrollView {
@@ -62,6 +70,7 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         textView.font = .systemFont(ofSize: 0)
         textView.delegate = context.coordinator
         textView.textLayoutManager?.delegate = context.coordinator
+        context.coordinator.textView = textView
         
         return scrollView
     }
@@ -71,11 +80,18 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         
         guard let textView = nsView.documentView as? NSTextView else { return assertionFailure() }
         
+        context.coordinator.text = $text
+        
         textView.isEditable = self.isEnabled
+        textView.setAccessibilityLabel(self.titleKey.map { String(localized: $0) })
         
         guard textView.string != self.text else { return }
         
         textView.string = self.text ?? ""
+        
+        // discard the undo history for the previous text
+        context.coordinator.undoManager.removeAllActions()
+        
         if let storage = textView.textContentStorage {
             context.coordinator.tokenizer.invalidateTokens(in: storage)
         }
@@ -88,27 +104,49 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
     }
     
     
-    final class Coordinator: NSObject, NSTextViewDelegate, NSTextLayoutManagerDelegate {
+    @MainActor final class Coordinator: NSObject, NSTextViewDelegate, NSTextLayoutManagerDelegate {
         
         let tokenizer: Tokenizer
+        let undoManager = UndoManager()
         
-        @Binding private var text: String?
+        var text: Binding<String?>
+        weak var textView: NSTextView?
         
         
         init(text: Binding<String?>) {
             
             self.tokenizer = Variable.makeTokenizer()
-            self._text = text
+            self.text = text
+            
+            super.init()
+            
+            // -> NSTextView doesn’t notify text changes by undo/redo when using TextKit 2 (2026-12, macOS 27).
+            for name in [Notification.Name.NSUndoManagerDidUndoChange, .NSUndoManagerDidRedoChange] {
+                NotificationCenter.default.addObserver(self, selector: #selector(didUndoText), name: name, object: self.undoManager)
+            }
+        }
+        
+        
+        /// Notifies the text change by undo/redo.
+        @objc private func didUndoText(_ notification: Notification) {
+            
+            self.textView?.didChangeText()
         }
         
         
         // MARK: Text View Delegate
         
+        func undoManager(for view: NSTextView) -> UndoManager? {
+            
+            self.undoManager
+        }
+        
+        
         func textDidChange(_ notification: Notification) {
             
             guard let textView = notification.object as? NSTextView else { return assertionFailure() }
             
-            self.text = textView.string
+            self.text.wrappedValue = textView.string
             if let storage = textView.textContentStorage {
                 self.tokenizer.invalidateTokens(in: storage)
             }
@@ -151,7 +189,7 @@ struct TokenTextEditor<Variable: TokenRepresentable>: NSViewRepresentable {
         
         // MARK: Text Layout Manager Delegate
         
-        func textLayoutManager(_ textLayoutManager: NSTextLayoutManager, textLayoutFragmentFor location: any NSTextLocation, in textElement: NSTextElement) -> NSTextLayoutFragment {
+        nonisolated func textLayoutManager(_ textLayoutManager: NSTextLayoutManager, textLayoutFragmentFor location: any NSTextLocation, in textElement: NSTextElement) -> NSTextLayoutFragment {
             
             TokenLayoutFragment(textElement: textElement, range: textElement.elementRange)
         }

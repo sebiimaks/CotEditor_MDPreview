@@ -54,7 +54,6 @@ extension Logger {
 @MainActor @objc protocol SyntaxChanging: AnyObject {
     
     func changeSyntax(_ sender: NSMenuItem)
-    func recolorAll(_ sender: Any?)
 }
 
 
@@ -67,7 +66,7 @@ extension Logger {
 
 
 @main
-@MainActor final class AppDelegate: NSObject, NSApplicationDelegate, NSUserInterfaceValidations {
+@MainActor final class AppDelegate: NSObject, NSApplicationDelegate {
     
     // MARK: Enums
     
@@ -93,14 +92,12 @@ extension Logger {
     
     // MARK: Private Properties
     
-    private var isSettingsImporterPresented = false
-    
     private var menuUpdateObservers: [Task<Void, Never>] = []
     
     private lazy var settingsWindowController = SettingsWindowController<SettingsPane>()
     private weak var aboutPanel: NSPanel?
     private weak var whatsNewPanel: NSPanel?
-    private weak var exportSettingsPanel: NSPanel?
+    private weak var donationPanel: NSPanel?
     
     @IBOutlet private weak var encodingsMenu: NSMenu?
     @IBOutlet private weak var syntaxesMenu: NSMenu?
@@ -121,7 +118,6 @@ extension Logger {
             .compactMapValues(\.self)
             .mapKeys(\.rawValue)
         UserDefaults.standard.register(defaults: defaults)
-        NSUserDefaultsController.shared.initialValues = defaults
     }
     
     
@@ -129,7 +125,7 @@ extension Logger {
     
     func applicationWillFinishLaunching(_ notification: Notification) {
         
-        if Document.autosavesInPlace {
+        if TextDocument.autosavesInPlace {
             ProcessInfo.processInfo.enableSuddenTermination()
         }
         
@@ -144,7 +140,7 @@ extension Logger {
             }
             
             // reset toolbar customization in CotEditor 7.1.0 (2026-08)
-            if lastVersion < 834 {
+            if lastVersion < 844 {
                 for identifier in ["Document", "DirectoryDocument"] {
                     let key = "NSToolbar Configuration " + identifier
                     guard
@@ -162,14 +158,16 @@ extension Logger {
         self.prepareMainMenu()
         
         #if SPARKLE
-        UpdaterManager.shared.setup()
+        UpdaterManager.shared.addCheckForUpdatesMenuItem()
         #endif
     }
     
     
     func applicationDidFinishLaunching(_ notification: Notification) {
         
+        RemoteEditingController.shared.start()
         KeyBindingManager.shared.applyShortcutsToMainMenu()
+        CloudSettingsManager.shared.start()
         
         NSApp.servicesProvider = ServicesProvider()
         NSApp.registerServicesMenuSendTypes([.fileURL], returnTypes: [])
@@ -177,21 +175,41 @@ extension Logger {
         
         let lastVersion = UserDefaults.standard[.lastVersion].flatMap(Int.init)
         
-        // show What's New panel for the latest minor update
-        if let lastVersion, lastVersion < NewFeature.buildNumber {
-            self.showWhatsNew(nil)
+        // show What's New panel for the new features since the last launch
+        if let lastVersion {
+            let releases = FeatureRelease.all.filter { $0.buildNumber > lastVersion }
+            if !releases.isEmpty {
+                self.showWhatsNew(releases: releases)
+            }
         }
         
         // store the latest version
         // -> Migration processes should be completed up to this point.
-        let thisVersion = Bundle.main.bundleVersion
+        let thisVersion = Bundle.main.bundleVersion!
         if lastVersion == nil || Int(thisVersion)! > lastVersion! {
             UserDefaults.standard[.lastVersion] = thisVersion
         }
     }
     
     
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        
+        CloudSettingsManager.shared.savePendingChanges()
+        
+        guard CloudSettingsManager.shared.hasPendingSave else { return .terminateNow }
+        
+        Task {
+            await CloudSettingsManager.shared.flush()
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        
+        return .terminateLater
+    }
+    
+    
     func applicationWillTerminate(_ notification: Notification) {
+        
+        RemoteEditingController.shared.removeUnusedWorkingCopies()
         
         if self.needsRelaunch {
             NSApp.relaunch()
@@ -229,24 +247,12 @@ extension Logger {
     
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
         
-        assert(Thread.isMainThread)
-        
         let urls = filenames.map { URL(filePath: $0) }
         let isAutomaticTabbing = (DocumentWindow.userTabbingPreference == .inFullScreen) && (urls.count > 1)
         
         Task {
             var remainingURLs = urls[...]
             var reply: NSApplication.DelegateReply = .failure
-            
-            @MainActor func handleOpeningError(_ error: any Error) {
-                
-                if (error as? CocoaError)?.code == .userCancelled {
-                    reply = (reply == .failure) ? .cancel : reply
-                } else {
-                    // ask user for opening file
-                    NSApp.presentError(error)
-                }
-            }
             
             if isAutomaticTabbing {
                 // open the first new window before forcing the rest into tabs
@@ -256,52 +262,48 @@ extension Logger {
                         reply = .success
                         
                         if !documentWasAlreadyOpen {
-                            DocumentWindow.tabbingPreference = .always
                             break
                         }
+                    } catch CocoaError.userCancelled {
+                        if reply == .failure {
+                            reply = .cancel
+                        }
                     } catch {
-                        handleOpeningError(error)
+                        sender.presentError(error)
                     }
                 }
             }
             
+            let tabbingPreference = isAutomaticTabbing ? .always : DocumentWindow.tabbingPreference
             await withThrowingTaskGroup { group in
                 for url in remainingURLs {
-                    group.addTask { try await NSDocumentController.shared.openDocument(withContentsOf: url, display: true) }
+                    group.addTask {
+                        try await DocumentWindow.$tabbingPreference.withValue(tabbingPreference) {
+                            try await NSDocumentController.shared.openDocument(withContentsOf: url, display: true)
+                        }
+                    }
                 }
                 
                 while let result = await group.nextResult() {
                     switch result {
                         case .success:
                             reply = .success
+                        case .failure(CocoaError.userCancelled):
+                            if reply == .failure {
+                                reply = .cancel
+                            }
                         case .failure(let error):
-                            handleOpeningError(error)
+                            sender.presentError(error)
                     }
                 }
             }
             
-            if isAutomaticTabbing {
-                DocumentWindow.tabbingPreference = nil
-            }
-            
-            NSApp.reply(toOpenOrPrint: reply)
+            sender.reply(toOpenOrPrint: reply)
         }
     }
     
     
     // MARK: Action Messages
-    
-    func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
-        
-        switch item.action {
-            case #selector(importSettings):
-                return !self.isSettingsImporterPresented
-            default: break
-        }
-        
-        return true
-    }
-    
     
     /// Activates self and perform New menu action (from Dock menu).
     @IBAction func newDocumentActivatingApplication(_ sender: Any?) {
@@ -314,20 +316,17 @@ extension Logger {
     /// Shows the about panel.
     @IBAction func showAboutPanel(_ sender: Any?) {
         
-        let panel = self.aboutPanel ?? NSPanel(view: AboutView(), title: String(localized: "About \(Bundle.main.bundleName)", table: "About", comment: "%@ is app name"))
-        panel.makeKeyAndOrderFront(sender)
-        
+        let panel = self.aboutPanel ?? NSPanel(view: AboutView(), title: String(localized: "About \(Bundle.main.bundleName)", table: "About", comment: "window title; %@ is app name"))
         self.aboutPanel = panel
+        
+        panel.makeKeyAndOrderFront(sender)
     }
     
     
     /// Shows the What's New panel.
     @IBAction func showWhatsNew(_ sender: Any?) {
         
-        let panel = self.whatsNewPanel ?? NSPanel(view: WhatsNewView())
-        panel.makeKeyAndOrderFront(sender)
-        
-        self.whatsNewPanel = panel
+        self.showWhatsNew(releases: FeatureRelease.all)
     }
     
     
@@ -338,51 +337,23 @@ extension Logger {
     }
     
     
-    /// Opens the Export Settings panel.
-    @IBAction func exportSettings(_ sender: Any?) {
+    /// Shows the Donation window.
+    @IBAction func showDonationWindow(_ sender: Any?) {
         
-        let panel = self.exportSettingsPanel ?? NSPanel(
-            view: ExportSettingsView(includedTypes: PortableSettingsDocument.exportableSettings).scenePadding(),
-            hidesTitleButtons: true,
-            title: String(localized: "Export Settings", table: "SettingsPorting")
-        )
-        panel.makeKeyAndOrderFront(nil)
-        
-        self.exportSettingsPanel = panel
-    }
-    
-    
-    /// Opens the Import Settings panel.
-    @IBAction func importSettings(_ sender: Any?) {
-        
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.cotSettings]
-        panel.message = String(localized: "Choose a CotEditor settings archive to import.", table: "SettingsPorting")
-        panel.prompt = String(localized: "Action.import.label", defaultValue: "Import")
-        
-        self.isSettingsImporterPresented = true
-        
-        panel.begin { response in
-            self.isSettingsImporterPresented = false
-            
-            guard response == .OK, let url = panel.url else { return }
-            
-            let document: PortableSettingsDocument
-            do {
-                document = try PortableSettingsDocument(contentsOf: url)
-            } catch {
-                NSApp.presentError(error)
-                return
-            }
-            
-            let name = url.deletingPathExtension().lastPathComponent
-            let panel = NSPanel(
-                view: ImportSettingsView(name: name, document: document).scenePadding(),
-                hidesTitleButtons: true,
-                title: String(localized: "Import Settings", table: "SettingsPorting")
-            )
-            panel.makeKeyAndOrderFront(nil)
+        let panel: NSPanel
+        if let donationPanel {
+            panel = donationPanel
+        } else {
+            let viewController = NSHostingController(rootView: DonationView().scenePadding())
+            panel = NSPanel(contentViewController: viewController)
+            panel.title = String(localized: "Donation", table: "Donation", comment: "window title")
+            panel.hidesOnDeactivate = false
+            panel.setContentSize(viewController.view.intrinsicContentSize)  // needs for window centering
+            panel.center()
         }
+        self.donationPanel = panel
+        
+        panel.makeKeyAndOrderFront(nil)
     }
     
     
@@ -468,7 +439,7 @@ extension Logger {
         
         // open as document
         do {
-            let document = try (NSDocumentController.shared as! DocumentController).openUntitledDocument(content: report.template, title: report.title, display: true)
+            let document = try (NSDocumentController.shared as! DocumentController).openUntitledDocument(content: report.template, title: report.title)
             document.setSyntax(name: SyntaxName.markdown)
         } catch {
             NSApp.presentError(error)
@@ -482,8 +453,7 @@ extension Logger {
     private func prepareMainMenu() {
         
         assert(NSApp.mainMenu != nil)
-        
-        guard self.menuUpdateObservers.isEmpty else { return assertionFailure() }
+        assert(self.menuUpdateObservers.isEmpty)
         
         self.syntaxesMenu?.delegate = self
         
@@ -493,7 +463,7 @@ extension Logger {
             let item = NSMenuItem()
             item.title = "\(lineEnding.description) (\(lineEnding.label))"
             item.tag = lineEnding.index
-            item.action = #selector(Document.changeLineEnding(_:))
+            item.action = #selector(TextDocument.changeLineEnding(_:))
             item.isHidden = !lineEnding.isBasic
             item.keyEquivalentModifierMask = lineEnding.isBasic ? [] : [.option]
             
@@ -501,7 +471,7 @@ extension Logger {
         }
         
         self.menuUpdateObservers = [
-            Task { [weak self] in
+            Task(priority: .medium) { [menu = self.syntaxesMenu!] in
                 for await names in Observations({ SyntaxManager.shared.settingNames }) {
                     let action = #selector((any SyntaxChanging).changeSyntax)
                     let noneItem = NSMenuItem(title: String(localized: "SyntaxName.none", defaultValue: "None"), action: action, keyEquivalent: "")
@@ -512,25 +482,22 @@ extension Logger {
                         return item
                     }
                     
-                    self?.syntaxesMenu?.items = [
+                    menu.items = [
                         noneItem,
                         .separator()
                     ] + items
                 }
             },
             
-            Task { [weak self] in
+            Task(priority: .medium) { [menu = self.themesMenu!] in
                 for await names in Observations({ ThemeManager.shared.settingNames }) {
-                    self?.themesMenu?.items = names
+                    menu.items = names
                         .map { NSMenuItem(title: $0, action: #selector((any ThemeChanging).changeTheme), keyEquivalent: "") }
                 }
             },
             
-            Task { [weak self] in
+            Task(priority: .medium) { [menu = self.multipleReplaceMenu!] in
                 for await names in Observations({ ReplacementManager.shared.settingNames }) {
-                    guard let menu = self?.multipleReplaceMenu else { return }
-                    
-                    let manageItem = menu.items.last
                     menu.items = names.map { name in
                         let item = NSMenuItem()
                         item.title = name
@@ -540,7 +507,7 @@ extension Logger {
                         return item
                     } + [
                         .separator(),
-                        manageItem!,
+                        menu.items.last!,
                     ]
                 }
             },
@@ -548,6 +515,13 @@ extension Logger {
         
         SnippetManager.shared.menu = self.snippetMenu!
         ScriptManager.shared.menu = self.scriptMenu!
+        
+        // name the Script menu by its title for VoiceOver, instead of the description of its image
+        if let scriptMenu = self.scriptMenu,
+           let menuItem = scriptMenu.supermenu?.items.first(where: { $0.submenu === scriptMenu })
+        {
+            menuItem.setAccessibilityTitle(menuItem.title)
+        }
         
         // build Unicode normalization menu items
         self.normalizationMenu?.items = (UnicodeNormalizationForm.standardForms + [nil] +
@@ -563,6 +537,19 @@ extension Logger {
             item.toolTip = form.localizedDescription
             return item
         }
+    }
+    
+    
+    /// Shows the What's New panel introducing the given releases.
+    ///
+    /// - Parameters:
+    ///   - releases: The releases to introduce, the latest first.
+    private func showWhatsNew(releases: [FeatureRelease]) {
+        
+        let panel = self.whatsNewPanel ?? NSPanel(view: WhatsNewView(releases: releases), title: String(localized: "What’s New in CotEditor", table: "WhatsNew", comment: "window title"))
+        self.whatsNewPanel = panel
+        
+        panel.makeKeyAndOrderFront(nil)
     }
 }
 
@@ -603,7 +590,7 @@ extension AppDelegate: NSMenuDelegate {
         var fileEncodings = EncodingManager.shared.fileEncodings
         
         if checksDocument,
-           let document = NSApp.target(forAction: action) as? Document,
+           let document = NSApp.target(forAction: action) as? TextDocument,
            !fileEncodings.contains(document.fileEncoding)
         {
             fileEncodings.insert(contentsOf: [document.fileEncoding, nil], at: 0)
@@ -622,7 +609,7 @@ extension AppDelegate: NSMenuDelegate {
             }
         } + [
             .separator(),
-            NSMenuItem(title: String(localized: "Customize Encodings List…", table: "MainMenu"),
+            NSMenuItem(title: String(localized: "Customize Encodings List…", table: "MainMenu", comment: "verb; menu item"),
                        systemImage: "square.and.pencil",
                        action: #selector(showEncodingsListEditor), keyEquivalent: ""),
         ]
@@ -638,9 +625,8 @@ private extension NSPanel {
     ///
     /// - Parameters:
     ///   - view: The SwiftUI view.
-    ///   - hidesTitleButtons: If `true`, the close/miniaturize/zoom buttons are hidden.
     ///   - title: The window title mainly for the accessibility.
-    convenience init(view: some View, hidesTitleButtons: Bool = false, title: String? = nil) {
+    convenience init(view: some View, title: String) {
         
         let viewController = NSHostingController(rootView: view)
         viewController.safeAreaRegions = []
@@ -652,19 +638,7 @@ private extension NSPanel {
         self.titlebarAppearsTransparent = true
         self.hidesOnDeactivate = false
         self.setContentSize(viewController.view.intrinsicContentSize)
-        if title == nil {
-            self.toolbar = NSToolbar()
-        }
-        
-        if hidesTitleButtons {
-            self.standardWindowButton(.closeButton)?.isHidden = true
-            self.standardWindowButton(.miniaturizeButton)?.isHidden = true
-            self.standardWindowButton(.zoomButton)?.isHidden = true
-        }
-        
-        if let title {
-            self.title = title
-        }
+        self.title = title
         
         self.center()
     }

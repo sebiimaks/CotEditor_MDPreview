@@ -31,7 +31,7 @@ import LineEnding
 import StringUtils
 
 /// A folder search configured with a compiled text find pattern.
-public struct Search {
+public struct Search: Sendable {
     
     var rootURL: URL
     var pattern: TextFind.Pattern
@@ -39,11 +39,10 @@ public struct Search {
     var progress: FolderFindProgress?
     var isIncluded: (@Sendable (FolderFind.Candidate) -> Bool)?
     
+    private let rootPathComponents: [String]
     private var fileScopeMatcher: FileScope.Matcher?
     private var metrics: FolderFind.Metrics
     private var files: [FolderFind.FileResult] = []
-    
-    private var visitedDirectories: Set<URL> = []
     
     
     /// Initializes a folder find search.
@@ -57,7 +56,11 @@ public struct Search {
     /// - Throws: `FileScope.Error` if the file scope is invalid.
     public init(rootURL: URL, pattern: TextFind.Pattern, options: FolderFind.Options = .init(), progress: FolderFindProgress? = nil, isIncluded: (@Sendable (FolderFind.Candidate) -> Bool)? = nil) throws(FileScope.Error) {
         
+        assert(options.maximumMatchCount > 0)
+        assert(options.maximumMatchCountPerFile > 0)
+        
         self.rootURL = rootURL
+        self.rootPathComponents = rootURL.standardizedFileURL.pathComponents
         self.pattern = pattern
         self.options = options
         self.progress = progress
@@ -75,7 +78,7 @@ public struct Search {
     ///
     /// - Returns: The search summary.
     /// - Throws: `CancellationError` if the task is cancelled.
-    public mutating func run() async throws -> FolderFind.Summary {
+    public mutating func run() async throws(CancellationError) -> FolderFind.Summary {
         
         try await self.searchDirectory(at: self.rootURL)
         
@@ -89,34 +92,50 @@ public struct Search {
     ///
     /// - Parameter directoryURL: The directory URL to search.
     /// - Throws: `CancellationError` if the task is cancelled.
-    private mutating func searchDirectory(at directoryURL: URL) async throws {
+    private mutating func searchDirectory(at directoryURL: URL) async throws(CancellationError) {
         
-        try Task.checkCancellation()
+        guard !Task.isCancelled else { throw CancellationError() }
+        
         await Task.yield()
-        
-        // avoid following symbolic-link cycles back into an already-visited directory
-        guard self.visitedDirectories.insert(directoryURL.resolvingSymlinksInPath()).inserted else { return }
         
         let enumerationOptions: FileManager.DirectoryEnumerationOptions = self.options.includesHiddenFiles ? [] : [.skipsHiddenFiles]
         guard let urls = try? FileManager.default.contentsOfDirectory(at: directoryURL, includingPropertiesForKeys: Array(FolderFind.Candidate.metadataResourceKeys), options: enumerationOptions) else { return }
         
-        var candidates = urls.compactMap { try? FolderFind.Candidate(at: $0) }
+        var candidates: [FolderFind.Candidate] = []
+        for url in urls {
+            guard !Task.isCancelled else { throw CancellationError() }
+            
+            guard
+                !self.options.excludedNames.contains(url.lastPathComponent),
+                let candidate = try? FolderFind.Candidate(at: url),
+                !candidate.contentType.conforms(to: .resolvable),  // never follow aliases and symbolic links
+                candidate.isDirectory || self.includes(candidate)
+            else { continue }
+            
+            candidates.append(candidate)
+        }
+        
         candidates.sort { lhs, rhs in
             if lhs.isDirectory != rhs.isDirectory {
-                lhs.isDirectory && !rhs.isDirectory
+                lhs.isDirectory
             } else {
                 lhs.fileURL.lastPathComponent.localizedStandardCompare(rhs.fileURL.lastPathComponent) == .orderedAscending
             }
         }
         
         for candidate in candidates {
-            try Task.checkCancellation()
+            guard !Task.isCancelled else { throw CancellationError() }
             
-            guard !self.options.excludedNames.contains(candidate.fileURL.lastPathComponent) else { continue }
+            guard self.metrics.matchCount < self.options.maximumMatchCount else {
+                // -> The remaining candidates are not searched, so the counts are lower bounds.
+                self.metrics.hasUnsearchedFiles = true
+                self.progress?.update(snapshot: self.metrics)
+                return
+            }
             
             if candidate.isDirectory {
                 try await self.searchDirectory(at: candidate.fileURL)
-            } else if self.includes(candidate) {
+            } else {
                 try self.searchFile(candidate)
             }
         }
@@ -125,13 +144,16 @@ public struct Search {
     
     /// Searches a file.
     ///
-    /// - Parameter candidate: The file candidate to search.
+    /// - Parameters:
+    ///   - candidate: The file candidate to search. Its file URL must be standardized.
     /// - Throws: `CancellationError` if the task is cancelled.
-    private mutating func searchFile(_ candidate: FolderFind.Candidate) throws {
+    private mutating func searchFile(_ candidate: FolderFind.Candidate) throws(CancellationError) {
+        
+        assert(candidate.fileURL == candidate.fileURL.standardizedFileURL)
         
         guard
             candidate.fileSize <= self.options.maximumFileSize,
-            !candidate.contentType.conforms(to: .propertyList) || !Self.isBinaryPropertyList(at: candidate.fileURL)
+            (try? candidate.fileURL.isBinary) == false
         else { return }
         
         guard
@@ -139,20 +161,21 @@ public struct Search {
         else { return }
         
         let textFind = TextFind(for: string, pattern: self.pattern)
-        let matches = try self.matches(in: string, using: textFind)
+        let maximumCount = min(self.options.maximumMatchCountPerFile, self.options.maximumMatchCount - self.metrics.matchCount)
+        let (matches, isTruncated) = try self.matches(in: string, using: textFind, maximumCount: maximumCount)
         
         guard !matches.isEmpty else { return }
         
         self.recordSearchedFile(matchCount: matches.count)
         
-        let rootPathComponents = self.rootURL.standardizedFileURL.pathComponents
-        let directoryPathComponents = candidate.fileURL.deletingLastPathComponent().standardizedFileURL.pathComponents
+        let directoryPathComponents = candidate.fileURL.pathComponents.dropLast()
         
-        guard directoryPathComponents.starts(with: rootPathComponents) else { return assertionFailure() }
+        guard directoryPathComponents.starts(with: self.rootPathComponents) else { return assertionFailure() }
         
         self.files.append(FolderFind.FileResult(fileURL: candidate.fileURL,
-                                                directoryPathComponents: Array(directoryPathComponents.dropFirst(rootPathComponents.count)),
-                                                matches: matches))
+                                                directoryPathComponents: Array(directoryPathComponents.dropFirst(self.rootPathComponents.count)),
+                                                matches: matches,
+                                                isTruncated: isTruncated))
     }
     
     
@@ -175,40 +198,54 @@ public struct Search {
     /// - Parameters:
     ///   - string: The searched string.
     ///   - textFind: The text find instance.
-    ///   - maximumLineLength: The maximum UTF-16 length of each line fragment in results.
-    /// - Returns: Matches for display.
+    ///   - maximumCount: The maximum number of matches to collect.
+    ///   - maximumLineLength: The preferred maximum UTF-16 length of each line fragment, extended to preserve whole grapheme clusters.
+    /// - Returns: Matches for display, and whether the string has more matches than collected.
     /// - Throws: `CancellationError` if the task is cancelled.
-    private func matches(in string: String, using textFind: TextFind, maximumLineLength: Int = 512) throws -> [FolderFind.Match] {
+    private func matches(in string: String, using textFind: TextFind, maximumCount: Int, maximumLineLength: Int = 512) throws(CancellationError) -> (matches: [FolderFind.Match], isTruncated: Bool) {
         
+        assert(maximumCount > 0)
         assert(maximumLineLength > 0)
         
         let lineCounter = LineCounter(string: string)
         let nsString = string as NSString
         var matches: [FolderFind.Match] = []
+        var isTruncated = false
         
-        textFind.findAll { ranges, stop in
-            guard !Task.isCancelled else {
+        try textFind.findAll { ranges, stop in
+            guard matches.count < maximumCount else {
+                isTruncated = true
                 stop = true
                 return
             }
             
             let range = ranges[0]
-            let lineRange = lineCounter.lineContentsRange(for: range)
-                .clamped(around: range, maxLength: maximumLineLength)
+            let contentsRange = lineCounter.lineContentsRange(for: range)
+            // -> A match can start at the LF of a CRLF, after the end of the line contents.
+            //    Display it as an empty range at the end of the line, like the same match in LF.
+            let displayedRange = (range.location > contentsRange.upperBound)
+                ? NSRange(location: contentsRange.upperBound, length: 0)
+                : range
+            let clampedLineRange = contentsRange.clamped(around: displayedRange, maxLength: maximumLineLength)
+            // -> `rangeOfComposedCharacterSequences(for:)` returns the character at the location for an empty range,
+            //    which is a line ending on an empty line.
+            let lineRange = clampedLineRange.isEmpty
+                ? clampedLineRange
+                : nsString.rangeOfComposedCharacterSequences(for: clampedLineRange)
             let line = nsString.substring(with: lineRange)
-            let rangeInLine = range.shifted(by: -lineRange.location)
+            let rangeInLine = NSRange(location: displayedRange.location - lineRange.location,
+                                      length: min(displayedRange.upperBound, lineRange.upperBound) - displayedRange.location)
             
             matches.append(FolderFind.Match(range: range, line: line, rangeInLine: rangeInLine))
         }
-        try Task.checkCancellation()
         
-        return matches
+        return (matches, isTruncated)
     }
     
     
     /// Records a searched file.
     ///
-    /// - Parameter matchCount: The number of matches found in the file.
+    /// - Parameter matchCount: The number of matches collected in the file.
     private mutating func recordSearchedFile(matchCount: Int) {
         
         assert(matchCount > 0)
@@ -217,17 +254,5 @@ public struct Search {
         self.metrics.matchedFileCount += 1
         
         self.progress?.update(snapshot: self.metrics)
-    }
-    
-    
-    /// Returns whether the given property list file is binary.
-    ///
-    /// - Parameter url: The file URL to inspect.
-    /// - Returns: `true` if the property list is binary.
-    private static func isBinaryPropertyList(at url: URL) -> Bool {
-        
-        guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { return false }
-        
-        return data.starts(with: Data("bplist".utf8))
     }
 }

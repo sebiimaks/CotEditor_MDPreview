@@ -3,24 +3,6 @@
   "strings" : {
     "%lld custom syntaxes" : {
       "localizations" : {
-        "bg" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld персонализиран синтаксис"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld персонализирани синтаксиса"
-                }
-              }
-            }
-          }
-        },
         "cs" : {
           "variations" : {
             "plural" : {
@@ -110,14 +92,14 @@
             "plural" : {
               "one" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld sintaxis personalizada"
+                  "state" : "translated",
+                  "value" : "%lld sintaxis personalizada"
                 }
               },
               "other" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld sintaxis personalizadas"
+                  "state" : "translated",
+                  "value" : "%lld sintaxis personalizadas"
                 }
               }
             }
@@ -136,6 +118,42 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld syntaxes personnalisées"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld कस्टम सिंटैक्स"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld कस्टम सिंटैक्स"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld egyéni szintaxis"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld egyéni szintaxis"
                 }
               }
             }
@@ -194,8 +212,8 @@
               },
               "other" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld aangepaste syntaxis"
+                  "state" : "translated",
+                  "value" : "%lld aangepaste syntaxen"
                 }
               }
             }
@@ -255,7 +273,7 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld пользовательских синтаксисов"
+                  "value" : "%lld пользовательских синтаксиса"
                 }
               },
               "many" : {
@@ -292,6 +310,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld özel sözdizimi"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld користувацькі синтаксиси"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld користувацьких синтаксисів"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld користувацький синтаксис"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld користувацьких синтаксисів"
                 }
               }
             }
@@ -337,24 +385,6 @@
     },
     "%lld custom themes" : {
       "localizations" : {
-        "bg" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld персонализирана тема"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld персонализирани теми"
-                }
-              }
-            }
-          }
-        },
         "cs" : {
           "variations" : {
             "plural" : {
@@ -444,14 +474,14 @@
             "plural" : {
               "one" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld tema personalizado"
+                  "state" : "translated",
+                  "value" : "%lld tema personalizado"
                 }
               },
               "other" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld temas personalizados"
+                  "state" : "translated",
+                  "value" : "%lld temas personalizados"
                 }
               }
             }
@@ -470,6 +500,42 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld thèmes personnalisés"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld कस्टम थीम"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld कस्टम थीम"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld egyéni téma"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld egyéni téma"
                 }
               }
             }
@@ -589,7 +655,7 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld пользовательских тем"
+                  "value" : "%lld пользовательские темы"
                 }
               },
               "many" : {
@@ -626,6 +692,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld özel tema"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld користувацькі теми"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld користувацьких тем"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld користувацька тема"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld користувацьких тем"
                 }
               }
             }
@@ -672,24 +768,6 @@
     "%lld definitions" : {
       "comment" : "unit for multiple replace settings",
       "localizations" : {
-        "bg" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld определение"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld определения"
-                }
-              }
-            }
-          }
-        },
         "cs" : {
           "variations" : {
             "plural" : {
@@ -779,14 +857,14 @@
             "plural" : {
               "one" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld definición"
+                  "state" : "translated",
+                  "value" : "%lld definición"
                 }
               },
               "other" : {
                 "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld definiciones"
+                  "state" : "translated",
+                  "value" : "%lld definiciones"
                 }
               }
             }
@@ -805,6 +883,42 @@
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld définitions"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld परिभाषा"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld परिभाषाएँ"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld definíció"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld definíció"
                 }
               }
             }
@@ -924,7 +1038,7 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld определений"
+                  "value" : "%lld определения"
                 }
               },
               "many" : {
@@ -961,6 +1075,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld tanım"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld визначення"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld визначень"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld визначення"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld визначення"
                 }
               }
             }
@@ -1007,24 +1151,6 @@
     "%lld items" : {
       "comment" : "unit for file scopes",
       "localizations" : {
-        "bg" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld елемент"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld елемента"
-                }
-              }
-            }
-          }
-        },
         "cs" : {
           "variations" : {
             "plural" : {
@@ -1115,13 +1241,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ítem"
+                  "value" : "%lld ítem"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ítems"
+                  "value" : "%lld ítems"
                 }
               }
             }
@@ -1140,6 +1266,42 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld éléments"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld आइटम"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld आइटम"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld elem"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld elem"
                 }
               }
             }
@@ -1259,7 +1421,7 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld штук"
+                  "value" : "%lld штуки"
                 }
               },
               "many" : {
@@ -1296,6 +1458,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld öğe"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld елементи"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld елементів"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld елемент"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld елементів"
                 }
               }
             }
@@ -1341,12 +1533,6 @@
     },
     "Choose a CotEditor settings archive to import." : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Избери архив с настройки на CotEditor за импортиране."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1373,20 +1559,32 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choisissez une archive de paramètres CotEditor à importer."
+            "state" : "translated",
+            "value" : "Choisissez une archive de réglages CotEditor à importer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंपोर्ट करने के लिए एक CotEditor सेटिंग आर्काइव चुनें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válassza ki az importálandó CotEditor-beállításarchívumot."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selezionare un archivio di impostazioni di CotEditor da importare."
+            "value" : "Scegli un archivio di impostazioni di CotEditor da importare."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "読み込むCotEditor設定アーカイブを選択"
+            "value" : "読み込むCotEditor設定アーカイブを選択してください。"
           }
         },
         "ko" : {
@@ -1404,13 +1602,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wybierz archiwum ustawień CotEditora, które chcesz importować."
+            "value" : "Wybierz archiwum ustawień CotEditora, które chcesz importować"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha um arquivo de configurações do CotEditor para importar."
+            "value" : "Escolha um arquivo de ajustes do CotEditor para importar."
           }
         },
         "ru" : {
@@ -1425,6 +1623,12 @@
             "value" : "İçe aktarılacak bir CotEditor ayarları arşivi seçin."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оберіть архів параметрів CotEditor для імпорту."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1434,7 +1638,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選擇要匯入的CotEditor設定封存檔。"
+            "value" : "選擇要輸入的CotEditor設定封存檔。"
           }
         },
         "zh-HK" : {
@@ -1448,12 +1652,6 @@
     "Error.versionMismatch.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Този архив с настройки е създаден от различна версия на CotEditor (%@)."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1480,14 +1678,26 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Este archivo de ajustes fue creado por otra versión de CotEditor (%@)."
+            "state" : "translated",
+            "value" : "Este archivo de ajustes se ha creado con otra versión de CotEditor (%@)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Cette archive de réglages a été créée par une autre version de CotEditor (%@)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह सेटिंग आर्काइव CotEditor के किसी भिन्न वर्शन (%@) द्वारा बनाया गया था।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a beállításarchívum a CotEditor egy másik verziójával készült (%@)."
           }
         },
         "it" : {
@@ -1505,7 +1715,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 설정 아카이브는 다른 버전의 CotEditor에서 생성되었습니다. (%@)"
+            "value" : "이 설정 아카이브는 다른 버전의 CotEditor(%@)에서 생성되었습니다."
           }
         },
         "nl" : {
@@ -1523,7 +1733,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este arquivo de configurações foi criado por uma versão diferente do CotEditor (%@)."
+            "value" : "Este arquivo de ajustes foi criado por uma versão diferente do CotEditor (%@)."
           }
         },
         "ru" : {
@@ -1536,6 +1746,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu ayarlar arşivi, CotEditor’ün farklı bir sürümü (%@) ile oluşturuldu."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей архів параметрів створено в іншій версії CotEditor (%@)."
           }
         },
         "zh-Hans" : {
@@ -1561,12 +1777,6 @@
     "Error.versionMismatch.recoverySuggestion" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Все още можете да импортирате тези елементи, но някои настройки може да са несъвместими."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1594,13 +1804,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puedes importar estos elementos igualmente, pero algunos ajustes podrían no ser compatibles."
+            "value" : "Puedes importar estos ítems igualmente, pero algunos ajustes podrían no ser compatibles."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Vous pouvez toujours importer ces éléments, mais certains réglages peuvent être incompatibles."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप फिर भी इन आइटम को इंपोर्ट कर सकते हैं, लेकिन कुछ सेटिंग असंगत हो सकती हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az elemeket így is importálhatja, de előfordulhat, hogy egyes beállítások nem kompatibilisek."
           }
         },
         "it" : {
@@ -1636,7 +1858,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você ainda pode importar estes itens, mas algumas configurações podem ser incompatíveis."
+            "value" : "Você ainda pode importar estes itens, mas alguns ajustes podem ser incompatíveis."
           }
         },
         "ru" : {
@@ -1651,16 +1873,22 @@
             "value" : "Bu öğeleri yine de içe aktarabilirsiniz; ancak bazı ayarlar uyumsuz olabilir."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви все одно можете імпортувати ці елементи, але деякі параметри можуть бути несумісними."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您仍可继续导入这些项目，但部分设置可能不兼容。"
+            "value" : "你仍可继续导入这些项目，但部分设置可能不兼容。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "您仍可匯入這些項目，但部分設定可能不相容。"
+            "value" : "你仍可輸入這些項目，但部分設定可能不相容。"
           }
         },
         "zh-HK" : {
@@ -1671,120 +1899,9 @@
         }
       }
     },
-    "Export selected settings as an archive to allow importing into other computers." : {
-      "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Експортирайте избраните настройки като архив, за да разрешите импортиране в други компютри."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportovat vybraná nastavení jako archiv pro import do jiných počítačů."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportiere ausgewählte Einstellungen als Archiv, um sie auf andere Computer importieren zu können."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export selected settings as an archive to allow importing into other computers."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Exporta los ajustes seleccionados como un archivo para poder importarlos en otros ordenadores."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Exporter les réglages sélectionnés sous forme d’archive afin de pouvoir les importer sur d’autres ordinateurs."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esporta le impostazioni selezionate in un archivio per poterle importare in altri computer."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選択した設定をアーカイブとして書き出して、他のコンピュータで読み込むことができます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "선택한 설정을 아카이브로 내보내 다른 컴퓨터로 가져올 수 있도록 합니다."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Exporteer geselecteerde instellingen als archief om ze naar andere computers te kunnen importeren."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksportuj wybrane ustawienia w formie archiwum, by umożliwić ich importowanie do innych komputerów."
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporte as configurações selecionadas como um arquivo para permitir a importação em outros computadores."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Экспортируйте выбранные настройки в виде архива, чтобы их можно было импортировать на другом компьютере."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seçili ayarları arşiv olarak dışa aktararak diğer bilgisayarlara aktarılmasını sağlayın."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将所选设置导出为归档文件，以便导入到其他电脑。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將選取的設定匯出為封存檔，以便匯入至其他電腦。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將選擇的設定輸出為封存檔，以便輸入到其他電腦。"
-          }
-        }
-      }
-    },
     "Export Settings" : {
+      "comment" : "view title",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Експортиране на настройки"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1815,6 +1932,18 @@
             "value" : "Exporter les réglages"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग एक्सपोर्ट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beállítások exportálása"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1842,7 +1971,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eksportuj ustawienia"
+            "value" : "Eksport ustawień"
           }
         },
         "pt" : {
@@ -1854,13 +1983,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Экспортировать настройки"
+            "value" : "Экспорт настроек"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayarları Dışa Aktar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експортувати параметри"
           }
         },
         "zh-Hans" : {
@@ -1883,14 +2018,127 @@
         }
       }
     },
-    "Import Settings" : {
+    "Export the selected settings as an archive that you can import on other Macs." : {
       "localizations" : {
-        "bg" : {
+        "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройки за импортиране"
+            "value" : "Exportovat vybraná nastavení jako archiv pro import do jiných počítačů."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportiere ausgewählte Einstellungen als Archiv, um sie auf anderen Macs importieren zu können."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export the selected settings as an archive that you can import on other Macs."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exporta los ajustes seleccionados como un archivo que puedes importar en otros Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportez les réglages sélectionnés sous forme d’archive afin de pouvoir les importer sur d’autres Mac."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अन्य कंप्यूटरों में इंपोर्ट करने की अनुमति देने के लिए चयनित सेटिंग को आर्काइव के रूप में एक्सपोर्ट करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kiválasztott beállításokat archívumba exportálhatja, így más számítógépeken is importálhatja őket."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esporta le impostazioni selezionate in un archivio per poterle importare in altri computer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択した設定をアーカイブとして書き出して、ほかのMacで読み込むことができます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 설정을 아카이브로 내보내 다른 컴퓨터로 가져올 수 있도록 합니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Exporteer de geselecteerde instellingen als archief dat je op andere Macs kunt importeren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksportuj wybrane ustawienia w formie archiwum, by umożliwić ich importowanie do innych komputerów."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporte os ajustes selecionados como um arquivo para permitir a importação em outros computadores."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортируйте выбранные настройки в виде архива, чтобы их можно было импортировать на другом компьютере."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seçili ayarları arşiv olarak dışa aktararak diğer bilgisayarlara aktarılmasını sağlayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експортуйте вибрані параметри як архів, щоб їх можна було імпортувати на інших компʼютерах."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将所选设置导出为归档文件，以便导入到其他电脑。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將選取的設定輸出為封存檔，以便輸入至其他電腦。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將選擇的設定輸出為封存檔，以便輸入到其他電腦。"
+          }
+        }
+      }
+    },
+    "Import Settings" : {
+      "comment" : "view title",
+      "localizations" : {
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1921,6 +2169,18 @@
             "value" : "Importer les réglages"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग इंपोर्ट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beállítások importálása"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1948,7 +2208,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importuj ustawienia"
+            "value" : "Import ustawień"
           }
         },
         "pt" : {
@@ -1960,13 +2220,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Импортировать настройки"
+            "value" : "Импорт настроек"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayarlar İçe Aktar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імпортувати параметри"
           }
         },
         "zh-Hans" : {
@@ -1991,16 +2257,10 @@
     },
     "Select the items to import:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Избери елементите за импортиране:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyberte položky k importu:"
+            "value" : "Vyberte položky k importu:"
           }
         },
         "de" : {
@@ -2024,7 +2284,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélectionner les éléments à importer :"
+            "value" : "Sélectionnez les éléments à importer :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंपोर्ट करने के लिए आइटम चुनें :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válassza ki az importálandó elemeket:"
           }
         },
         "it" : {
@@ -2073,6 +2345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İçe aktarılacak öğeleri seçin:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть елементи для імпорту:"
           }
         },
         "zh-Hans" : {
@@ -2134,6 +2412,18 @@
             "value" : "Périmètres des fichiers"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल स्कोप"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentett hatókörök"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2182,6 +2472,12 @@
             "value" : "Dosya Kapsamları"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Області файлів"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2205,16 +2501,10 @@
     "SettingTypes.replacements.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Множество дефиниции за замяна"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Více definic nahrazení"
+            "value" : "Definice vícenásobného nahrazení"
           }
         },
         "de" : {
@@ -2245,6 +2535,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Définitions de remplacement multiples"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मल्टीपल रिप्लेस परिभाषाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cseredefiníciók"
           }
         },
         "it" : {
@@ -2292,7 +2594,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Birden çok değişiklik tanımı"
+            "value" : "Çoklu Değiştirme Tanımları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Набори множинної заміни"
           }
         },
         "zh-Hans" : {
@@ -2318,16 +2626,10 @@
     "SettingTypes.settings.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Всички настройки в прозореца Настройки"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Všechna nastavení v okně Nastavení"
+            "value" : "Všechna nastavení v okně Nastavení"
           }
         },
         "de" : {
@@ -2356,14 +2658,26 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tous les paramètres dans la fenêtre Réglages"
+            "state" : "translated",
+            "value" : "Tous les réglages dans la fenêtre Réglages"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग विंडो में सभी सेटिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Beállítások ablak összes beállítása"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tutte le impostazioni nella\nfinestra Impostazioni"
+            "value" : "Tutte le impostazioni nella finestra Impostazioni"
           }
         },
         "ja" : {
@@ -2380,8 +2694,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Alle instellingen in het venster ‘Instellingen’"
+            "state" : "translated",
+            "value" : "Alle instellingen in het venster 'Instellingen'"
           }
         },
         "pl" : {
@@ -2393,7 +2707,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas as configurações na janela de Configurações"
+            "value" : "Todos os ajustes na janela de Ajustes"
           }
         },
         "ru" : {
@@ -2406,6 +2720,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayarlar penceresindeki tüm ayarlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі параметри у вікні «Параметри»"
           }
         },
         "zh-Hans" : {
@@ -2431,12 +2751,6 @@
     "SettingTypes.settings.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Настройки"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2471,6 +2785,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réglages"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beállítások"
           }
         },
         "it" : {
@@ -2521,6 +2847,12 @@
             "value" : "Ayarlar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметри"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2544,12 +2876,6 @@
     "SettingTypes.syntaxes.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Синтаксис"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2586,6 +2912,18 @@
             "value" : "Syntaxes"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिंटैक्स"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szintaxisok"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2607,7 +2945,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Syntaxis"
+            "value" : "Syntaxen"
           }
         },
         "pl" : {
@@ -2634,6 +2972,12 @@
             "value" : "Sözdizimleri"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синтаксиси"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2657,12 +3001,6 @@
     "SettingTypes.themes.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Теми"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2697,6 +3035,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Thèmes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "थीम"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Témák"
           }
         },
         "it" : {
@@ -2745,6 +3095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temalar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Теми"
           }
         },
         "zh-Hans" : {

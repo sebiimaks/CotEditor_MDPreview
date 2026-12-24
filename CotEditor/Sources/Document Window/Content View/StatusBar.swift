@@ -25,7 +25,6 @@
 
 import SwiftUI
 import StoreKit
-import Combine
 import ControlUI
 import Defaults
 import DocumentFile
@@ -37,9 +36,10 @@ struct StatusBar: View {
     @MainActor @Observable final class Model {
         
         var document: DataDocument?  { willSet { self.invalidateObservation(document: newValue) } }
+        var splitState: SplitState?
         
         private var isActive: Bool = false
-        private var defaultsObserver: AnyCancellable?
+        private var defaultsObserver: DefaultsObservation?
         
         
         init(document: DataDocument? = nil) {
@@ -60,12 +60,39 @@ struct StatusBar: View {
     
     var body: some View {
         
+        VStack(spacing: 0) {
+            if self.showsDivider {
+                Divider()
+            }
+            self.contentView
+        }
+    }
+    
+    
+    /// Whether the bar draws the divider by itself.
+    private var showsDivider: Bool {
+        
+        if #available(macOS 27.3, *) {
+            // -> AppKit draws the divider unless the editor is split or separated from the toolbar (2026-12, macOS 27.3)
+            if let splitState = self.model.splitState {
+                splitState.canClose || self.prefersOpaqueBarBackground
+            } else {
+                false
+            }
+        } else {
+            true
+        }
+    }
+    
+    
+    @ContentBuilder private var contentView: some View {
+        
         HStack {
             if self.hasDonated, self.badgeType != .invisible {
                 CoffeeBadge(type: self.badgeType)
             }
             
-            if let document = self.model.document as? Document {
+            if let document = self.model.document as? TextDocument {
                 if !document.isEditable {
                     NotEditableBadge()
                         .transition(.opacity.animation(.linear))
@@ -78,9 +105,9 @@ struct StatusBar: View {
             
             if let document = self.model.document {
                 FileSizeView(size: document.fileAttributes?.size)
-                    .padding(.trailing, (document is Document) ? 0 : 8)
+                    .padding(.trailing, (document is TextDocument) ? 0 : 8)
                 
-                if let document = document as? Document {
+                if let document = document as? TextDocument {
                     DocumentStatusBar(document: document)
                 }
             }
@@ -111,13 +138,25 @@ struct StatusBar: View {
         .buttonStyle(.borderless)
         .controlSize(.small)
         .lineLimit(1)
-        .frame(height: (ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 27) ? nil : 18)
-        .padding(.vertical, 7)
-        .padding(.leading)
-        .padding(.trailing, (ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 27) ? 4 : 0)
-        .containerCornerOffset(.horizontal, sizeToFit: true)
+        .modifier { container in
+            if #available(macOS 27, *) {
+                container
+                    .frame(height: 13)
+                    .padding(.vertical, 9)
+                    .padding(.leading)
+                    .padding(.trailing, 2)
+            } else {
+                container
+                    .frame(height: 18)
+                    .padding(.vertical, 7)
+                    .padding(.leading)
+                    .containerCornerOffset(.horizontal, sizeToFit: true)
+            }
+        }
         .background(.windowBackground.opacity(self.prefersOpaqueBarBackground ? 1 : 0))
-        .animation(.linear, value: self.prefersOpaqueBarBackground)
+        .animation(.default, value: self.prefersOpaqueBarBackground)
+        .animation(.default, value: self.hasDonated)
+        .animation(.default, value: self.badgeType)
     }
 }
 
@@ -142,10 +181,9 @@ private extension StatusBar.Model {
             .showStatusBarLine,
             .showStatusBarColumn,
         ]
-        let publishers = editorDefaultKeys.map { UserDefaults.standard.publisher(for: $0) }
-        self.defaultsObserver = Publishers.MergeMany(publishers)
-            .map { _ in UserDefaults.standard.statusBarEditorInfo }
-            .sink { [weak self] in (self?.document as? Document)?.counter.statusBarRequirements = $0 }
+        self.defaultsObserver = UserDefaults.standard.observe(editorDefaultKeys) { [weak self] in
+            (self?.document as? TextDocument)?.counter.statusBarRequirements = UserDefaults.standard.statusBarEditorInfo
+        }
     }
     
     
@@ -155,7 +193,7 @@ private extension StatusBar.Model {
         self.isActive = false
         
         self.defaultsObserver = nil
-        (self.document as? Document)?.counter.statusBarRequirements = []
+        (self.document as? TextDocument)?.counter.statusBarRequirements = []
     }
     
     
@@ -164,9 +202,9 @@ private extension StatusBar.Model {
     /// - Parameter document: The document to observe.
     private func invalidateObservation(document: DataDocument?) {
         
-        (self.document as? Document)?.counter.statusBarRequirements = []
+        (self.document as? TextDocument)?.counter.statusBarRequirements = []
         
-        if let document = document as? Document, self.isActive {
+        if let document = document as? TextDocument, self.isActive {
             document.counter.statusBarRequirements = UserDefaults.standard.statusBarEditorInfo
         }
     }
@@ -227,14 +265,14 @@ private struct FileSizeView: View {
 
 private struct DocumentStatusBar: View {
     
-    private var document: Document
+    private var document: TextDocument
     
     @State private var lineEnding: LineEnding
     @State private var fileEncoding: FileEncoding
     @State private var encodingManager: EncodingManager = .shared
     
     
-    init(document: Document) {
+    init(document: TextDocument) {
         
         self.document = document
         self.lineEnding = document.lineEnding
@@ -268,11 +306,12 @@ private struct DocumentStatusBar: View {
                 }
             }
             .help(.init("Text Encoding", table: "Document"))
+            .accessibilityLabel(.init("Text Encoding", table: "Document"))
             .labelsVisibility(.hidden)
             
             Divider()
             
-            LineEndingPicker(String(localized: "Line Endings", table: "Document"), selection: $lineEnding) { lineEnding in
+            LineEndingPicker(.init("Line Endings", table: "Document"), selection: $lineEnding) { lineEnding in
                 self.document.changeLineEnding(to: lineEnding)
             }
             .disabled(!self.document.isEditable)
@@ -334,14 +373,14 @@ private struct LineEndingPicker: NSViewRepresentable {
     
     typealias NSViewType = NSPopUpButton
     
-    var label: String
+    var label: LocalizedStringResource
     @Binding var selection: LineEnding
     var onSelect: (LineEnding) -> Void
     
     
-    init(_ label: String, selection: Binding<LineEnding>, onSelect: @escaping (LineEnding) -> Void) {
+    init(_ titleResource: LocalizedStringResource, selection: Binding<LineEnding>, onSelect: @escaping (LineEnding) -> Void) {
         
-        self.label = label
+        self.label = titleResource
         self._selection = selection
         self.onSelect = onSelect
     }
@@ -349,9 +388,10 @@ private struct LineEndingPicker: NSViewRepresentable {
     
     func makeNSView(context: Context) -> NSPopUpButton {
         
-        let menu = OptionalMenu(title: self.label)
+        let label = String(localized: self.label)
+        let menu = OptionalMenu(title: label)
         menu.autoenablesItems = false
-        menu.items = [.sectionHeader(title: self.label)]
+        menu.items = [.sectionHeader(title: label)]
         menu.items += LineEnding.allCases.map { lineEnding in
             let item = NSMenuItem()
             item.title = lineEnding.label
@@ -377,35 +417,34 @@ private struct LineEndingPicker: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSPopUpButton, context: Context) {
         
+        context.coordinator.representable = self
+        
         let index = nsView.indexOfItem(withRepresentedObject: self.selection)
         nsView.selectItem(at: index)
-        context.coordinator.onSelect = self.onSelect
     }
     
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(selection: $selection, onSelect: self.onSelect)
+        Coordinator(self)
     }
     
     
-    final class Coordinator: NSObject {
+    @MainActor final class Coordinator: NSObject {
         
-        @Binding private var selection: LineEnding
-        var onSelect: (LineEnding) -> Void
+        var representable: LineEndingPicker
         
         
-        init(selection: Binding<LineEnding>, onSelect: @escaping (LineEnding) -> Void) {
+        init(_ representable: LineEndingPicker) {
             
-            self._selection = selection
-            self.onSelect = onSelect
+            self.representable = representable
         }
         
         
         @objc func didSelectItem(_ sender: NSMenuItem) {
             
-            self.selection = sender.representedObject as! LineEnding
-            self.onSelect(self.selection)
+            self.representable.selection = sender.representedObject as! LineEnding
+            self.representable.onSelect(self.representable.selection)
         }
     }
 }
@@ -430,7 +469,7 @@ private extension UserDefaults {
 // MARK: - Preview
 
 #Preview {
-    let document = Document()
+    let document = TextDocument()
     document.isEditable = false
     document.counter.result.lines = .init(entire: 1024, selected: 64)
     

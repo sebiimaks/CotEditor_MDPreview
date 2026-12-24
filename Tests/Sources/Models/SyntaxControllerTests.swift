@@ -41,7 +41,7 @@ import ValueRange
         
         controller.setupParser()
         
-        let didHighlight = await self.waitFor {
+        let didHighlight = await Task.waitFor {
             !layoutManager.syntaxHighlights().isEmpty
         }
         
@@ -55,6 +55,24 @@ import ValueRange
     }
     
     
+    @Test func cancelAfterSetup() async {
+        
+        let (controller, layoutManager, _) = self.makeController(
+            text: "foo bar",
+            syntax: Syntax(highlights: [.keywords: [Syntax.Highlight(begin: "foo")]])
+        )
+        
+        controller.setupParser()
+        controller.cancel()
+        
+        let didHighlight = await Task.waitFor(timeout: .seconds(1)) {
+            !layoutManager.syntaxHighlights().isEmpty
+        }
+        
+        #expect(!didHighlight)
+    }
+    
+    
     @Test func updateClearsHighlights() async {
         
         let (controller, layoutManager, _) = self.makeController(
@@ -64,14 +82,14 @@ import ValueRange
         
         controller.setupParser()
         
-        let didHighlight = await self.waitFor {
+        let didHighlight = await Task.waitFor {
             !layoutManager.syntaxHighlights().isEmpty
         }
         #expect(didHighlight)
         
         controller.update(syntax: Syntax(), name: "UnitTest-Empty")
         
-        let didClear = await self.waitFor {
+        let didClear = await Task.waitFor {
             layoutManager.syntaxHighlights().isEmpty
         }
         
@@ -93,7 +111,7 @@ import ValueRange
         
         controller.setupParser()
         
-        let didParseOutline = await self.waitFor {
+        let didParseOutline = await Task.waitFor {
             controller.outlineItems?.isEmpty == false
         }
         
@@ -109,6 +127,32 @@ import ValueRange
     }
     
     
+    @Test func editDuringInitialHighlight() async {
+        
+        let (controller, layoutManager, textStorage) = self.makeController(
+            text: String(repeating: "foo bar\n", count: 50_000),
+            syntax: Syntax(highlights: [.keywords: [Syntax.Highlight(begin: "foo")]])
+        )
+        
+        controller.setupParser()
+        
+        // edit after the beginning is highlighted
+        let didHighlightBeginning = await Task.waitFor(interval: .milliseconds(1)) {
+            layoutManager.temporaryAttribute(.syntaxType, atCharacterIndex: 0, effectiveRange: nil) != nil
+        }
+        #expect(didHighlightBeginning)
+        
+        textStorage.replaceCharacters(in: NSRange(location: 0, length: 0), with: "a")
+        controller.invalidate(in: NSRange(location: 0, length: 1), changeInLength: 1)
+        controller.parseIfNeeded()
+        
+        let didHighlightEnd = await Task.waitFor {
+            layoutManager.temporaryAttribute(.syntaxType, atCharacterIndex: textStorage.length - 8, effectiveRange: nil) != nil
+        }
+        #expect(didHighlightEnd)
+    }
+    
+    
     // MARK: Private Methods
     
     private func makeController(text: String, syntax: Syntax) -> (SyntaxController, NSLayoutManager, NSTextStorage) {
@@ -120,20 +164,6 @@ import ValueRange
         let controller = SyntaxController(textStorage: textStorage, syntax: syntax, name: "mock")
         
         return (controller, layoutManager, textStorage)
-    }
-    
-    
-    private func waitFor(timeout: Duration = .seconds(2), interval: Duration = .milliseconds(20), _ condition: @escaping () -> Bool) async -> Bool {
-        
-        let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: timeout)
-        
-        while clock.now < deadline {
-            if condition() { return true }
-            try? await Task.sleep(for: interval)
-        }
-        
-        return condition()
     }
 }
 

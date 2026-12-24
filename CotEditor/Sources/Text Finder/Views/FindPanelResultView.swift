@@ -27,6 +27,7 @@ import SwiftUI
 import AppKit
 import Defaults
 import StringUtils
+import ValueRange
 
 struct FindPanelResultView: View {
     
@@ -36,13 +37,14 @@ struct FindPanelResultView: View {
         
         var matches: [Match] = []
         var findString: String = ""
+        var sourceString: String?
+        var documentName: String?
         weak var target: NSTextView?
     }
     
     
     var model: Model
     
-    @State private var documentName: String?
     @State private var selection: Set<Match.ID> = []
     @State private var sortOrder = [KeyPathComparator(\Match.range.location)]
     
@@ -55,15 +57,15 @@ struct FindPanelResultView: View {
         
         VStack(alignment: .leading) {
             HStack {
-                Button(.init("Close", table: "TextFind", comment: "button label"), systemImage: "chevron.up") {
+                Button(.init("Close", table: "TextFind", comment: "verb; button"), systemImage: "chevron.up") {
                     NSApp.sendAction(#selector(FindPanelContentViewController.closeResultView), to: nil, from: nil)
                 }
                 .fontWeight(.medium)
                 .imageScale(.small)
                 .labelStyle(.iconOnly)
-                .help(.init("Close find result.", table: "TextFind", comment: "tooltip"))
+                .help(.init("Close the find results.", table: "TextFind", comment: "tooltip"))
                 
-                Text("Found \(self.model.matches.count) matches in “\(self.documentName ?? String(localized: .unknown)).”",
+                Text("Found \(self.model.matches.count) matches in “\(self.model.documentName ?? String(localized: .unknown)).”",
                      tableName: "TextFind", comment: "message in the Find All result view (“%2$@” is filename)")
                 .fontWeight(.bold)
             }
@@ -82,8 +84,7 @@ struct FindPanelResultView: View {
                 .alignment(.trailing)
                 
                 TableColumn(.init("Matched Text", table: "TextFind", comment: "table column header")) {
-                    Text(AttributedString($0.attributedLineString(offset: 16)))
-                        .truncationMode(.tail)
+                    MatchedText(match: $0)
                         .padding(.vertical, -2)
                 }
             }
@@ -94,7 +95,7 @@ struct FindPanelResultView: View {
             .font(.system(size: self.fontSize))
             .copyable(self.model.matches
                 .filter(with: self.selection)
-                .map(\.attributedLineString.string))
+                .map { $0.lineContents(in: self.model.sourceString) })
             .onChange(of: self.selection) { _, newValue in
                 // remove selection of previous data
                 if newValue.count > 1 {
@@ -110,14 +111,11 @@ struct FindPanelResultView: View {
             .onChange(of: self.sortOrder) { _, newValue in
                 self.model.matches.sort(using: newValue)
             }
-            .onChange(of: self.model.target, initial: true) { _, newValue in
-                self.documentName = newValue?.documentName
-            }
             .contextMenu {
-                Menu(.init("Text Size", table: "MainMenu")) {
-                    Button(.init("Bigger", table: "MainMenu"), systemImage: "textformat.size.larger", action: self.biggerFont)
-                    Button(.init("Smaller", table: "MainMenu"), systemImage: "textformat.size.smaller", action: self.smallerFont)
-                    Button(.init("Reset to Default", table: "MainMenu"), systemImage: "textformat.size", action: self.resetFont)
+                Menu(.init("Text Size", table: "MainMenu", comment: "noun; menu item header")) {
+                    Button(.init("Bigger", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.larger", action: self.biggerFont)
+                    Button(.init("Smaller", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.smaller", action: self.smallerFont)
+                    Button(.init("Reset to Default", table: "MainMenu", comment: "verb; menu item"), systemImage: "textformat.size", action: self.resetFont)
                 }
             }
             .onCommand(#selector((any TextSizeChanging).biggerFont), perform: self.biggerFont)
@@ -127,7 +125,7 @@ struct FindPanelResultView: View {
         .controlSize(.small)
         .padding(.top, 8)
         .frame(minHeight: 0)
-        .accessibilityLabel(.init("Find Result", table: "TextFind", comment: "accessibility label"))
+        .accessibilityLabel(.init("Find Result", table: "TextFind", comment: "accessibility label for the view displaying find result"))
     }
     
     
@@ -172,11 +170,16 @@ struct FindPanelResultView: View {
 }
 
 
-private extension NSTextView {
+private struct MatchedText: View {
     
-    var documentName: String? {
+    var match: FindAllMatch
+    var offset = 16
+    
+    
+    var body: some View {
         
-        (self.window?.windowController as? DocumentWindowController)?.fileDocument?.displayName
+        Text(self.match.attributedLineString(offset: self.offset))
+            .truncationMode(.tail)
     }
 }
 
@@ -185,11 +188,23 @@ private extension FindAllMatch {
     
     /// Returns the attributed string truncated from the head.
     ///
-    /// - Parameter offset: The maximum number of composed characters to truncate.
+    /// - Parameter offset: The maximum number of composed characters to keep before the match.
     /// - Returns: An attributed string.
-    func attributedLineString(offset: Int) -> NSAttributedString {
+    func attributedLineString(offset: Int) -> AttributedString {
         
-        self.attributedLineString.truncatedHead(until: self.inlineLocation, offset: offset)
+        var string = AttributedString(self.lineString)
+        
+        for highlight in self.highlights {
+            guard let range = Range(highlight.range, in: string) else { continue }
+            
+            string[range].backgroundColor = Color(nsColor: highlight.value)
+        }
+        
+        if let range = Range(NSRange(location: self.inlineLocation, length: 0), in: string) {
+            string.truncateHead(until: range.lowerBound, offset: offset)
+        }
+        
+        return string
     }
 }
 
@@ -199,10 +214,10 @@ private extension FindAllMatch {
 #Preview {
     let model = FindPanelResultView.Model()
     model.matches = [
-        .init(range: NSRange(12..<16), lineNumber: 1, inlineLocation: 12,
-              attributedLineString: .init("Clarus says moof!")),
-        .init(range: NSRange(64..<73), lineNumber: 3, inlineLocation: 64,
-              attributedLineString: .init("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.")),
+        .init(range: NSRange(12..<16), lineNumber: 1, inlineLocation: 12, lineContentsRange: NSRange(0..<17),
+              lineString: "Clarus says moof!"),
+        .init(range: NSRange(64..<73), lineNumber: 3, inlineLocation: 64, lineContentsRange: NSRange(0..<123),
+              lineString: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
     ]
     model.findString = "Clarus"
     

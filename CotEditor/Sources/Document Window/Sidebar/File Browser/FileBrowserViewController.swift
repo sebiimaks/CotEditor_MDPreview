@@ -26,11 +26,11 @@
 import AppKit
 import SwiftUI
 import QuickLookUI
-import Combine
 import AudioToolbox
 import Defaults
 import DocumentFile
 import ControlUI
+import GitClient
 import URLUtils
 
 final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
@@ -40,19 +40,24 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     @ViewLoading private(set) var outlineView: NSOutlineView
     @ViewLoading private var bottomSeparator: NSView
     @ViewLoading private var messageField: NSTextField
-    @ViewLoading private var filterField: NSSearchField
+    @ViewLoading private var filterField: FilterSearchField
     @ViewLoading private var filterProgressIndicator: NSProgressIndicator
+    @ViewLoading private var gitFilterButton: NSButton
+    @ViewLoading private var gitFilterButtonWidthConstraint: NSLayoutConstraint
     
     private var showsHiddenFiles: Bool
     private var expandedItems: [Any]?
     
     private var expandingNodes: [FileNode: [FileNode]] = [:]
+    private var draggedNodes: [FileNode] = []
     
     private var contextMenuSession = 0
     private var isContextMenuShown = false
+    private var needsFilterExpansion = false
     
     private var filterTask: Task<Void, any Error>?
-    private var defaultObservers: Set<AnyCancellable> = []
+    private var gitStatusObserver: Task<Void, Never>?
+    private var defaultObservers: Set<DefaultsObservation> = []
     private var scrollObservers: [any NSObjectProtocol] = []
     
     
@@ -69,6 +74,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -110,12 +116,11 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         // use custom MenuButton to apply Liquid Glass style (2026-07, macOS 27)
         let addMenu = NSMenu()
-        addMenu.autoenablesItems = false
         addMenu.items = [
-            NSMenuItem(title: String(localized: "New File", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "New File", table: "Document", comment: "noun; menu item"),
                        systemImage: "document.badge.plus",
                        action: #selector(addFile), keyEquivalent: ""),
-            NSMenuItem(title: String(localized: "New Folder", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "New Folder", table: "Document", comment: "noun; menu item"),
                        systemImage: "folder.badge.plus",
                        action: #selector(addFolder), keyEquivalent: ""),
         ]
@@ -144,17 +149,38 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         filterProgressIndicator.setAccessibilityLabel(String(localized: "Searching in folder…", table: "Document"))
         filterProgressIndicator.translatesAutoresizingMaskIntoConstraints = false
         
-        filterField.addSubview(filterProgressIndicator)
-        NSLayoutConstraint.activate([
-            filterProgressIndicator.centerYAnchor.constraint(equalTo: filterField.centerYAnchor),
-            filterProgressIndicator.trailingAnchor.constraint(equalTo: filterField.trailingAnchor, constant: -24),
-            filterProgressIndicator.heightAnchor.constraint(equalTo: filterField.heightAnchor, multiplier: 0.6),
-        ])
+        let gitFilterLabel = String(localized: "Show only files with Git changes", table: "Document", comment: "tooltip")
+        let gitFilterButton = NSButton()
+        gitFilterButton.setButtonType(.toggle)
+        gitFilterButton.image = NSImage(systemSymbolName: "plusminus.circle", accessibilityDescription: nil)
+        gitFilterButton.alternateImage = NSImage(systemSymbolName: "plusminus.circle.fill", accessibilityDescription: nil)?
+            .tinted(with: .controlAccentColor)
+        gitFilterButton.isBordered = false
+        gitFilterButton.contentTintColor = .secondaryLabelColor
+        gitFilterButton.target = self
+        gitFilterButton.action = #selector(gitFilterDidChange)
+        gitFilterButton.toolTip = gitFilterLabel
+        gitFilterButton.setAccessibilityLabel(gitFilterLabel)
+        gitFilterButton.isHidden = true
+        gitFilterButton.translatesAutoresizingMaskIntoConstraints = false
+        let gitFilterButtonWidthConstraint = gitFilterButton.widthAnchor.constraint(equalToConstant: 0)
         
         let footerView = NSStackView(views: [addButton, filterField])
         footerView.setHuggingPriority(.required, for: .vertical)
         footerView.edgeInsets = NSEdgeInsets(top: 6, left: 7, bottom: 6, right: 7)
         footerView.alignment = .centerY
+        
+        filterField.addSubview(filterProgressIndicator)
+        footerView.addSubview(gitFilterButton)
+        NSLayoutConstraint.activate([
+            filterProgressIndicator.centerYAnchor.constraint(equalTo: filterField.centerYAnchor),
+            filterProgressIndicator.trailingAnchor.constraint(equalTo: gitFilterButton.leadingAnchor, constant: -20),
+            filterProgressIndicator.heightAnchor.constraint(equalTo: filterField.heightAnchor, multiplier: 0.6),
+            gitFilterButton.centerYAnchor.constraint(equalTo: filterField.centerYAnchor),
+            gitFilterButton.trailingAnchor.constraint(equalTo: filterField.trailingAnchor, constant: -4),
+            gitFilterButtonWidthConstraint,
+        ])
+        
         let footerContainer = NSGlassEffectContainerView()
         footerContainer.contentView = footerView
         
@@ -169,6 +195,8 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         self.messageField = messageField
         self.filterField = filterField
         self.filterProgressIndicator = filterProgressIndicator
+        self.gitFilterButton = gitFilterButton
+        self.gitFilterButtonWidthConstraint = gitFilterButtonWidthConstraint
     }
     
     
@@ -188,41 +216,41 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         let contextMenu = NSMenu()
         contextMenu.delegate = self
         contextMenu.items = [
-            NSMenuItem(title: String(localized: "Show in Finder", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "Show in Finder", table: "Document", comment: "verb; menu item"),
                        systemImage: "finder",
                        action: #selector(showInFinder), keyEquivalent: ""),
             .separator(),
             
-            NSMenuItem(title: String(localized: "Open in New Window", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "Open in New Window", table: "Document", comment: "verb; menu item"),
                        systemImage: "macwindow.badge.plus",
                        action: #selector(openInNewWindow), keyEquivalent: ""),
-            NSMenuItem(title: String(localized: "Open with External Editor", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "Open with External Editor", table: "Document", comment: "verb; menu item"),
                        systemImage: "arrow.up.forward.square",
                        action: #selector(openWithExternalEditor), keyEquivalent: ""),
             .separator(),
             
-            NSMenuItem(title: String(localized: "Move to Trash", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "Move to Trash", table: "Document", comment: "verb; menu item"),
                        systemImage: "trash",
                        action: #selector(moveToTrash), keyEquivalent: ""),
-            NSMenuItem(title: String(localized: "Duplicate", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "Action.duplicate.label", defaultValue: "Duplicate"),
                        systemImage: "plus.square.on.square",
                        action: #selector(duplicate), keyEquivalent: ""),
             .separator(),
             
-            NSMenuItem(title: String(localized: "New File", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "New File", table: "Document", comment: "noun; menu item"),
                        systemImage: "document.badge.plus",
                        action: #selector(addFile), keyEquivalent: ""),
-            NSMenuItem(title: String(localized: "New Folder", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "New Folder", table: "Document", comment: "noun; menu item"),
                        systemImage: "folder.badge.plus",
                        action: #selector(addFolder), keyEquivalent: ""),
             .separator(),
             
-            NSMenuItem(title: String(localized: "Share…", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "Action.share.ellipsis.label", defaultValue: "Share…"),
                        systemImage: "square.and.arrow.up",
                        action: #selector(share), keyEquivalent: ""),
             .separator(),
             
-            NSMenuItem(title: String(localized: "Show Hidden Files", table: "Document", comment: "menu item label"),
+            NSMenuItem(title: String(localized: "Show Hidden Files", table: "Document", comment: "verb; menu item"),
                        systemImage: "eye",
                        action: #selector(toggleHiddenFileVisibility), keyEquivalent: ""),
         ]
@@ -242,21 +270,26 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         super.viewWillAppear()
         
-        self.outlineView.reloadData()
+        // apply the changes also while the view was hidden
+        self.defaultObservers = [
+            UserDefaults.standard.observe(.fileBrowserShowsHiddenFiles, initial: true) { [unowned self] showsHiddenFiles in
+                self.showsHiddenFiles = showsHiddenFiles
+                if self.isFiltering {
+                    self.invalidateFilter()
+                } else {
+                    // -> Keep the pending task that ends filtering after the filter field was cleared.
+                    self.outlineView.reloadData()
+                }
+            },
+        ]
         self.invalidateSeparatorVisibility()
         
-        self.defaultObservers = [
-            UserDefaults.standard.publisher(for: .fileBrowserShowsHiddenFiles)
-                .sink { [unowned self] showsHiddenFiles in
-                    self.showsHiddenFiles = showsHiddenFiles
-                    self.filterTask?.cancel()
-                    if self.isFiltering {
-                        self.filterTask = Task { try await self.updateFilter(updatesExpansion: false) }
-                    } else {
-                        self.outlineView.reloadData()
-                    }
-                },
-        ]
+        self.gitStatusObserver?.cancel()
+        self.gitStatusObserver = Task { [weak self, scanner = self.document.gitStatusScanner] in
+            for await _ in Observations({ scanner.workingTreeStatus }) {
+                self?.invalidateGitStatus()
+            }
+        }
         
         let scrollView = self.outlineView.enclosingScrollView!
         self.scrollObservers.forEach(NotificationCenter.default.removeObserver)
@@ -280,6 +313,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         super.viewDidDisappear()
         
         self.defaultObservers.removeAll()
+        self.gitStatusObserver?.cancel()
         
         self.scrollObservers.forEach(NotificationCenter.default.removeObserver)
         self.scrollObservers.removeAll()
@@ -288,21 +322,15 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     
     // MARK: Responder Methods
     
-    override func becomeFirstResponder() -> Bool {
-        
-        self.view.window?.makeFirstResponder(self.outlineView) ?? false
-    }
-    
-    
     override func keyDown(with event: NSEvent) {
         
-        let hasNoModifier = event.modifierFlags.isDisjoint(with: .deviceIndependentFlagsMask)
+        let hasNoModifier = event.modifierFlags.isDisjoint(with: [.shift, .control, .option, .command])
         
         if hasNoModifier, event.charactersIgnoringModifiers == " " {
             // open the Quick Look panel by pressing the Space key
             self.quickLook(with: event)
             
-        } else if hasNoModifier, event.specialKey == .delete, !self.outlineView.selectedRowIndexes.isEmpty {
+        } else if hasNoModifier, event.specialKey == .delete, self.targetNodes(for: nil).contains(where: \.isMovable) {
             // delete selected items by pressing the Delete key
             self.delete(self)
             
@@ -373,6 +401,11 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         guard self.viewIfLoaded?.isHiddenOrHasHiddenAncestor == false else { return }
         
         self.outlineView.reloadItem(self.outlineParentItem(for: node), reloadChildren: true)
+        
+        // apply the filter also to the updated nodes
+        if self.isFiltering {
+            self.invalidateFilter(after: .seconds(0.5))  // wait for successive changes
+        }
     }
     
     
@@ -398,7 +431,7 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
                 return !self.targetRows(for: menuItem).isEmpty
                 
             case #selector(delete):
-                return !self.outlineView.selectedRowIndexes.isEmpty
+                return self.targetNodes(for: menuItem).contains(where: \.isMovable)
                 
             case #selector(showInFinder):
                 menuItem.isHidden = self.targetRows(for: menuItem).isEmpty
@@ -422,11 +455,12 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
                 } else {
                     true
                 }
+                return targetNodes.first?.parent?.file.isWritable == true
                 
             case #selector(moveToTrash):
                 let targetNodes = self.targetNodes(for: menuItem)
                 menuItem.isHidden = targetNodes.isEmpty
-                return targetNodes.contains(where: \.file.isWritable)
+                return targetNodes.contains(where: \.isMovable)
                 
             case #selector(share):
                 menuItem.isHidden = self.targetRows(for: menuItem).isEmpty
@@ -476,8 +510,8 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         alert.informativeText = String(localized: "MoveToTrashConfirmation.message",
                                        defaultValue: "This operation cannot be undone.",
                                        table: "Document",
-                                       comment: "Refer to the same expression by Apple.")
-        alert.addButton(withTitle: String(localized: "Move to Trash", table: "Document", comment: "menu item label"))
+                                       comment: "refer to Apple’s translation")
+        alert.addButton(withTitle: String(localized: "Move to Trash", table: "Document", comment: "verb; button"))
         alert.addButton(withTitle: String(localized: .cancel))
         alert.buttons.first?.keyEquivalent = ""
         
@@ -650,16 +684,20 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     
     @objc private func filterTextDidChange(_ sender: NSSearchField) {
         
-        self.filterTask?.cancel()
-        self.filterTask = Task { [weak self] in
-            try await Task.sleep(for: .seconds(0.5))
-            
-            if self?.isFiltering == true {
-                try await self?.updateFilter()
-            } else {
-                self?.endFilter()
-            }
-        }
+        self.needsFilterExpansion = true
+        
+        // -> Only typing needs to wait for further input.
+        let event = NSApp.currentEvent
+        let isReturn = (event?.type == .keyDown) && (event?.specialKey == .carriageReturn || event?.specialKey == .enter)
+        
+        self.invalidateFilter(after: (isReturn || self.filterQuery.isEmpty) ? .zero : .seconds(0.3))
+    }
+    
+    
+    @objc private func gitFilterDidChange(_ sender: NSButton) {
+        
+        self.needsFilterExpansion = true
+        self.invalidateFilter()
     }
     
     
@@ -672,32 +710,66 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
     }
     
     
-    /// Whether the file browser is currently in the filtering mode.
-    private var isFiltering: Bool {
+    /// Whether the file browser shows only the items with changes in the Git repository.
+    private var filtersGitChanges: Bool {
         
-        !self.filterQuery.isEmpty
+        self.gitFilterButton.state == .on
     }
     
     
-    /// Immediately clears the filter query and cancels current filtering.
+    /// Whether the file browser is currently in the filtering mode.
+    private var isFiltering: Bool {
+        
+        !self.filterQuery.isEmpty || self.filtersGitChanges
+    }
+    
+    
+    /// Immediately clears the filter conditions and cancels current filtering.
     private func clearFilter() {
         
         self.filterField.stringValue = ""
+        self.gitFilterButton.state = .off
         self.filterTask?.cancel()
         self.endFilter()
     }
     
     
-    /// Filters nodes in the outline view.
+    /// Applies the current filter conditions to the outline view.
     ///
     /// - Parameters:
-    ///   - updatesExpansion: Whether to expand matched parent nodes after filtering.
-    /// - Throws: `CancellationError` or errors on file reading.
-    private func updateFilter(updatesExpansion: Bool = true) async throws {
+    ///   - delay: The time to wait for further changes before filtering.
+    private func invalidateFilter(after delay: Duration = .zero) {
+        
+        self.filterTask?.cancel()
+        
+        guard self.isFiltering else {
+            self.endFilter()
+            return
+        }
+        
+        self.filterTask = Task { [weak self] in
+            try await Task.sleep(for: delay)
+            
+            guard let self else { return }
+            
+            if self.isFiltering {
+                try await self.updateFilter()
+            } else {
+                self.endFilter()
+            }
+        }
+    }
+    
+    
+    /// Filters nodes in the outline view.
+    ///
+    /// - Throws: `CancellationError`.
+    private func updateFilter() async throws(CancellationError) {
         
         assert(self.isFiltering)
         
         let filterQuery = self.filterQuery
+        let filtersGitChanges = self.filtersGitChanges
         let showsHiddenFiles = self.showsHiddenFiles
         
         guard let rootNode = self.document.fileNode else { return assertionFailure() }
@@ -717,19 +789,20 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         // filter
         let matchedNodes: [FileNode]
-        do {
-            matchedNodes = try await rootNode.filter(with: filterQuery, includesHiddenFiles: showsHiddenFiles)
+        do throws(CancellationError) {
+            matchedNodes = try await rootNode.filter(with: filterQuery, includesHiddenFiles: showsHiddenFiles, isIncluded: { !filtersGitChanges || self.gitMark(for: $0) != nil })
                 .filter { $0 != rootNode }
-            try Task.checkCancellation()
-        } catch is CancellationError {
+            guard !Task.isCancelled else { throw CancellationError() }
+        } catch {
             if !self.isFiltering {
                 rootNode.removeFilterStates()
             }
-            throw CancellationError()
+            throw error
         }
         
         guard
             self.filterQuery == filterQuery,
+            self.filtersGitChanges == filtersGitChanges,
             self.showsHiddenFiles == showsHiddenFiles
         else { return }
         
@@ -743,15 +816,19 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
             self.outlineView.selectRowIndexes([row], byExtendingSelection: false)
         }
         
-        if updatesExpansion {
+        if self.needsFilterExpansion {
             var seenNodeKeys: Set<FileNode.IdentityKey> = []
             let nodesToExpand = matchedNodes.flatMap(\.parents)
                 .filter { seenNodeKeys.insert($0.identityKey).inserted }
                 .sorted(using: KeyPathComparator(\.parents.count))
                 .prefix(1_000)  // limit the number of items to avoid getting stuck
+            
+            self.outlineView.beginUpdates()
             for node in nodesToExpand {
                 self.outlineView.expandItem(node)
             }
+            self.outlineView.endUpdates()
+            self.needsFilterExpansion = false
         }
     }
     
@@ -761,9 +838,18 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         assert(!self.isFiltering)
         
+        self.needsFilterExpansion = false
+        
         guard let rootNode = self.document.fileNode else { return assertionFailure() }
         
         let selectedItem = self.outlineView.item(atRow: self.outlineView.selectedRow)
+        let selectedItems = self.outlineView.selectedRowIndexes
+            .compactMap(self.outlineView.item(atRow:))
+        
+        // -> Collapse first not to reload the whole contents of the folders expanded for filtering.
+        if self.expandedItems != nil {
+            self.outlineView.collapseItem(nil, collapseChildren: true)
+        }
         
         rootNode.removeFilterStates()
         
@@ -773,22 +859,20 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         // restore item expansion states
         if let expandedItems {
-            let selectedItems = self.outlineView.selectedRowIndexes
-                .compactMap(self.outlineView.item(atRow:))
-            
-            self.outlineView.collapseItem(nil, collapseChildren: true)
+            self.outlineView.beginUpdates()
             for item in expandedItems + selectedItems {
                 self.outlineView.expandItem(item)
             }
+            self.outlineView.endUpdates()
+            self.expandingNodes.removeAll()
             
             self.expandedItems = nil
             self.outlineView.autosaveExpandedItems = true
         }
         
-        // select item again
-        let row = self.outlineView.row(forItem: selectedItem)
-        if row >= 0 {
-            self.outlineView.selectRowIndexes([row], byExtendingSelection: false)
+        // select item again, or the current document if the filter hid the selection
+        if let fileURL = (selectedItem as? FileNode)?.file.fileURL ?? self.document.currentDocument?.fileURL {
+            self.revealFile(at: fileURL)
         }
     }
     
@@ -937,6 +1021,84 @@ final class FileBrowserViewController: NSViewController, NSMenuItemValidation {
         
         self.bottomSeparator.animator().alphaValue = showsSeparator ? 1 : 0
     }
+    
+    
+    /// Reflects the current status of the Git repository to the outline view and the filter.
+    private func invalidateGitStatus() {
+        
+        self.updateGitMarks()
+        
+        // -> The filter by the changes makes sense only for a folder in a Git repository.
+        let isAvailable = (self.document.gitStatusScanner.workingTreeStatus != nil)
+        self.gitFilterButton.isHidden = !isAvailable
+        self.gitFilterButtonWidthConstraint.constant = isAvailable ? 20 : 0
+        self.filterField.trailingAccessoryWidth = isAvailable ? 20 : 0
+        
+        guard self.filtersGitChanges else { return }
+        
+        if !isAvailable {
+            self.gitFilterButton.state = .off
+        }
+        self.invalidateFilter()
+    }
+    
+    
+    /// Updates the marks for the changes in the Git repository in the existing rows.
+    private func updateGitMarks() {
+        
+        self.outlineView.enumerateAvailableRowViews { rowView, row in
+            guard
+                let node = self.outlineView.item(atRow: row) as? FileNode,
+                let cellView = rowView.view(atColumn: 0) as? FileBrowserTableCellView
+            else { return }
+            
+            cellView.gitMark = self.rowGitMark(for: node)
+        }
+    }
+    
+    
+    /// Updates the mark for the changes in the Git repository in the row of the given node.
+    ///
+    /// - Parameters:
+    ///   - node: The file node.
+    private func updateGitMark(for node: FileNode) {
+        
+        let row = self.outlineView.row(forItem: node)
+        
+        guard
+            row >= 0,
+            let cellView = self.outlineView.view(atColumn: 0, row: row, makeIfNecessary: false) as? FileBrowserTableCellView
+        else { return }
+        
+        cellView.gitMark = self.rowGitMark(for: node)
+    }
+    
+    
+    /// Returns the mark for the changes of the given node in the Git repository.
+    ///
+    /// - Parameters:
+    ///   - node: The file node.
+    /// - Returns: The mark, or `nil` if the node has no changes.
+    private func gitMark(for node: FileNode) -> GitWorkingTreeStatus.Mark? {
+        
+        self.document.gitStatusScanner.workingTreeStatus?.mark(forItemAt: node.pathFromRoot, isDirectory: node.file.isDirectory)
+    }
+    
+    
+    /// Returns the mark to display in the row of the given node.
+    ///
+    /// - Parameters:
+    ///   - node: The file node.
+    /// - Returns: The mark, or `nil` if the row needs no mark.
+    private func rowGitMark(for node: FileNode) -> GitWorkingTreeStatus.Mark? {
+        
+        let mark = self.gitMark(for: node)
+        
+        // -> A folder has the mark only while its contents are hidden.
+        if mark == .containsChanges, self.outlineView.isItemExpanded(node) { return nil }
+        
+        return mark
+    }
 }
 
 
@@ -996,14 +1158,19 @@ extension FileBrowserViewController: NSOutlineViewDataSource {
         guard
             destNode.file.isWritable,
             !fileURLs.contains(destNode.file.fileURL),
-            !fileURLs.contains(where: { $0.isAncestor(of: destNode.file.fileURL) })
+            !fileURLs.contains(where: { (try? $0.isDirectory) == true && $0.isAncestor(of: destNode.file.fileURL) })
         else { return [] }
         
         if info.draggingSourceOperationMask == .copy { return .copy }
         
         let isInternal = info.draggingSource as? NSOutlineView == outlineView
         
-        return isInternal ? .move : .copy
+        guard isInternal else { return .copy }
+        
+        // avoid moving items that cannot be moved, such as items in a read-only folder
+        guard self.draggedNodes.contains(where: \.isMovable) else { return [] }
+        
+        return .move
     }
     
     
@@ -1065,7 +1232,15 @@ extension FileBrowserViewController: NSOutlineViewDataSource {
     }
     
     
+    func outlineView(_ outlineView: NSOutlineView, draggingSession session: NSDraggingSession, willBeginAt screenPoint: NSPoint, forItems draggedItems: [Any]) {
+        
+        self.draggedNodes = draggedItems.compactMap { $0 as? FileNode }
+    }
+    
+    
     func outlineView(_ outlineView: NSOutlineView, draggingSession session: NSDraggingSession, endedAt screenPoint: NSPoint, operation: NSDragOperation) {
+        
+        self.draggedNodes = []
         
         switch operation {
             case .delete:  // ended at the Trash
@@ -1087,7 +1262,8 @@ extension FileBrowserViewController: NSOutlineViewDataSource {
             let path = object as? String
         else { return nil }
         
-        let url = URL(filePath: path, relativeTo: rootURL)
+        // -> File nodes for folders have the trailing slash in their URL.
+        let url = rootURL.appending(path: path, directoryHint: .checkFileSystem)
         
         return self.document.fileNode?.node(at: url)
     }
@@ -1172,26 +1348,17 @@ extension FileBrowserViewController: NSOutlineViewDelegate {
         cellView.imageView!.alphaValue = node.file.isHidden ? 0.5 : 1
         cellView.isAlias = node.file.isAlias
         cellView.tags = node.file.tags
+        cellView.gitMark = self.rowGitMark(for: node)
         
         cellView.textField!.stringValue = node.file.name
         cellView.textField!.textColor = if node.file.isHidden {
             .tertiaryLabelColor
-        } else if node.filterState != nil {
+        } else if node.filterState != nil, !self.filterQuery.isEmpty {
             .secondaryLabelColor
         } else {
             .labelColor
         }
-        if let matchedRange = node.filterState?.matchedRange {
-            let paragraphStyle = NSParagraphStyle.default.mutable
-            paragraphStyle.lineBreakMode = .byTruncatingMiddle
-            let attributedName = NSMutableAttributedString(string: node.file.name, attributes: [
-                .paragraphStyle: paragraphStyle,
-            ])
-            attributedName.addAttribute(.foregroundColor, value: NSColor.labelColor, range: matchedRange)
-            attributedName.applyFontTraits(.boldFontMask, range: matchedRange)
-            
-            cellView.textField!.attributedStringValue = attributedName
-        }
+        cellView.matchedRange = node.filterState?.matchedRange
         
         return cellView
     }
@@ -1235,9 +1402,19 @@ extension FileBrowserViewController: NSOutlineViewDelegate {
     func outlineViewItemDidExpand(_ notification: Notification) {
         
         if let node = notification.userInfo?["NSObject"] as? FileNode {
+            self.updateGitMark(for: node)
+            
             Task {
                 self.expandingNodes[node] = nil
             }
+        }
+    }
+    
+    
+    func outlineViewItemDidCollapse(_ notification: Notification) {
+        
+        if let node = notification.userInfo?["NSObject"] as? FileNode {
+            self.updateGitMark(for: node)
         }
     }
 }
@@ -1256,7 +1433,7 @@ extension FileBrowserViewController: NSTextFieldDelegate {
         // avoid renaming unsaved document
         guard self.document.openedDocument(at: node)?.isDocumentEdited != true else { return false }
         
-        return node.file.isWritable
+        return node.isRenamable
     }
     
     
@@ -1278,8 +1455,7 @@ extension FileBrowserViewController: NSTextFieldDelegate {
         
         if self.isFiltering {
             node.updateFilter(with: self.filterQuery, hasMatchedDescendant: node.filterState?.hasMatchedDescendant ?? false)
-            self.filterTask?.cancel()
-            self.filterTask = Task { try await self.updateFilter(updatesExpansion: false) }
+            self.invalidateFilter()
             return true
         }
         
@@ -1381,6 +1557,15 @@ private final class FileBrowserTableRowView: NSTableRowView {
                 .forEach { $0.isSelected = isSelected }
         }
     }
+    
+    
+    override func didAddSubview(_ subview: NSView) {
+        
+        super.didAddSubview(subview)
+        
+        // -> The cell view can be reused from another row.
+        (subview as? FileBrowserTableCellView)?.isSelected = self.isSelected
+    }
 }
 
 
@@ -1388,11 +1573,15 @@ private final class FileBrowserTableCellView: NSTableCellView {
     
     var isAlias: Bool = false  { didSet { self.aliasArrowView?.isHidden = !isAlias } }
     var tags: [FinderTag] = []  { didSet { self.updateTagsView() } }
+    var gitMark: GitWorkingTreeStatus.Mark?  { didSet { self.updateGitMarkField() } }
     var isSelected = false  { didSet { self.updateTagsView() } }
+    var matchedRange: NSRange?  { didSet { self.needsDisplay = true } }
     
     private var aliasArrowView: NSImageView?
     private var tagsView: NSHostingView<TagsView>?
     private var tagsLayoutConstraint: NSLayoutConstraint?
+    private var gitMarkField: NSTextField?
+    private var gitMarkWidthConstraint: NSLayoutConstraint?
     
     
     override init(frame frameRect: NSRect) {
@@ -1410,6 +1599,36 @@ private final class FileBrowserTableCellView: NSTableCellView {
         
         self.identifier = .node
         self.setupSubviews()
+    }
+    
+    
+    override func viewWillDraw() {
+        
+        super.viewWillDraw()
+        
+        // apply after super since it resets the text attributes in the source list style
+        self.highlightMatchedRange()
+    }
+    
+    
+    /// Highlights the part of the filename matched by the filter.
+    private func highlightMatchedRange() {
+        
+        guard
+            let matchedRange,
+            let textField,
+            textField.currentEditor() == nil
+        else { return }
+        
+        // build on the current attributes to inherit the font and color for the row state
+        let name = NSMutableAttributedString(attributedString: textField.attributedStringValue)
+        
+        guard matchedRange.upperBound <= name.length else { return }
+        
+        name.addAttribute(.foregroundColor, value: NSColor.labelColor, range: matchedRange)
+        name.applyFontTraits(.boldFontMask, range: matchedRange)
+        
+        textField.attributedStringValue = name
     }
     
     
@@ -1438,34 +1657,49 @@ private final class FileBrowserTableCellView: NSTableCellView {
         let tagsView = NSHostingView(rootView: TagsView(tags: self.tags))
         tagsView.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
         
+        let gitMarkField = GitMarkField(labelWithString: "")
+        gitMarkField.font = .systemFont(ofSize: NSFont.smallSystemFontSize, weight: .semibold)
+        gitMarkField.textColor = .secondaryLabelColor
+        gitMarkField.alignment = .center
+        gitMarkField.setAccessibilityRoleDescription(nil)  // omit "image" automatically added after the label utterance
+        
         textField.translatesAutoresizingMaskIntoConstraints = false
         imageView.translatesAutoresizingMaskIntoConstraints = false
         aliasArrowView.translatesAutoresizingMaskIntoConstraints = false
         tagsView.translatesAutoresizingMaskIntoConstraints = false
+        gitMarkField.translatesAutoresizingMaskIntoConstraints = false
         self.addSubview(textField)
         self.addSubview(imageView)
         self.addSubview(aliasArrowView)
         self.addSubview(tagsView)
+        self.addSubview(gitMarkField)
         self.textField = textField
         self.imageView = imageView
         self.aliasArrowView = aliasArrowView
         self.tagsView = tagsView
+        self.gitMarkField = gitMarkField
         
         let textFieldTrailingAnchor = textField.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -2)
         textFieldTrailingAnchor.priority = .defaultLow
         self.tagsLayoutConstraint = tagsView.leadingAnchor.constraint(equalToSystemSpacingAfter: textField.trailingAnchor, multiplier: 1)
+        let gitMarkWidthConstraint = gitMarkField.widthAnchor.constraint(equalToConstant: 0)
+        self.gitMarkWidthConstraint = gitMarkWidthConstraint
         
         NSLayoutConstraint.activate([
             imageView.firstBaselineAnchor.constraint(equalTo: textField.firstBaselineAnchor),
             aliasArrowView.firstBaselineAnchor.constraint(equalTo: textField.firstBaselineAnchor),
             textField.centerYAnchor.constraint(equalTo: self.centerYAnchor),
             tagsView.centerYAnchor.constraint(equalTo: self.centerYAnchor),
+            gitMarkField.centerYAnchor.constraint(equalTo: self.centerYAnchor),
             imageView.leadingAnchor.constraint(equalTo: self.leadingAnchor, constant: 2),
             imageView.widthAnchor.constraint(equalToConstant: 17),  // the value used in a sample code by Apple
             aliasArrowView.centerXAnchor.constraint(equalTo: imageView.centerXAnchor),
             textField.leadingAnchor.constraint(equalToSystemSpacingAfter: imageView.trailingAnchor, multiplier: 1),
             textFieldTrailingAnchor,
-            tagsView.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -2),
+            textField.trailingAnchor.constraint(lessThanOrEqualTo: gitMarkField.leadingAnchor),
+            tagsView.trailingAnchor.constraint(equalTo: gitMarkField.leadingAnchor),
+            gitMarkField.trailingAnchor.constraint(equalTo: self.trailingAnchor, constant: -2),
+            gitMarkWidthConstraint,
             
             // fix the height for the case when the file name contains line breaks
             textField.heightAnchor.constraint(lessThanOrEqualToConstant: textField.fittingSize.height),
@@ -1479,6 +1713,72 @@ private final class FileBrowserTableCellView: NSTableCellView {
         self.tagsView?.rootView = TagsView(tags: self.tags, isSelected: self.isSelected)
         self.tagsLayoutConstraint?.isActive = !self.tags.isEmpty
         self.imageView?.contentTintColor = self.tags.last?.color.color
+    }
+    
+    
+    /// Updates the mark for the changes in the Git repository.
+    private func updateGitMarkField() {
+        
+        self.gitMarkField?.stringValue = self.gitMark?.symbol ?? ""
+        self.gitMarkField?.toolTip = self.gitMark?.label
+        self.gitMarkField?.setAccessibilityLabel(self.gitMark?.label)
+        self.gitMarkField?.isHidden = (self.gitMark == nil)
+        self.gitMarkWidthConstraint?.constant = (self.gitMark == nil) ? 0 : 16
+    }
+}
+
+
+private final class GitMarkField: NSTextField {
+    
+    override func accessibilityRole() -> NSAccessibility.Role? {
+        
+        .image  // to be read after the filename
+    }
+    
+    
+    override func accessibilityValue() -> String? {
+        
+        nil  // read the label without the symbol
+    }
+    
+    
+    override func accessibilityHelp() -> String? {
+        
+        nil  // the tooltip duplicates the label
+    }
+}
+
+
+private extension GitWorkingTreeStatus.Mark {
+    
+    var symbol: String {
+        
+        switch self {
+            case .modified, .containsChanges: "M"
+            case .added: "A"
+            case .renamed: "R"
+            case .untracked: "?"
+            case .conflicted: "C"
+        }
+    }
+    
+    
+    var label: String {
+        
+        switch self {
+            case .modified:
+                String(localized: "GitWorkingTreeStatus.Mark.modified.label", defaultValue: "Modified", table: "Document")
+            case .added:
+                String(localized: "GitWorkingTreeStatus.Mark.added.label", defaultValue: "Added", table: "Document")
+            case .renamed:
+                String(localized: "GitWorkingTreeStatus.Mark.renamed.label", defaultValue: "Renamed", table: "Document")
+            case .untracked:
+                String(localized: "GitWorkingTreeStatus.Mark.untracked.label", defaultValue: "Untracked", table: "Document")
+            case .conflicted:
+                String(localized: "GitWorkingTreeStatus.Mark.conflicted.label", defaultValue: "Conflicted", table: "Document")
+            case .containsChanges:
+                String(localized: "GitWorkingTreeStatus.Mark.containsChanges.label", defaultValue: "Contains changes", table: "Document")
+        }
     }
 }
 
@@ -1535,7 +1835,7 @@ private extension File.Kind {
             case .audio:
                 String(localized: "File.Kind.audio.label", defaultValue: "Audio", table: "Document")
             case .executable:
-                String(localized: "File.Kind.executable.label", defaultValue: "UNIX excecutable", table: "Document")
+                String(localized: "File.Kind.executable.label", defaultValue: "Unix executable", table: "Document")
         }
     }
 }

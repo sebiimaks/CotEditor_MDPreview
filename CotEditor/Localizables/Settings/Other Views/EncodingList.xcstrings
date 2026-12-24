@@ -3,12 +3,6 @@
   "strings" : {
     "Drag encodings to change the order:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Плъзнете кодировките, за да промените реда:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18,7 +12,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ziehe die Codierungen, um die Reihenfolge zu ändern:"
+            "value" : "Codierungen ziehen, um die Reihenfolge zu ändern:"
           }
         },
         "en-GB" : {
@@ -39,10 +33,22 @@
             "value" : "Faites glisser les encodages pour changer l’ordre :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रम बदलने के लिए एनकोडिंग खींचें :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sorrend módosításához húzza át a kódolásokat:"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trascinare le codifiche per modificarne l’ordine:"
+            "value" : "Trascina le codifiche per modificarne l’ordine:"
           }
         },
         "ja" : {
@@ -87,6 +93,12 @@
             "value" : "Sıralamayı değiştirmek için kodlamaları sürükleyin:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетягуйте кодування, щоб змінити їх порядок:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -110,12 +122,6 @@
     "EncodingListView.Model.RemovalError.defaultEncoding.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Кодирането, зададено по подразбиране, не може да бъде премахнато."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -125,31 +131,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die als Standard festgelegte Codierung kann nicht entfernt werden."
+            "value" : "Die Standardcodierung kann nicht entfernt werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The encoding set as default can’t be removed."
+            "value" : "The default encoding can’t be removed."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The encoding set as default can’t be removed."
+            "value" : "The default encoding can’t be removed."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La codificación establecida por defecto no puede eliminarse."
+            "value" : "La codificación por omisión no puede eliminarse."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’encodage défini par défaut ne peut pas être supprimé."
+            "value" : "L’encodage par défaut ne peut pas être supprimé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिफ़ॉल्ट के रूप में सेट एनकोडिंग हटाई नहीं जा सकती।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az alapértelmezettként beállított kódolás nem távolítható el."
           }
         },
         "it" : {
@@ -161,7 +179,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "デフォルトに設定されているエンコーディングは削除できません。"
+            "value" : "デフォルトのエンコーディングは削除できません。"
           }
         },
         "ko" : {
@@ -173,7 +191,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De standaard ingestelde codering kan niet worden verwijderd."
+            "value" : "De standaardcodering kan niet worden verwijderd."
           }
         },
         "pl" : {
@@ -185,7 +203,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O conjunto de codificação definido como padrão não pode ser removido."
+            "value" : "Não é possível remover a codificação definida como padrão."
           }
         },
         "ru" : {
@@ -198,6 +216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saptanmış olarak ayarlanan kodlama kaldırılamaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кодування, встановлене за замовчуванням, не можна видалити."
           }
         },
         "zh-Hans" : {
@@ -224,12 +248,6 @@
       "comment" : "%@ is a localized encoding name.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ не може да бъде премахнат."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -266,6 +284,18 @@
             "value" : "%@ ne peut pas être supprimé."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ हटाई नहीं जा सकती।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a kódolás nem távolítható el: %@."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -299,7 +329,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ não pode ser removido."
+            "value" : "Não é possível remover %@."
           }
         },
         "ru" : {
@@ -312,6 +342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ kaldırılamaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не можна видалити %@."
           }
         },
         "zh-Hans" : {
@@ -335,13 +371,8 @@
       }
     },
     "Separator" : {
+      "comment" : "noun; menu item",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделител"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -351,7 +382,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separator"
+            "value" : "Trennlinie"
           }
         },
         "en-GB" : {
@@ -370,6 +401,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séparateur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विभाजक"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elválasztó"
           }
         },
         "it" : {
@@ -420,6 +463,12 @@
             "value" : "Ayırıcı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роздільник"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -441,13 +490,8 @@
       }
     },
     "Text Encoding" : {
+      "comment" : "noun; menu item header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Кодиране на текст"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -476,6 +520,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encodage du texte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टेक्स्ट एनकोडिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szövegkódolás"
           }
         },
         "it" : {
@@ -526,6 +582,12 @@
             "value" : "Metin Kodlaması"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кодування тексту"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -548,16 +610,10 @@
     },
     "This order is used for the Encoding menu and for encoding detection. Only the encodings listed here are considered during detection, with higher items taking priority." : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Този ред е за менюто за кодиране и откриването на кодиране. Процесът на откриване взема предвид само елементите, изброени тук, като елементите с по-висок приоритет са с приоритет."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toto pořadí platí pro nabídku kódování a detekci kódování. Proces detekce zohledňuje pouze zde uvedené položky, přičemž vyšší položky mají přednost."
+            "value" : "Toto pořadí platí pro nabídku Kódování a detekci kódování. Proces detekce zohledňuje pouze zde uvedené položky, přičemž vyšší položky mají přednost."
           }
         },
         "de" : {
@@ -575,13 +631,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este orden se usa para el menú de codificación y para detectar la codificación. Durante la detección, solo se tienen en cuenta las codificaciones enumeradas aquí; los elementos situados más arriba tienen prioridad."
+            "value" : "Este orden se usa para el menú de codificación y para detectar la codificación. Durante la detección, solo se tienen en cuenta las codificaciones enumeradas aquí; los ítems situados más arriba tienen prioridad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Cet ordre est utilisé par le menu Encodage et pour la détection de l’encodage. Lors de la détection, seuls les encodages répertoriés ici sont pris en compte, et les éléments les plus hauts dans la liste sont prioritaires."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह क्रम एनकोडिंग मेन्यू और एनकोडिंग पहचान के लिए उपयोग होता है। पहचान के दौरान केवल यहाँ सूचीबद्ध एनकोडिंग पर विचार किया जाता है, जिसमें ऊपरी आइटम को प्राथमिकता मिलती है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ezt a sorrendet követi a Szövegkódolás menü és a kódolás felismerése. A felismeréskor csak az itt felsorolt kódolások jönnek számításba, és a feljebb lévők elsőbbséget kapnak."
           }
         },
         "it" : {
@@ -593,7 +661,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この順序はエンコーディングメニューとエンコーディング判別で使われます。判別ではこのリストにあるエンコーディングだけが考慮され、リストの上位にある項目ほど優先されます。"
+            "value" : "この順序は“エンコーディング”メニューとエンコーディング判別で使われます。判別ではこのリストにあるエンコーディングだけが考慮され、リストの上位にある項目ほど優先されます。"
           }
         },
         "ko" : {
@@ -604,8 +672,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deze volgorde wordt gebruikt voor het coderingsmenu en voor coderingsdetectie. Bij detectie worden alleen de hier vermelde coderingen meegenomen; items hoger in de lijst hebben voorrang."
+            "state" : "translated",
+            "value" : "Deze volgorde wordt gebruikt voor het coderingsmenu en voor coderingsdetectie. Bij detectie worden alleen de hier vermelde coderingen meegenomen. Items hoger in de lijst hebben voorrang."
           }
         },
         "pl" : {
@@ -623,13 +691,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Этот порядок применяется к меню кодирования и обнаружению кодирования. Процесс обнаружения учитывает только перечисленные здесь элементы, при этом элементы с более высоким приоритетом имеют более высокие значения."
+            "value" : "Этот порядок используется в меню кодировок и при определении кодировки. При определении учитываются только кодировки из этого списка, причем расположенные выше имеют приоритет."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu sıralama, kodlama menüsü ve kodlama algılaması içindir. Algılama süreci yalnızca burada listelenen öğeleri, sıra önceliğine göre dikkate alır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей порядок використовується в меню «Кодування» та для визначення кодування. Під час визначення враховуються лише наведені тут кодування, причому розташовані вище мають вищий пріоритет."
           }
         },
         "zh-Hans" : {
@@ -647,7 +721,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此次序適用於編碼選單與編碼偵測。偵測程序只考慮此處列出的項目，且次序更高的項目會優先考慮。"
+            "value" : "此次序用於編碼選單與編碼偵測。偵測程序只考慮此處列出的項目，且次序更高的項目會優先考慮。"
           }
         }
       }

@@ -2,14 +2,8 @@
   "sourceLanguage" : "en",
   "strings" : {
     "(without dot)" : {
-      "comment" : "additional label to “Extensions:”",
+      "comment" : "additional text for “Extensions:”",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "(без точка)"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38,6 +32,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "(sans point)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(बिना डॉट)"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(pont nélkül)"
           }
         },
         "it" : {
@@ -88,6 +94,12 @@
             "value" : "(noktasız)"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(без крапки)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -108,133 +120,9 @@
         }
       }
     },
-    "%@:" : {
-      "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ :"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@:"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@："
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@："
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@："
-          }
-        }
-      }
-    },
     "%lld errors found." : {
       "comment" : "message in the Validation pane",
       "localizations" : {
-        "bg" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Открита е %lld грешка."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Открити са %lld грешки."
-                }
-              }
-            }
-          }
-        },
         "cs" : {
           "variations" : {
             "plural" : {
@@ -271,7 +159,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Einen Fehler gefunden."
+                  "value" : "%lld Fehler gefunden."
                 }
               },
               "other" : {
@@ -289,7 +177,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "An error found."
+                  "value" : "%lld error found."
                 }
               },
               "other" : {
@@ -307,7 +195,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "An error found."
+                  "value" : "%lld error found."
                 }
               },
               "other" : {
@@ -325,13 +213,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Se encontró un error."
+                  "value" : "%lld error encontrado."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld errores encontrados."
+                  "value" : "%lld errores encontrados."
                 }
               }
             }
@@ -343,13 +231,49 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Une erreur trouvée."
+                  "value" : "%lld erreur trouvée."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld erreurs trouvées."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld त्रुटि मिली।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld त्रुटियाँ मिलीं।"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Egy hiba található."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hiba található."
                 }
               }
             }
@@ -391,7 +315,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld개 오류 발견됨."
+                  "value" : "오류 %lld개를 찾았습니다."
                 }
               }
             }
@@ -403,7 +327,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Er is een fout gevonden."
+                  "value" : "%lld fout gevonden."
                 }
               },
               "other" : {
@@ -469,7 +393,7 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ошибок найдено."
+                  "value" : "Найдено %lld ошибки."
                 }
               },
               "many" : {
@@ -481,7 +405,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Найдена ошибка."
+                  "value" : "Найдена %lld ошибка."
                 }
               },
               "other" : {
@@ -506,6 +430,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld hata bulundu."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Знайдено %lld помилки."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Знайдено %lld помилок."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Знайдено %lld помилку."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Знайдено %lld помилок."
                 }
               }
             }
@@ -550,27 +504,9 @@
       }
     },
     "%lld items" : {
-      "comment" : "A label at the bottom of the view showing the number of items in the list",
+      "comment" : "item count at the bottom of the list",
       "isCommentAutoGenerated" : true,
       "localizations" : {
-        "bg" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld елемент"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld елемента"
-                }
-              }
-            }
-          }
-        },
         "cs" : {
           "variations" : {
             "plural" : {
@@ -661,13 +597,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ítem"
+                  "value" : "%lld ítem"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld ítems"
+                  "value" : "%lld ítems"
                 }
               }
             }
@@ -686,6 +622,42 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld éléments"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld आइटम"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld आइटम"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld elem"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld elem"
                 }
               }
             }
@@ -805,7 +777,7 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld штук"
+                  "value" : "%lld штуки"
                 }
               },
               "many" : {
@@ -842,6 +814,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld öğe"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld елементи"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld елементів"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld елемент"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld елементів"
                 }
               }
             }
@@ -886,14 +888,7 @@
       }
     },
     "Author:" : {
-      "comment" : "label",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Автор:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -922,6 +917,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auteur :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लेखक :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szerző:"
           }
         },
         "it" : {
@@ -972,6 +979,12 @@
             "value" : "Yazar:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автор:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -993,14 +1006,8 @@
       }
     },
     "Begin String" : {
-      "comment" : "table column header",
+      "comment" : "noun; table column header; the string or pattern marking the beginning of a syntax element\ntable column header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начало на низ"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1029,6 +1036,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Début de chaîne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आरंभ स्ट्रिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kezdet"
           }
         },
         "it" : {
@@ -1070,13 +1089,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Начало строки"
+            "value" : "Начальная строка"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Başlangıç Dizisi"
+            "value" : "Başlangıç Dizgisi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Початковий рядок"
           }
         },
         "zh-Hans" : {
@@ -1100,14 +1125,8 @@
       }
     },
     "Block comment:" : {
-      "comment" : "label",
+      "comment" : "noun; a type of comment",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блокиране на коментар:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1117,7 +1136,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Kommentar:"
+            "value" : "Blockkommentar:"
           }
         },
         "en-GB" : {
@@ -1138,6 +1157,18 @@
             "value" : "Commentaire de bloc :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक कमेंट :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokkmegjegyzés:"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1153,13 +1184,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "주석 블록:"
+            "value" : "블록 주석:"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokcommentaar:"
+            "value" : "Blokopmerkingen:"
           }
         },
         "pl" : {
@@ -1177,13 +1208,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Блок комментария:"
+            "value" : "Блочный комментарий:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blok yorum:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блоковий коментар:"
           }
         },
         "zh-Hans" : {
@@ -1207,14 +1244,8 @@
       }
     },
     "Block delimiters:" : {
-      "comment" : "label",
+      "comment" : "noun; delimiters indicating block",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блокови разделители:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1224,7 +1255,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Trennzeichen:"
+            "value" : "Blocktrennzeichen:"
           }
         },
         "en-GB" : {
@@ -1243,6 +1274,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Délimiteurs de bloc :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक सीमांकक :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokkhatárolók:"
           }
         },
         "it" : {
@@ -1293,6 +1336,12 @@
             "value" : "Blok sınırlayıcılar:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роздільники блоку:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1316,12 +1365,6 @@
     "Built-in" : {
       "comment" : "menu item in sidebar",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вградена"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1350,6 +1393,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Intégré"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिल्ट-इन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beépített"
           }
         },
         "it" : {
@@ -1400,6 +1455,12 @@
             "value" : "Yerleşik"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вбудовані"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1423,12 +1484,6 @@
     "Built-in syntaxes can’t be renamed." : {
       "comment" : "tooltip for name field for bundled syntax",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вградените синтаксиси не могат да бъдат преименувани."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1450,19 +1505,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pueden cambiar el nombre de los paquetes de sintaxis."
+            "value" : "No se puede cambiar el nombre de las sintaxis integradas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les syntaxes fournies ne peuvent pas être renommées."
+            "value" : "Les syntaxes intégrées ne peuvent pas être renommées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बिल्ट-इन सिंटैक्स का नाम नहीं बदला जा सकता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A beépített szintaxisok nem nevezhetők át."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le sintassi abbinate non possono essere rinominate."
+            "value" : "Le sintassi incorporate non possono essere rinominate."
           }
         },
         "ja" : {
@@ -1480,31 +1547,37 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebundelde syntaxen kunnen niet hernoemd worden."
+            "value" : "De naam van ingebouwde syntaxen kan niet worden gewijzigd."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie można zmienić nazwy składni wbudowanej."
+            "value" : "Nie można zmienić nazwy składni wbudowanej"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não é possível renomear pacotes de sintaxe."
+            "value" : "Não é possível renomear sintaxes integradas."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Связанные синтаксисы не могут быть переименованы."
+            "value" : "Встроенные синтаксисы нельзя переименовать."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uygulama ile gelen sözdizimleri yeniden adlandırılamaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вбудовані синтаксиси не можна перейменувати."
           }
         },
         "zh-Hans" : {
@@ -1528,14 +1601,8 @@
       }
     },
     "Character delimiters:" : {
-      "comment" : "label",
+      "comment" : "noun; delimiters indicating character type",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделители на знаци:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1545,7 +1612,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeichen-Trennzeichen:"
+            "value" : "Zeichentrennzeichen:"
           }
         },
         "en-GB" : {
@@ -1564,6 +1631,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Délimiteurs de caractère :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्ण सीमांकक :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karakterhatárolók:"
           }
         },
         "it" : {
@@ -1614,6 +1693,12 @@
             "value" : "Karakter sınırlayıcıları:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роздільники символів:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1635,18 +1720,12 @@
       }
     },
     "Completion" : {
-      "comment" : "table column header",
+      "comment" : "noun; table column header; word completion",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завършване"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dokončení"
+            "value" : "Dokončování"
           }
         },
         "de" : {
@@ -1671,6 +1750,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Complétion"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूर्णता"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiegészítés"
           }
         },
         "it" : {
@@ -1700,7 +1791,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uzupełnianie"
+            "value" : "Uzupełnienie"
           }
         },
         "pt" : {
@@ -1712,13 +1803,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дополнение"
+            "value" : "Автодополнение"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamamlama"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доповнення"
           }
         },
         "zh-Hans" : {
@@ -1744,12 +1841,6 @@
     "Definition File" : {
       "comment" : "section header in sidebar",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Файл с дефиниции"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1777,7 +1868,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fichier de Définition"
+            "value" : "Fichier de définition"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "परिभाषा फ़ाइल"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definíciós fájl"
           }
         },
         "it" : {
@@ -1801,7 +1904,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Definitie bestand"
+            "value" : "Definitiebestand"
           }
         },
         "pl" : {
@@ -1828,6 +1931,12 @@
             "value" : "Tanım Dosyası"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл визначення"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1851,12 +1960,6 @@
     "Delimiters" : {
       "comment" : "syntax definition type",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделители"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1885,6 +1988,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Délimiteurs"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सीमांकक"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Határolók"
           }
         },
         "it" : {
@@ -1935,6 +2050,12 @@
             "value" : "Sınırlayıcılar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роздільники"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1958,12 +2079,6 @@
     "Description" : {
       "comment" : "table column header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Описание"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1992,6 +2107,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Description"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विवरण"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leírás"
           }
         },
         "it" : {
@@ -2042,6 +2169,12 @@
             "value" : "Açıklama"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опис"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2063,14 +2196,7 @@
       }
     },
     "Description:" : {
-      "comment" : "label",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Описание:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2099,6 +2225,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Description :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विवरण :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leírás:"
           }
         },
         "it" : {
@@ -2149,6 +2287,12 @@
             "value" : "Açıklama:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опис:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2170,18 +2314,12 @@
       }
     },
     "Display Pattern" : {
-      "comment" : "table column header",
+      "comment" : "noun; table column header; template used to generate outline item titles",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Покажи режима"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zobrazit vzor"
+            "value" : "Vzor zobrazení"
           }
         },
         "de" : {
@@ -2208,10 +2346,22 @@
             "value" : "Modèle d’affichage"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रदर्शन पैटर्न"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Címminta"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra pattern"
+            "value" : "Pattern di visualizzazione"
           }
         },
         "ja" : {
@@ -2253,7 +2403,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Görüntüleme Dizgisi"
+            "value" : "Görüntüleme Örüntüsü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон відображення"
           }
         },
         "zh-Hans" : {
@@ -2277,14 +2433,7 @@
       }
     },
     "Distribution URL:" : {
-      "comment" : "label",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "URL адрес за разпространение:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2294,7 +2443,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verteilung-URL:"
+            "value" : "Verteilungs-URL:"
           }
         },
         "en-GB" : {
@@ -2306,13 +2455,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Distribuir URL:"
+            "value" : "URL de distribución:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "URL :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वितरण URL :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terjesztési URL:"
           }
         },
         "it" : {
@@ -2363,6 +2524,12 @@
             "value" : "Dağıtım URL’si:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL розповсюдження:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2384,14 +2551,8 @@
       }
     },
     "End String" : {
-      "comment" : "table column header",
+      "comment" : "noun; table column header; the string or pattern marking the end of a syntax element\ntable column header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Краен низ"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2420,6 +2581,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fin de chaîne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंत स्ट्रिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vég"
           }
         },
         "it" : {
@@ -2461,13 +2634,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конец строки"
+            "value" : "Конечная строка"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitiş Dizisi"
+            "value" : "Bitiş Dizgisi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кінцевий рядок"
           }
         },
         "zh-Hans" : {
@@ -2491,14 +2670,8 @@
       }
     },
     "Entire match" : {
-      "comment" : "placeholder for outline item table",
+      "comment" : "noun; placeholder for outline item table; the entire text matched by the regular expression",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цяло съвпадение"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2526,7 +2699,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tout capturer"
+            "value" : "Correspondance entière"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपूर्ण मिलान"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teljes találat"
           }
         },
         "it" : {
@@ -2544,13 +2729,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모두 일치"
+            "value" : "일치한 전체 텍스트"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gehele match"
+            "value" : "Gehele overeenkomst"
           }
         },
         "pl" : {
@@ -2568,13 +2753,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Совпадение"
+            "value" : "Полное совпадение"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tam eşleşme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повний збіг"
           }
         },
         "zh-Hans" : {
@@ -2592,20 +2783,14 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "完全符合"
+            "value" : "完整符合內容"
           }
         }
       }
     },
     "Escape Character" : {
-      "comment" : "table column header",
+      "comment" : "noun; table column header\ntable column header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ескейп персонаж"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2636,10 +2821,22 @@
             "value" : "Caractère d’échappement"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एस्केप वर्ण"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape-karakter"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Carattere di Escape"
+            "value" : "Carattere di escape"
           }
         },
         "ja" : {
@@ -2675,13 +2872,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Символ отмены"
+            "value" : "Символ экранирования"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kaçış Karakteri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Символ екранування"
           }
         },
         "zh-Hans" : {
@@ -2693,7 +2896,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "逸出字元"
+            "value" : "跳脫字元"
           }
         },
         "zh-HK" : {
@@ -2705,14 +2908,8 @@
       }
     },
     "Extensions:" : {
-      "comment" : "label for file extensions",
+      "comment" : "file extensions",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разширения:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2743,6 +2940,18 @@
             "value" : "Extensions :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक्सटेंशन :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiterjesztések:"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2758,7 +2967,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "확장:"
+            "value" : "확장자:"
           }
         },
         "nl" : {
@@ -2791,6 +3000,12 @@
             "value" : "Uzantılar:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розширення:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2814,12 +3029,6 @@
     "Features" : {
       "comment" : "section header in sidebar",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Възможности"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2848,6 +3057,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fonctionnalités"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विशेषताएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funkciók"
           }
         },
         "it" : {
@@ -2898,6 +3119,12 @@
             "value" : "Özellikler"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можливості"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2913,7 +3140,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "特點"
+            "value" : "特性"
           }
         }
       }
@@ -2921,12 +3148,6 @@
     "File Mapping" : {
       "comment" : "menu item in sidebar",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Картографиране на файлове"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2948,13 +3169,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mapeo de archivos"
+            "value" : "Asignación de archivos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mappage de fichiers"
+            "value" : "Association de fichiers"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल मैपिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájltársítás"
           }
         },
         "it" : {
@@ -2978,7 +3211,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mapkoppeling"
+            "value" : "Bestandskoppeling"
           }
         },
         "pl" : {
@@ -2996,13 +3229,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отображение файлов"
+            "value" : "Сопоставление файлов"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dosya Eşlemleme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зіставлення файлів"
           }
         },
         "zh-Hans" : {
@@ -3026,14 +3265,7 @@
       }
     },
     "Filenames:" : {
-      "comment" : "label",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "имена на файлове:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3062,6 +3294,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noms de fichiers :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल नाम :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájlnevek:"
           }
         },
         "it" : {
@@ -3112,6 +3356,12 @@
             "value" : "Dosya Adları:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імена файлів:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3135,12 +3385,6 @@
     "Highlighting" : {
       "comment" : "section header in sidebar",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Подчертаване"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3162,13 +3406,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resaltando"
+            "value" : "Resaltado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Surlignage"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाइलाइटिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiemelés"
           }
         },
         "it" : {
@@ -3219,6 +3475,12 @@
             "value" : "Vurgulama"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підсвічування"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3242,12 +3504,6 @@
     "IC" : {
       "comment" : "table column header (IC for Ignore Case)",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IC"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3276,6 +3532,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "IC"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IC"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KN"
           }
         },
         "it" : {
@@ -3326,6 +3594,12 @@
             "value" : "BY"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IC"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3349,12 +3623,6 @@
     "If not specified, syntax completion words are generated based on the highlighting settings." : {
       "comment" : "message",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ако не е указано, думите за завършване на синтаксиса се генерират въз основа на настройките за осветяване."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3364,7 +3632,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn nichts angegeben ist, werden die Vervollständigungswörter für den Syntax aus den Einstellungen für das Hervorheben erstellt."
+            "value" : "Wenn nichts angegeben ist, werden die Vervollständigungswörter für die Syntax aus den Einstellungen für das Hervorheben erstellt."
           }
         },
         "en-GB" : {
@@ -3376,19 +3644,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si no se encuentra la palabra, la lista final se generará de los ajustes de coloración."
+            "value" : "Si no se especifican palabras de autocompletado, se generan a partir de los ajustes de resaltado de sintaxis."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si non précisé, les mots de complétion de syntaxe sont générés à partir des paramètres de surlignage."
+            "value" : "Si non précisé, les mots de complétion de syntaxe sont générés à partir des réglages de surlignage."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यदि निर्दिष्ट नहीं है, तो सिंटैक्स पूर्णता शब्द हाइलाइटिंग सेटिंग के आधार पर उत्पन्न होते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha itt nincs megadva szó, a kiegészítés szavai a kiemelési beállításokból készülnek."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando non specificato, la sintassi delle parole\ndi completamento è generata in base ai parametri evidenziati."
+            "value" : "Se non specificate, le parole di completamento della sintassi vengono generate in base alle impostazioni di evidenziazione."
           }
         },
         "ja" : {
@@ -3406,7 +3686,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als dit niet wordt opgegeven, worden woorden ter aanvulling van de syntaxis gegenereerd op basis van de instellingen voor markeren."
+            "value" : "Als dit niet wordt opgegeven, worden woorden ter voltooiing van de syntaxis gegenereerd op basis van de instellingen voor markeren."
           }
         },
         "pl" : {
@@ -3418,19 +3698,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se não especificado, as palavras de conclusão de sintaxe são geradas com base nas configurações de destaque."
+            "value" : "Se não forem especificadas, as palavras de preenchimento da sintaxe são geradas com base nos ajustes de destaque."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если не указано иное, слова для завершения синтаксиса генерируются на основе настроек подсветки."
+            "value" : "Если слова для автодополнения не указаны, они создаются на основе настроек подсветки синтаксиса."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Belirtilmemişse sözdizimi tamamlama sözcükleri vurgulama ayarları tabanlı olarak üretilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо не вказано, слова для доповнення синтаксису генеруються на основі параметрів підсвічування."
           }
         },
         "zh-Hans" : {
@@ -3456,12 +3742,6 @@
     "Ignore Case" : {
       "comment" : "tooltip for IC checkbox",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Игнорирай главни букви"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3490,6 +3770,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorer la casse"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केस अनदेखा करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kis- és nagybetűk azonosak"
           }
         },
         "it" : {
@@ -3537,7 +3829,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Harf Biçimini Yok Say"
+            "value" : "Büyük-Küçük Harf Fark Etmez"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ігнорувати регістр"
           }
         },
         "zh-Hans" : {
@@ -3562,64 +3860,70 @@
     },
     "Indentation" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "отстъп:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odsazení:"
+            "value" : "Odsazení"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einrückung:"
+            "value" : "Einrückung"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indentation:"
+            "value" : "Indentation"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sangría:"
+            "value" : "Sangría"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indentation :"
+            "value" : "Indentation"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंडेंटेशन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behúzás"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rientro:"
+            "value" : "Rientro"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "インデント:"
+            "value" : "インデント"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "들여쓰기:"
+            "value" : "들여쓰기"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inspringing:"
+            "value" : "Inspringing"
           }
         },
         "pl" : {
@@ -3631,37 +3935,43 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recuo:"
+            "value" : "Recuo"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отступ:"
+            "value" : "Отступ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Girintileme:"
+            "value" : "Girintileme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відступи"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "缩进："
+            "value" : "缩进"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "縮排："
+            "value" : "縮排"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "縮排："
+            "value" : "縮排"
           }
         }
       }
@@ -3669,12 +3979,6 @@
     "Information" : {
       "comment" : "menu item in sidebar",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Информация"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3705,10 +4009,22 @@
             "value" : "Informations"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जानकारी"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Információk"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "informazioni"
+            "value" : "Informazioni"
           }
         },
         "ja" : {
@@ -3753,6 +4069,12 @@
             "value" : "Bilgiler"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інформація"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3774,14 +4096,8 @@
       }
     },
     "Inline comment:" : {
-      "comment" : "label",
+      "comment" : "noun; a type of comment",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вграден коментар:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3810,6 +4126,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Commentaire de ligne :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इनलाइन कमेंट :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sormegjegyzés:"
           }
         },
         "it" : {
@@ -3845,19 +4173,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comentário incorporado:"
+            "value" : "Comentário em linha:"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Встроенный комментарий:"
+            "value" : "Строчный комментарий:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Satır içi yorum:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядковий коментар:"
           }
         },
         "zh-Hans" : {
@@ -3881,14 +4215,7 @@
       }
     },
     "Interpreters:" : {
-      "comment" : "label",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Преводачи:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3917,6 +4244,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Interpréteurs :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंटरप्रेटर :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Értelmezők:"
           }
         },
         "it" : {
@@ -3958,13 +4297,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Переводчики:"
+            "value" : "Интерпретаторы:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yorumlayıcılar:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інтерпретатори:"
           }
         },
         "zh-Hans" : {
@@ -3982,7 +4327,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "解讀器："
+            "value" : "解譯器："
           }
         }
       }
@@ -3990,12 +4335,6 @@
     "Kind" : {
       "comment" : "table column header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Любезен"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4024,6 +4363,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Type"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रकार"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fajta"
           }
         },
         "it" : {
@@ -4059,7 +4410,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kind"
+            "value" : "Tipo"
           }
         },
         "ru" : {
@@ -4072,6 +4423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tür"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тип"
           }
         },
         "zh-Hans" : {
@@ -4096,12 +4453,6 @@
     },
     "Kind:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вид:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4130,6 +4481,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Type :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रकार :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fajta:"
           }
         },
         "it" : {
@@ -4165,7 +4528,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kind:"
+            "value" : "Tipo:"
           }
         },
         "ru" : {
@@ -4178,6 +4541,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tür:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тип:"
           }
         },
         "zh-Hans" : {
@@ -4201,14 +4570,7 @@
       }
     },
     "Last Modified:" : {
-      "comment" : "label",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Последна промяна:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4237,6 +4599,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dernière modification :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंतिम संशोधित :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utolsó módosítás:"
           }
         },
         "it" : {
@@ -4287,6 +4661,12 @@
             "value" : "Son değiştirilme:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остання зміна:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4308,14 +4688,7 @@
       }
     },
     "License:" : {
-      "comment" : "label",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Лиценз:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4344,6 +4717,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Licence :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लाइसेंस :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenc:"
           }
         },
         "it" : {
@@ -4394,6 +4779,12 @@
             "value" : "Lisans:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ліцензія:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4415,14 +4806,8 @@
       }
     },
     "Line Start Only" : {
-      "comment" : "table column header, keep short",
+      "comment" : "table column header; keep short",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Само начало на линията"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4449,14 +4834,26 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Uniquement début"
+            "state" : "translated",
+            "value" : "Début de ligne uniquement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केवल पंक्ति आरंभ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csak a sor elején"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo avvio linea"
+            "value" : "Solo a inizio riga"
           }
         },
         "ja" : {
@@ -4492,13 +4889,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Только первая строка"
+            "value" : "Только начало строки"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yalnızca Satır Başı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лише початок рядка"
           }
         },
         "zh-Hans" : {
@@ -4523,12 +4926,6 @@
     },
     "Managed by the app" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Управлява се от приложението"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4557,6 +4954,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Géré par l’app"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप द्वारा प्रबंधित"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az app kezeli"
           }
         },
         "it" : {
@@ -4607,6 +5016,12 @@
             "value" : "Uygulama tarafından yönetilir"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Керується програмою"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4630,12 +5045,6 @@
     "Multiline" : {
       "comment" : "table column header, keep short",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Многоредов"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4664,6 +5073,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Multiligne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मल्टीलाइन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Többsoros"
           }
         },
         "it" : {
@@ -4705,13 +5126,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Мультистрочный"
+            "value" : "Многострочный"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Çok Satırlı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Багаторядковий"
           }
         },
         "zh-Hans" : {
@@ -4735,14 +5162,8 @@
       }
     },
     "Nest" : {
-      "comment" : "table column header, keep short",
+      "comment" : "verb; table column header; allow nested block comments; keep short",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Гнездо"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4763,8 +5184,8 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anidado"
+            "state" : "translated",
+            "value" : "Anidable"
           }
         },
         "fr" : {
@@ -4773,10 +5194,22 @@
             "value" : "Imbrication"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नेस्ट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beágyazás"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nido"
+            "value" : "Annidabile"
           }
         },
         "ja" : {
@@ -4821,6 +5254,12 @@
             "value" : "İç İçe"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вкладення"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4844,12 +5283,6 @@
     "No errors found." : {
       "comment" : "message in the Validation pane",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не е открита грешка."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4880,6 +5313,18 @@
             "value" : "Aucune erreur trouvée."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई त्रुटि नहीं मिली।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nincs hiba."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4895,7 +5340,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "발견된 오류 없음."
+            "value" : "발견된 오류 없음"
           }
         },
         "nl" : {
@@ -4919,13 +5364,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ошибок не найдено"
+            "value" : "Ошибок не найдено."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hata bulunamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помилок не знайдено."
           }
         },
         "zh-Hans" : {
@@ -4950,12 +5401,6 @@
     },
     "None" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Няма"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4990,6 +5435,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई नहीं"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nincs"
           }
         },
         "it" : {
@@ -5031,13 +5488,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "None"
+            "value" : "Нет"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yok"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає"
           }
         },
         "zh-Hans" : {
@@ -5063,12 +5526,6 @@
     "Prefixes" : {
       "comment" : "table column header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Префикси"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5097,6 +5554,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Préfixes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उपसर्ग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Előtagok"
           }
         },
         "it" : {
@@ -5138,13 +5607,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Префикс"
+            "value" : "Префиксы"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Önekler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Префікси"
           }
         },
         "zh-Hans" : {
@@ -5170,12 +5645,6 @@
     "RE" : {
       "comment" : "table column header (RE for Regular Expression)",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RE"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5204,6 +5673,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RE"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RE"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RK"
           }
         },
         "it" : {
@@ -5251,7 +5732,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BY"
+            "value" : "Dİ"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RE"
           }
         },
         "zh-Hans" : {
@@ -5277,12 +5764,6 @@
     "Regular Expression" : {
       "comment" : "tooltip for RE checkbox",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Редовен израз"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5310,7 +5791,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expressions régulières"
+            "value" : "Expression régulière"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेगुलर एक्सप्रेशन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguláris kifejezés"
           }
         },
         "it" : {
@@ -5328,7 +5821,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정규표현식"
+            "value" : "정규 표현식"
           }
         },
         "nl" : {
@@ -5352,13 +5845,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Регулярное значение"
+            "value" : "Регулярное выражение"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Düzenli İfade"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регулярний вираз"
           }
         },
         "zh-Hans" : {
@@ -5384,12 +5883,6 @@
     "Regular Expression Pattern" : {
       "comment" : "table column header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Образец на регулярен израз"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5399,7 +5892,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muster des reguläreren Ausdrucks"
+            "value" : "Muster des regulären Ausdrucks"
           }
         },
         "en-GB" : {
@@ -5420,6 +5913,18 @@
             "value" : "Expression régulière"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेगुलर एक्सप्रेशन पैटर्न"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguláris kifejezés"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5435,13 +5940,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정규표현식 "
+            "value" : "정규 표현식 패턴"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Regulier expressiepatroon"
+            "value" : "Patroon voor reguliere expressie"
           }
         },
         "pl" : {
@@ -5459,13 +5964,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Шаблон регулярного значения"
+            "value" : "Шаблон регулярного выражения"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Düzenli İfade Dizgisi"
+            "value" : "Düzenli İfade Örüntüsü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон регулярного виразу"
           }
         },
         "zh-Hans" : {
@@ -5489,14 +6000,8 @@
       }
     },
     "String delimiters:" : {
-      "comment" : "label",
+      "comment" : "noun; delimiters indicating string type",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделители на низове:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5506,7 +6011,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeichenketten-Trennzeichen:"
+            "value" : "Zeichenkettentrennzeichen:"
           }
         },
         "en-GB" : {
@@ -5525,6 +6030,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Délimiteurs de chaîne :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्ट्रिंग सीमांकक :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karakterlánc-határolók:"
           }
         },
         "it" : {
@@ -5566,13 +6083,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разделители текста:"
+            "value" : "Разделители строк:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dizi sınırlayıcıları:"
+            "value" : "Dizgi sınırlayıcıları:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роздільники рядків:"
           }
         },
         "zh-Hans" : {
@@ -5597,12 +6120,6 @@
     },
     "Syntax name" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Име на синтаксиса"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5631,6 +6148,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom de la syntaxe"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिंटैक्स नाम"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szintaxis neve"
           }
         },
         "it" : {
@@ -5681,6 +6210,12 @@
             "value" : "Sözdizimi Adı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назва синтаксису"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5704,34 +6239,28 @@
     "Syntax.Error.Code.blockComment" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блокираният коментар се нуждае както от начални, така и от крайни разделители."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokové komentáře vyžadují počáteční i koncový řetězec."
+            "value" : "Blokový komentář vyžaduje počáteční i koncový oddělovač."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block-Kommentare brauchen sowohl Anfangs- als auch Endzeichenkette."
+            "value" : "Blockkommentare brauchen sowohl Anfangs- als auch Endzeichenkette."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Block comment needs both begin and end delimiters."
+            "value" : "Block comments need both begin and end delimiters."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block comment needs both begin and end delimiters."
+            "value" : "Block comments need both begin and end delimiters."
           }
         },
         "es" : {
@@ -5743,7 +6272,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les commentaires en bloc ont besoin d’un délimiteur de début et de fin."
+            "value" : "Les commentaires de bloc ont besoin d’un délimiteur de début et de fin."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक कमेंट को आरंभ और अंत दोनों सीमांकक चाहिए।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A blokkmegjegyzéshez kezdő és záró határoló is kell."
           }
         },
         "it" : {
@@ -5761,13 +6302,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "주석 블록은 시작과 끝 구분자 모두 필요합니다."
+            "value" : "블록 주석에는 시작 구분자와 끝 구분자가 모두 필요합니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Blokcommentaren hebben zowel begin- als eindbegrenzers nodig."
+            "value" : "Blokopmerkingen hebben zowel begin- als eindscheidingstekens nodig."
           }
         },
         "pl" : {
@@ -5794,10 +6335,16 @@
             "value" : "Blok yorumlar hem başlangıç hem bitiş sınırlayıcısı gerektirir."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для блокового коментаря потрібні початковий і кінцевий роздільники."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "塊註釋需要同時有起始分界符和終止分界符。"
+            "value" : "块注释需要同时有起始分界符和终止分界符。"
           }
         },
         "zh-Hant" : {
@@ -5817,12 +6364,6 @@
     "Syntax.Error.Code.duplicated" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Една и съща дума се регистрира няколко пъти."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5850,13 +6391,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La misma palabra se registra varias veces."
+            "value" : "La misma palabra está registrada varias veces."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le même mot est présent plusieurs fois."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक ही शब्द कई बार पंजीकृत है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ugyanaz a szó többször szerepel."
           }
         },
         "it" : {
@@ -5874,13 +6427,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "같은 단어가 여러 번 등록됨."
+            "value" : "같은 단어가 여러 번 등록되어 있습니다."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hetzelfde woord wordt meerdere keren geregistreerd."
+            "value" : "Hetzelfde woord is meerdere keren geregistreerd."
           }
         },
         "pl" : {
@@ -5907,6 +6460,12 @@
             "value" : "Aynı sözcük birden çok kez kayıt edilmiş."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Те саме слово зареєстровано кілька разів."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5930,12 +6489,6 @@
     "Syntax.Error.Code.invalidEscapeCharacter" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Символът за екраниране трябва да бъде един знак в UTF-16 кодова единица."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5945,19 +6498,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Escape-Zeichen muss ein einzelnes Zeichen in UTF-16 Code Unit sein."
+            "value" : "Das Escape-Zeichen muss aus einer einzelnen UTF-16-Codeeinheit bestehen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The escape character must be a single character in UTF-16 code unit."
+            "value" : "The escape character must be a single UTF-16 code unit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The escape character must be a single character in UTF-16 code unit."
+            "value" : "The escape character must be a single UTF-16 code unit."
           }
         },
         "es" : {
@@ -5972,10 +6525,22 @@
             "value" : "Le caractère d’échappement doit correspondre à une seule unité de code UTF-16."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एस्केप वर्ण एकल UTF-16 कोड यूनिट होना चाहिए।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az escape-karakter csak egyetlen UTF-16 kódegység lehet."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il carattere di escape deve essere un carattere singolo in codifica UTF-16."
+            "value" : "Il carattere di escape deve occupare una sola unità di codice UTF-16."
           }
         },
         "ja" : {
@@ -5986,8 +6551,8 @@
         },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "이스케이프 문자는 UTF-16 코드 유닛 기준 단일 문자여야 합니다."
+            "state" : "needs_review",
+            "value" : "이스케이프 문자는 단일 UTF-16 코드 유닛이어야 합니다."
           }
         },
         "nl" : {
@@ -5998,79 +6563,79 @@
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Znak ucieczki musi być pojedynczym znakiem w jednostce kodowej UTF-16."
+            "state" : "needs_review",
+            "value" : "Znak ucieczki musi być pojedynczą jednostką kodową UTF-16."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O caractere de escape deve ser um único caractere em unidade de código UTF-16."
+            "value" : "O caractere de escape deve ocupar uma única unidade de código UTF-16."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Символ экранирования должен представлять собой один символ в кодовой единице UTF-16."
+            "value" : "Символ экранирования должен состоять из одной кодовой единицы UTF-16."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaçış karakteri, UTF-16 kod biriminde tek bir karakter olmalıdır."
+            "value" : "Kaçış karakteri tek bir UTF-16 kod birimi olmalıdır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Символ екранування має складатися з однієї кодової одиниці UTF-16."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "转义字符必须是一个UTF-16码元字符。"
+            "value" : "转义字符必须是单个UTF-16码元。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "逸出字元必須是UTF-16碼元中的單一字元。"
+            "value" : "跳脫字元必須是單一UTF-16碼元。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "跳脫字元必須是UTF-16碼元當中的單一字元。"
+            "value" : "跳脫字元必須為單一UTF-16碼元。"
           }
         }
       }
     },
     "Syntax.Error.Code.nestableBlockComment" : {
-      "extractionState" : "manual",
+      "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нестабилният блоков коментар трябва да използва различни начални и крайни разделители."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vnořený blokový komentář musí používat odlišné počáteční a koncové oddělovače."
+            "value" : "Vnořitelné blokové komentáře musí používat odlišné počáteční a koncové oddělovače."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verschachtelbare Blockkommentare müssen unterschiedliche Start- und End-Trennzeichen verwenden."
+            "value" : "Verschachtelbare Blockkommentare müssen unterschiedliche Start- und Endtrennzeichen verwenden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Nestable block comment must use different begin and end delimiters."
+            "value" : "Nestable block comments must use different begin and end delimiters."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nestable block comment must use different begin and end delimiters."
+            "value" : "Nestable block comments must use different begin and end delimiters."
           }
         },
         "es" : {
@@ -6085,10 +6650,22 @@
             "value" : "Les commentaires de bloc imbriqués doivent utiliser des délimiteurs de début et de fin différents."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नेस्ट करने योग्य ब्लॉक कमेंट को अलग-अलग आरंभ और अंत सीमांकक उपयोग करने चाहिए।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az egymásba ágyazható blokkmegjegyzés kezdő és záró határolója nem lehet azonos."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I commenti di blocco multilivello devono usare delimitatori di inizio e fine differenti."
+            "value" : "I commenti di blocco annidabili devono usare delimitatori di inizio e fine differenti."
           }
         },
         "ja" : {
@@ -6105,8 +6682,8 @@
         },
         "nl" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Geneste blokcommentaren moeten verschillende begin- en eindtekens gebruiken."
+            "state" : "translated",
+            "value" : "Nestbare blokopmerkingen moeten verschillende begin- en eindscheidingstekens gebruiken."
           }
         },
         "pl" : {
@@ -6130,7 +6707,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İç içe geçebilen blok yorumlarda farklı başlangıç ​​ve bitiş sınırlayıcıları kullanılmalıdır."
+            "value" : "İç içe geçebilen blok yorumlarda farklı başlangıç ve bitiş sınırlayıcıları kullanılmalıdır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для вкладеного блокового коментаря початковий і кінцевий роздільники мають відрізнятися."
           }
         },
         "zh-Hans" : {
@@ -6156,12 +6739,6 @@
     "Syntax.Error.Code.regularExpression" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Невалиден регулярен израз."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6195,7 +6772,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expression régulière invalide."
+            "value" : "Expression régulière non valide."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमान्य रेगुलर एक्सप्रेशन।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Érvénytelen reguláris kifejezés."
           }
         },
         "it" : {
@@ -6213,7 +6802,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "유효하지 않은 정규표현식."
+            "value" : "유효하지 않은 정규 표현식입니다."
           }
         },
         "nl" : {
@@ -6225,7 +6814,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niepoprawne wyrażenie regularne."
+            "value" : "Nieprawidłowe wyrażenie regularne."
           }
         },
         "pt" : {
@@ -6237,13 +6826,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Неверное регулярное выражение."
+            "value" : "Недействительное регулярное выражение."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Geçersiz düzenli ifade."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Некоректний регулярний вираз."
           }
         },
         "zh-Hans" : {
@@ -6267,19 +6862,13 @@
       }
     },
     "Syntax.key.completions.label" : {
-      "comment" : "syntax definition type",
+      "comment" : "syntax definition type; noun, word completion",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завършване"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dokončení"
+            "value" : "Dokončování"
           }
         },
         "de" : {
@@ -6303,13 +6892,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Completado"
+            "value" : "Autocompletado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Complétion"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पूर्णता"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiegészítés"
           }
         },
         "it" : {
@@ -6339,25 +6940,31 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uzupełnienie"
+            "value" : "Uzupełnianie"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conclusão"
+            "value" : "Preenchimento"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дополнения"
+            "value" : "Автодополнение"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamamlama"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доповнення"
           }
         },
         "zh-Hans" : {
@@ -6384,12 +6991,6 @@
       "comment" : "syntax definition type",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Структура"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6426,6 +7027,18 @@
             "value" : "Structure"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आउटलाइन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vázlat"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6447,7 +7060,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contour"
+            "value" : "Overzicht"
           }
         },
         "pl" : {
@@ -6459,7 +7072,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plano"
+            "value" : "Esboço"
           }
         },
         "ru" : {
@@ -6472,6 +7085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ana Hat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Структура"
           }
         },
         "zh-Hans" : {
@@ -6497,12 +7116,6 @@
     "SyntaxBuiltInView.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Този език използва tree-sitter, анализатор с общо предназначение и структурен подход към синтаксиса.\nТъй като правилата за извличане се управляват от приложението, те не могат да се персонализират."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6537,6 +7150,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ce langage utilise un analyseur générique basé sur la structure, appelé tree-sitter, pour l’analyse syntaxique.\nLes règles d’extraction étant gérées par l’app, vous ne pouvez pas les personnaliser."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह भाषा सिंटैक्स विश्लेषण के लिए tree-sitter नामक एक संरचना-आधारित, सामान्य-उद्देश्य पार्सर का उपयोग करती है।\nचूँकि निष्कर्षण नियम ऐप द्वारा प्रबंधित होते हैं, आप उन्हें कस्टमाइज़ नहीं कर सकते।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a nyelv a szintaxiselemzéshez a tree-sitter nevű, szerkezetalapú, általános célú elemzőt használja.\nA kinyerési szabályokat az app kezeli, ezért nem szabhatók testre."
           }
         },
         "it" : {
@@ -6578,13 +7203,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В этом языке для синтаксического анализа используется структурный универсальный парсер под названием tree-sitter.\nПоскольку правила управляются приложением, вы не можете их настраивать."
+            "value" : "В этом языке для синтаксического анализа используется структурный универсальный парсер под названием tree-sitter.\nПоскольку правила управляются приложением, Вы не можете их настраивать."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu dil, sözdizimi analizi için tree-sitter adı verilen yapı tabanlı, genel amaçlı bir ayrıştırıcı kullanır.\nÇıkarma kuralları uygulama tarafından yönetildiğinden, bunları özelleştiremezsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для синтаксичного аналізу цієї мови використовується універсальний структурний парсер tree-sitter. Оскільки правила виділення керуються програмою, їх не можна налаштувати."
           }
         },
         "zh-Hans" : {
@@ -6596,7 +7227,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此語言使用名為tree-sitter的基於結構的通用剖析器進行語法分析。\n因為擷取規則由應用程式管理，您無法自訂它們。"
+            "value" : "此語言使用名為tree-sitter的基於結構的通用剖析器進行語法分析。\n因為擷取規則由應用程式管理，你無法自訂它們。"
           }
         },
         "zh-HK" : {
@@ -6609,12 +7240,6 @@
     },
     "The block delimiters are used for automatic indentation while typing." : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блоковите разделители се използват за автоматичен отстъп при въвеждане."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6624,7 +7249,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Block-Trennzeichen werden während der Texteingabe für die automatische Einrückung verwendet."
+            "value" : "Die Blocktrennzeichen werden während der Texteingabe für die automatische Einrückung verwendet."
           }
         },
         "en-GB" : {
@@ -6645,10 +7270,22 @@
             "value" : "Les délimiteurs de bloc sont utilisés pour l’indentation automatique lors de la frappe."
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ब्लॉक सीमांकक टाइप करते समय स्वचालित इंडेंटेशन के लिए उपयोग होते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A blokkhatárolókat gépelés közben az automatikus behúzás használja."
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I delimitatori di blocco sono usati per l’indentazione automatica durante la digitazione."
+            "value" : "I delimitatori di blocco sono usati per il rientro automatico durante la digitazione."
           }
         },
         "ja" : {
@@ -6678,7 +7315,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os delimitadores de bloco são usados para indentação automática durante a digitação."
+            "value" : "Os delimitadores de bloco são usados para recuo automático durante a digitação."
           }
         },
         "ru" : {
@@ -6691,6 +7328,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blok sınırlayıcılar, yazarken otomatik girintileme için kullanılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роздільники блоків використовуються для автоматичних відступів під час введення."
           }
         },
         "zh-Hans" : {
@@ -6715,16 +7358,10 @@
     },
     "The delimiters defined here are used for syntax highlighting as well." : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дефинираните тук разделители се използват и за подчертаване на синтаксиса."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zde definované oddělovače se používají i pro zvýrazňování syntaxe."
+            "value" : "Zde definované oddělovače se používají i pro zvýrazňování syntaxe."
           }
         },
         "de" : {
@@ -6748,7 +7385,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les symboles définis ici sont également utilisés pour le surlignage syntaxique."
+            "value" : "Les délimiteurs définis ici sont également utilisés pour le surlignage syntaxique."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यहाँ परिभाषित सीमांकक सिंटैक्स हाइलाइटिंग के लिए भी उपयोग होते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az itt megadott határolókat a szintaxiskiemelés is használja."
           }
         },
         "it" : {
@@ -6772,7 +7421,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De scheidingstekens die hier zijn gedefinieerd, worden ook gebruikt voor syntaxmarkering."
+            "value" : "De scheidingstekens die hier zijn gedefinieerd, worden ook gebruikt voor syntaxismarkering."
           }
         },
         "pl" : {
@@ -6784,19 +7433,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os delimitadores definidos aqui também são usados para realce de sintaxe."
+            "value" : "Os delimitadores definidos aqui também são usados para destaque de sintaxe."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разделители указанные здесь также используются для подсветки синтаксиса."
+            "value" : "Разделители, указанные здесь, также используются для подсветки синтаксиса."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Burada tanımlanan ayırıcılar, sözdizimi vurgulaması için de kullanılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Визначені тут роздільники також використовуються для підсвічування синтаксису."
           }
         },
         "zh-Hans" : {
@@ -6822,16 +7477,10 @@
     "The interpreters are used to determine the syntax from the `#!` header in the document." : {
       "comment" : "description",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Интерпретаторите се използват за определяне на синтаксиса от заглавката `#!` в документа."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interpretery se používají k určení syntaxe z hlavičky `#!` v dokumentu."
+            "value" : "Interpretery se používají k určení syntaxe z hlavičky `#!` v dokumentu."
           }
         },
         "de" : {
@@ -6856,6 +7505,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Les interpréteurs sont utilisés pour déterminer la syntaxe à partir de l’en-tête `#!` du document."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंटरप्रेटर दस्तावेज़ में `#!` हेडर से सिंटैक्स निर्धारित करने के लिए उपयोग होते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az értelmezők alapján a szintaxis a dokumentum `#!` fejlécéből állapítható meg."
           }
         },
         "it" : {
@@ -6906,6 +7567,12 @@
             "value" : "Yorumlayıcılar, belgedeki `#!` üstbilgisinden sözdizimini belirlemek için kullanılır."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інтерпретатори використовуються для визначення синтаксису за заголовком #! у документі."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6921,20 +7588,14 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "解譯器用於在文件中透過「`#!`」確定語法的標頭。"
+            "value" : "解譯器用於從文件中的`#!`標頭確定語法。"
           }
         }
       }
     },
     "Type" : {
-      "comment" : "table column header",
+      "comment" : "noun; table column header; syntax type",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Тип"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6963,6 +7624,18 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Type"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रकार"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Típus"
           }
         },
         "it" : {
@@ -7013,6 +7686,12 @@
             "value" : "Tip"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тип"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7036,12 +7715,6 @@
     "Validation" : {
       "comment" : "menu item in sidebar",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Валидиране"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7070,6 +7743,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Validation"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सत्यापन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellenőrzés"
           }
         },
         "it" : {
@@ -7120,6 +7805,12 @@
             "value" : "Doğrulama"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7141,14 +7832,7 @@
       }
     },
     "Version:" : {
-      "comment" : "label",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Версия:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7177,6 +7861,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्शन :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verzió:"
           }
         },
         "it" : {
@@ -7225,6 +7921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sürüm:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версія:"
           }
         },
         "zh-Hans" : {

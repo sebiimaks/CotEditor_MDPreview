@@ -88,7 +88,7 @@ struct LineRangeCalculatingTests {
             
             let calculator = Calculator(string: string)
             
-            #expect(calculator.numberOfLines == string.numberOfLines)
+            #expect(calculator.numberOfLines == string.numberOfLines())
         }
         
         
@@ -203,6 +203,86 @@ struct LineRangeCalculatingTests {
     }
     
     
+    @Suite struct LineNumberToRangeTests {
+        
+        @Test(arguments: [
+            ("", [NSRange(0..<0)]),
+            ("dog", [NSRange(0..<3)]),
+            ("\r\n", [NSRange(0..<2), NSRange(2..<2)]),
+            ("dog \n\n cat \n cow \n", [NSRange(0..<5), NSRange(5..<6), NSRange(6..<12), NSRange(12..<18), NSRange(18..<18)]),
+            ("dog \n\n cat \n cow ", [NSRange(0..<5), NSRange(5..<6), NSRange(6..<12), NSRange(12..<17)]),
+            ("🐶\r\n🐱\n", [NSRange(0..<4), NSRange(4..<7), NSRange(7..<7)]),
+            ("a\r\nb\nc\rd\u{2028}e\u{2029}f\u{0085}g", [NSRange(0..<3), NSRange(3..<5), NSRange(5..<7), NSRange(7..<9), NSRange(9..<11), NSRange(11..<13), NSRange(13..<14)]),
+        ])
+        func ranges(string: String, ranges: [NSRange]) {
+            
+            let calculator = Calculator(string: string)
+            
+            for (index, range) in ranges.enumerated() {
+                #expect(calculator.lineRange(for: index + 1) == range)
+            }
+            
+            for lineNumber in [-1, 0, ranges.count + 1, Int.max] {
+                #expect(calculator.lineRange(for: lineNumber) == nil)
+            }
+        }
+    }
+    
+    
+    @Suite struct LineLocationTests {
+        
+        @Test func location() {
+            
+            let calculator = Calculator(string: "a\r\nb\n\nc")
+            
+            #expect(calculator.lineLocation(at: 0) == (1, 0))
+            #expect(calculator.lineLocation(at: 1) == (1, 1))
+            #expect(calculator.lineLocation(at: 2) == (1, 2))  // LF-side of CRLF
+            #expect(calculator.lineLocation(at: 3) == (2, 0))
+            #expect(calculator.lineLocation(at: 4) == (2, 1))
+            #expect(calculator.lineLocation(at: 5) == (3, 0))
+            #expect(calculator.lineLocation(at: 6) == (4, 0))
+            #expect(calculator.lineLocation(at: 7) == (4, 1))
+        }
+        
+        
+        @Test func characterIndex() {
+            
+            let calculator = Calculator(string: "a\r\nb\n\nc")
+            
+            #expect(calculator.characterIndex(at: (1, 0)) == 0)
+            #expect(calculator.characterIndex(at: (2, 1)) == 4)
+            #expect(calculator.characterIndex(at: (4, 1)) == 7)
+            #expect(calculator.characterIndex(at: (1, 5)) == 3)  // clamped to the line
+            #expect(calculator.characterIndex(at: (4, 5)) == 7)  // clamped to the line
+            #expect(calculator.characterIndex(at: (5, 0)) == 7)  // nonexistent line
+        }
+        
+        
+        @Test func convertLineEndings() {
+            
+            let lf = Calculator(string: "a\nb\nc\nd")
+            let crlf = Calculator(string: "a\r\nb\r\nc\r\nd")
+            
+            #expect(crlf.characterIndex(at: lf.lineLocation(at: 6)) == 9)  // d
+            #expect(lf.characterIndex(at: crlf.lineLocation(at: 9)) == 6)  // d
+            #expect(lf.characterIndex(at: crlf.lineLocation(at: 2)) == 2)  // LF-side of CRLF
+        }
+        
+        
+        @Test(arguments: 0..<10)
+        func random(_: Int) {
+            
+            let string = String(" 🐶 \r\n 🐱 \n 🐮 \r\n".shuffled())
+            let calculator = Calculator(string: string)
+            
+            for index in (0...string.length).shuffled() {
+                #expect(calculator.characterIndex(at: calculator.lineLocation(at: index)) == index)
+            }
+        }
+    }
+    
+    
     @Suite struct LineContentsRangeTests {
         
         @Test func empty() {
@@ -270,5 +350,26 @@ private struct Calculator: LineRangeCalculating {
         
         self.length = (string as NSString).length
         self.lineEndings = string.lineEndingRanges()
+    }
+}
+
+
+private extension StringProtocol {
+    
+    /// Counts the number of lines in the given ranges without counting a line shared by multiple ranges twice.
+    ///
+    /// - Parameters:
+    ///   - ranges: The character ranges to count lines.
+    /// - Returns: The number of lines.
+    func numberOfLines(in ranges: [Range<Index>]) -> Int {
+        
+        var lineRanges: Set<Range<Index>> = []
+        for range in ranges where !range.isEmpty {
+            self.enumerateSubstrings(in: self.lineRange(for: range), options: [.byLines, .substringNotRequired]) { _, substringRange, _, _ in
+                lineRanges.insert(substringRange)
+            }
+        }
+        
+        return lineRanges.count
     }
 }

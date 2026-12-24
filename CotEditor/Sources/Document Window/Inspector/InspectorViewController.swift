@@ -118,17 +118,8 @@ final class InspectorViewController: NSTabViewController {
     /// Updates the document in children.
     private func updateDocument() {
         
-        for item in self.tabViewItems {
-            switch item.viewController {
-                case let viewController as InspectorPaneHostingController<DocumentInspectorView>:
-                    viewController.rootView.document = self.document
-                case let viewController as InspectorPaneHostingController<OutlineInspectorView>:
-                    viewController.rootView.document = self.document
-                case let viewController as InspectorPaneHostingController<WarningInspectorView>:
-                    viewController.rootView.document = self.document
-                default:
-                    preconditionFailure()
-            }
+        for case let viewController as any InspectorPaneHosting in self.tabViewItems.map(\.viewController) {
+            viewController.document = self.document
         }
     }
 }
@@ -168,7 +159,7 @@ private extension InspectorPane {
     ///
     /// - Parameter document: The document to inspect.
     /// - Returns: A view controller for the pane.
-    @MainActor func viewController(document: DataDocument?) -> sending NSViewController {
+    @MainActor func viewController(document: DataDocument?) -> any NSViewController & InspectorPaneHosting {
         
         switch self {
             case .document:

@@ -1,5 +1,5 @@
 //
-//  DefaultKeys+Porting.swift
+//  DefaultSettings+Porting.swift
 //
 //  CotEditor
 //  https://coteditor.com
@@ -44,6 +44,7 @@ extension DefaultSettings {
         .monospacedLigature,
         .lineHeight,
         .documentAppearance,
+        .prefersOpaqueBarBackground,
         .windowAlpha,
         .theme,
         .pinsThemeAppearance,
@@ -53,6 +54,7 @@ extension DefaultSettings {
         .windowWidth,
         .windowHeight,
         .showLineNumbers,
+        .showsGitChanges,
         .showInvisibles,
         .showInvisibleNewLine,
         .showInvisibleTab,
@@ -105,5 +107,8 @@ extension DefaultSettings {
         // Snippet
         .snippets,
         .fileDropArray,
+        
+        // Integration
+        .prefersEditorConfig,
     ]
 }

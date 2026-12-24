@@ -29,6 +29,7 @@ import Combine
 import SwiftUI
 import ControlUI
 import Defaults
+import EditorConfig
 import StringUtils
 import TextEditing
 
@@ -56,7 +57,8 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
     
     // MARK: Public Properties
     
-    let document: Document
+    let document: TextDocument
+    let splitState = SplitState()
     
     private(set) weak var focusedTextView: EditorTextView?
     
@@ -65,20 +67,18 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
     
     private static let maximumNumberOfSplitEditors = 4
     
-    private let splitState = SplitState()
-    
     private var themeName: String?
     
     private var editableObserver: Task<Void, Never>?
     private var observers: Set<AnyCancellable> = []
-    private var defaultsObservers: Set<AnyCancellable> = []
+    private var defaultsObservers: Set<DefaultsObservation> = []
     private var focusObserver: NotificationCenter.ObservationToken?
     private var textSelectionObservers: [ObjectIdentifier: NotificationCenter.ObservationToken] = [:]
     
     
     // MARK: Lifecycle
     
-    init(document: Document) {
+    init(document: TextDocument) {
         
         self.document = document
         
@@ -98,6 +98,7 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -126,8 +127,9 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
         let themeName = ThemeManager.shared.userDefaultSettingName(inDarkMode: isDark)
         self.setTheme(name: themeName)
         
-        // detect indent style
+        // detect indent style unless EditorConfig files specify it
         if UserDefaults.standard[.detectsIndentStyle],
+           self.document.editorConfig?.indentStyle == nil,
            let indentStyle = self.document.textStorage.string.detectedIndentStyle
         {
             self.isAutoTabExpandEnabled = switch indentStyle {
@@ -157,11 +159,19 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
             self?.document.updateSelectedRanges(textView.selectedRanges.map(\.rangeValue))
         }
         
+        // observe user defaults
+        self.defaultsObservers = [
+            UserDefaults.standard.observe(.showInvisibles, initial: true) { [weak self] in self?.showsInvisibles = $0 },
+            UserDefaults.standard.observe(.showLineNumbers, initial: true) { [weak self] in self?.showsLineNumber = $0 },
+            UserDefaults.standard.observe(.wrapLines, initial: true) { [weak self] in self?.wrapsLines = $0 },
+            UserDefaults.standard.observe(.showPageGuide, initial: true) { [weak self] in self?.showsPageGuide = $0 },
+            UserDefaults.standard.observe(.showIndentGuides, initial: true) { [weak self] in self?.showsIndentGuides = $0 },
+            
+            UserDefaults.standard.observe(.theme) { [weak self] in self?.setTheme(name: $0) },
+        ]
+        
         // observe
         self.observers = [
-            // observe theme change
-            UserDefaults.standard.publisher(for: .theme, initial: false)
-                .sink { [weak self] in self?.setTheme(name: $0) },
             NotificationCenter.default.publisher(for: DidManagerUpdateSettingMessage<ThemeManager>.name, object: ThemeManager.shared)
                 .map { $0.userInfo!["change"] as! SettingChange }
                 .filter { [weak self] in $0.old == self?.themeName }
@@ -184,34 +194,6 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
                     self.setTheme(name: themeName)
                 },
         ]
-    }
-    
-    
-    override func viewWillAppear() {
-        
-        super.viewWillAppear()
-        
-        // observe user defaults
-        self.defaultsObservers = [
-            UserDefaults.standard.publisher(for: .showInvisibles, initial: true)
-                .sink { [weak self] in self?.showsInvisibles = $0 },
-            UserDefaults.standard.publisher(for: .showLineNumbers, initial: true)
-                .sink { [weak self] in self?.showsLineNumber = $0 },
-            UserDefaults.standard.publisher(for: .wrapLines, initial: true)
-                .sink { [weak self] in self?.wrapsLines = $0 },
-            UserDefaults.standard.publisher(for: .showPageGuide, initial: true)
-                .sink { [weak self] in self?.showsPageGuide = $0 },
-            UserDefaults.standard.publisher(for: .showIndentGuides, initial: true)
-                .sink { [weak self] in self?.showsIndentGuides = $0 },
-        ]
-    }
-    
-    
-    override func viewDidDisappear() {
-        
-        super.viewDidDisappear()
-        
-        self.defaultsObservers.removeAll()
     }
     
     
@@ -290,19 +272,19 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
         switch item.action {
             case #selector(toggleLineNumber):
                 (item as? NSMenuItem)?.title = self.showsLineNumber
-                    ? String(localized: "Hide Line Numbers", table: "MainMenu")
-                    : String(localized: "Show Line Numbers", table: "MainMenu")
+                    ? String(localized: "Hide Line Numbers", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Show Line Numbers", table: "MainMenu", comment: "verb; menu item")
                 
             case #selector(togglePageGuide):
                 (item as? NSMenuItem)?.title = self.showsPageGuide
-                    ? String(localized: "Hide Page Guide", table: "MainMenu")
-                    : String(localized: "Show Page Guide", table: "MainMenu")
+                    ? String(localized: "Hide Page Guide", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Show Page Guide", table: "MainMenu", comment: "verb; menu item")
                 (item as? StatableToolbarItem)?.state = self.showsPageGuide ? .on : .off
                 
             case #selector(toggleIndentGuides):
                 (item as? NSMenuItem)?.title = self.showsIndentGuides
-                    ? String(localized: "Hide Indent Guides", table: "MainMenu")
-                    : String(localized: "Show Indent Guides", table: "MainMenu")
+                    ? String(localized: "Hide Indent Guides", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Show Indent Guides", table: "MainMenu", comment: "verb; menu item")
                 (item as? NSToolbarItem)?.toolTip = self.showsIndentGuides
                     ? String(localized: "Toolbar.indentGuides.tooltip.on",
                              defaultValue: "Hide indent guide lines", table: "Document")
@@ -312,8 +294,8 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
                 
             case #selector(toggleLineWrap):
                 (item as? NSMenuItem)?.title = self.wrapsLines
-                    ? String(localized: "Unwrap Lines", table: "MainMenu")
-                    : String(localized: "Wrap Lines", table: "MainMenu")
+                    ? String(localized: "Unwrap Lines", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Wrap Lines", table: "MainMenu", comment: "verb; menu item")
                 (item as? NSToolbarItem)?.toolTip = self.wrapsLines
                     ? String(localized: "Toolbar.wrapLines.tooltip.on",
                              defaultValue: "Unwrap lines", table: "Document")
@@ -323,8 +305,8 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
                 
             case #selector(toggleInvisibleChars):
                 (item as? NSMenuItem)?.title = self.showsInvisibles
-                    ? String(localized: "Hide Invisibles", table: "MainMenu")
-                    : String(localized: "Show Invisibles", table: "MainMenu")
+                    ? String(localized: "Hide Invisibles", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Show Invisibles", table: "MainMenu", comment: "verb; menu item")
                 if #unavailable(macOS 27) {
                     (item as? NSMenuItem)?.image = self.showsInvisibles
                         ? NSImage(resource: .paragraphsignSlash)
@@ -403,8 +385,8 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
                 
             case #selector(toggleSplitOrientation):
                 (item as? NSMenuItem)?.title = self.splitView.isVertical
-                    ? String(localized: "Stack Editors Horizontally", table: "MainMenu")
-                    : String(localized: "Stack Editors Vertically", table: "MainMenu")
+                    ? String(localized: "Stack Editors Horizontally", table: "MainMenu", comment: "verb; menu item")
+                    : String(localized: "Stack Editors Vertically", table: "MainMenu", comment: "verb; menu item")
                 (item as? NSMenuItem)?.image = self.splitView.isVertical
                     ? NSImage(systemSymbolName: "rectangle.split.1x2", accessibilityDescription: nil)
                     : NSImage(systemSymbolName: "rectangle.split.2x1", accessibilityDescription: nil)
@@ -439,10 +421,20 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
             // tell the parser that text was changed
             self.document.syntaxController.invalidate(in: range, changeInLength: length)
             
-            guard self.focusedTextView?.hasMarkedText() != true else { return }
-            
-            self.document.counter.invalidateContent()
-            self.document.syntaxController.parseIfNeeded()
+            if self.focusedTextView?.hasMarkedText() == true {
+                // -> The input method can end the composition without a further edit, such as by deleting the marked text.
+                Task { [weak self] in
+                    guard let self, self.focusedTextView?.hasMarkedText() != true else { return }
+                    
+                    self.document.counter.invalidateContent()
+                    self.document.counter.invalidateSelection()
+                    self.document.syntaxController.parseIfNeeded()
+                }
+            } else {
+                self.document.counter.invalidateContent()
+                self.document.counter.invalidateSelection()
+                self.document.syntaxController.parseIfNeeded()
+            }
         }
     }
     
@@ -860,7 +852,9 @@ final class DocumentViewController: NSSplitViewController, ThemeChanging, NSTool
         
         // copy base textView states
         if let baseTextView {
-            textView.font = baseTextView.font
+            if textView.font != baseTextView.font {
+                textView.font = baseTextView.font
+            }
             textView.usesAntialias = baseTextView.usesAntialias
             textView.ligature = baseTextView.ligature
             textView.theme = baseTextView.theme

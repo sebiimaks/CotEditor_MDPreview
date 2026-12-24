@@ -38,6 +38,7 @@ final class FindPanelContentViewController: NSSplitViewController {
     @ViewLoading private var resultSplitViewItem: NSSplitViewItem
     
     private var resultObserver: NotificationCenter.ObservationToken?
+    private var resultCollapseObserver: NSKeyValueObservation?
     
     
     // MARK: Lifecycle
@@ -79,7 +80,17 @@ final class FindPanelContentViewController: NSSplitViewController {
         self.splitViewItems = [fieldViewItem, resultViewItem, buttonViewItem]
         
         self.resultObserver = NotificationCenter.default.addObserver(for: TextFinder.DidFindAllMessage.self) { [weak self] message in
-            self?.didFinishFindAll(message.matches, for: message.findString, in: message.client)
+            self?.didFinishFindAll(message.matches, sourceString: message.sourceString, for: message.findString, in: message.client)
+        }
+        self.resultCollapseObserver = resultViewItem.observe(\.isCollapsed, options: .new) { [weak self] _, change in
+            guard change.newValue == true else { return }
+            
+            MainActor.assumeIsolated {
+                self?.resultModel.sourceString = nil
+                
+                guard let textStorage = self?.resultModel.target?.textStorage else { return }
+                NotificationCenter.default.post(TextFinder.ClearFindAllHighlightsMessage(), subject: textStorage)
+            }
         }
     }
     
@@ -161,12 +172,20 @@ final class FindPanelContentViewController: NSSplitViewController {
     ///
     /// - Parameters:
     ///   - matches: The all found matches.
+    ///   - sourceString: The searched string if the matches need it to restore truncated lines.
     ///   - findString: The find string.
     ///   - client: The text view where searched.
-    private func didFinishFindAll(_ matches: [FindAllMatch], for findString: String, in client: NSTextView?) {
+    private func didFinishFindAll(_ matches: [FindAllMatch], sourceString: String?, for findString: String, in client: NSTextView?) {
+        
+        // clear the highlights of the previous results in another document
+        if let textStorage = self.resultModel.target?.textStorage, textStorage !== client?.textStorage {
+            NotificationCenter.default.post(TextFinder.ClearFindAllHighlightsMessage(), subject: textStorage)
+        }
         
         self.resultModel.matches = matches
         self.resultModel.findString = findString
+        self.resultModel.sourceString = sourceString
+        self.resultModel.documentName = client?.documentName
         self.resultModel.target = client
         
         guard !matches.isEmpty else { return }
@@ -187,6 +206,15 @@ final class FindPanelContentViewController: NSSplitViewController {
             item.viewController.view.frame.size.height.clamp(to: Self.defaultResultViewHeight...(.infinity))
         }
         item.animator().isCollapsed = !shown
+    }
+}
+
+
+private extension NSTextView {
+    
+    var documentName: String? {
+        
+        (self.window?.windowController as? DocumentWindowController)?.fileDocument?.displayName
     }
 }
 
@@ -214,5 +242,15 @@ private final class FindPanelSplitView: NSSplitView {
         else { return }
         
         super.drawDivider(in: rect)
+    }
+    
+    
+    // MARK: Accessibility
+    
+    override func accessibilityChildren() -> [Any]? {
+        
+        // ignore separators
+        super.accessibilityChildren()?
+            .filter { ($0 as? any NSAccessibilityProtocol)?.accessibilityRole() != .splitter }
     }
 }

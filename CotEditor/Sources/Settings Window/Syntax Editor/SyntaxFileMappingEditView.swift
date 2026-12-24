@@ -40,22 +40,22 @@ struct SyntaxFileMappingEditView: View {
             GridRow {
                 EditTable($extensions) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text("Extensions:", tableName: "SyntaxEditor", comment: "label for file extensions")
-                        Text("(without dot)", tableName: "SyntaxEditor", comment: "additional label to “Extensions:”")
+                        Text("Extensions:", tableName: "SyntaxEditor", comment: "file extensions")
+                        Text("(without dot)", tableName: "SyntaxEditor", comment: "additional text for “Extensions:”")
                             .fontWeight(.regular)
                             .foregroundStyle(.secondary)
                     }
                 }
                 
                 EditTable($filenames) {
-                    Text("Filenames:", tableName: "SyntaxEditor", comment: "label")
+                    Text("Filenames:", tableName: "SyntaxEditor")
                 }
             }
             
             GridRow {
                 VStack(alignment: .leading, spacing: 0) {
                     EditTable($interpreters) {
-                        Text("Interpreters:", tableName: "SyntaxEditor", comment: "label")
+                        Text("Interpreters:", tableName: "SyntaxEditor")
                     }
                 
                     Text("The interpreters are used to determine the syntax from the `#!` header in the document.", tableName: "SyntaxEditor", comment: "description")
@@ -105,6 +105,13 @@ struct SyntaxFileMappingEditView: View {
                     .onMove { indexes, index in
                         withAnimation {
                             self.items.move(fromOffsets: indexes, toOffset: index)
+                        }
+                    }
+                }
+                .contextMenu(forSelectionType: Item.ID.self) { ids in
+                    if !ids.isEmpty {
+                        MoveButtons(items: self.items, ids: ids) { down in
+                            self.items.move(ids: ids, down: down)
                         }
                     }
                 }

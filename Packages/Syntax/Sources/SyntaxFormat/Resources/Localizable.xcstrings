@@ -4,12 +4,6 @@
     "Syntax.Kind.code.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Код"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -44,6 +38,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód"
           }
         },
         "it" : {
@@ -94,6 +100,12 @@
             "value" : "Kod"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -117,12 +129,6 @@
     "Syntax.Kind.general.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Общи"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -159,6 +165,18 @@
             "value" : "Général"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सामान्य"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Általános"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -192,7 +210,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "General"
+            "value" : "Geral"
           }
         },
         "ru" : {
@@ -205,6 +223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Genel"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загальне"
           }
         },
         "zh-Hans" : {
@@ -230,12 +254,6 @@
     "Syntax.Outline.Kind.container.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Контейнер"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -270,6 +288,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conteneur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कंटेनर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tároló"
           }
         },
         "it" : {
@@ -320,6 +350,12 @@
             "value" : "Kapsayıcı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контейнер"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -343,12 +379,6 @@
     "Syntax.Outline.Kind.function.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Функция"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -383,6 +413,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fonction"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ंक्शन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Függvény"
           }
         },
         "it" : {
@@ -433,6 +475,12 @@
             "value" : "İşlev"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Функція"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -456,12 +504,6 @@
     "Syntax.Outline.Kind.heading.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заглавие"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -496,6 +538,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Titre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हेडिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Címsor"
           }
         },
         "it" : {
@@ -546,6 +600,12 @@
             "value" : "Başlık"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заголовок"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -569,12 +629,6 @@
     "Syntax.Outline.Kind.heading.level.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заглавие %lld"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -608,7 +662,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En-tête %lld"
+            "value" : "Titre %lld"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हेडिंग %lld"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Címsor %lld"
           }
         },
         "it" : {
@@ -659,6 +725,12 @@
             "value" : "Başlık %lld"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заголовок %lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -682,12 +754,6 @@
     "Syntax.Outline.Kind.mark.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Маркер"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -722,6 +788,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Marqueur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मार्क"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jelölő"
           }
         },
         "it" : {
@@ -772,6 +850,12 @@
             "value" : "İm"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позначка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -795,12 +879,6 @@
     "Syntax.Outline.Kind.separator.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделител"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -835,6 +913,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séparateur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "विभाजक"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elválasztó"
           }
         },
         "it" : {
@@ -885,10 +975,16 @@
             "value" : "Ayırıcı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роздільник"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "分隔符號"
+            "value" : "分隔符号"
           }
         },
         "zh-Hant" : {
@@ -908,12 +1004,6 @@
     "Syntax.Outline.Kind.title.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заглавие"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -948,6 +1038,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Titre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शीर्षक"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cím"
           }
         },
         "it" : {
@@ -989,13 +1091,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Должность"
+            "value" : "Заглавие"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Başlık"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назва"
           }
         },
         "zh-Hans" : {
@@ -1021,12 +1129,6 @@
     "Syntax.Outline.Kind.value.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Стойност"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1061,6 +1163,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Valeur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मान"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Érték"
           }
         },
         "it" : {
@@ -1111,6 +1225,12 @@
             "value" : "Değer"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значення"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1134,12 +1254,6 @@
     "SyntaxType.attributes.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Атрибути"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1174,6 +1288,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attributs"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एट्रिब्यूट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribútumok"
           }
         },
         "it" : {
@@ -1215,13 +1341,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Аттрибуты"
+            "value" : "Атрибуты"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öznitelikler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Атрибути"
           }
         },
         "zh-Hans" : {
@@ -1247,12 +1379,6 @@
     "SyntaxType.characters.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Символи"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1287,6 +1413,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Caractères"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वर्ण"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karakterek"
           }
         },
         "it" : {
@@ -1337,6 +1475,12 @@
             "value" : "Karakterler"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Символи"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1360,12 +1504,6 @@
     "SyntaxType.commands.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Команди"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1402,6 +1540,18 @@
             "value" : "Commandes"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कमांड"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parancsok"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1429,7 +1579,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Komendy"
+            "value" : "Polecenia"
           }
         },
         "pt" : {
@@ -1448,6 +1598,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Komutlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команди"
           }
         },
         "zh-Hans" : {
@@ -1473,12 +1629,6 @@
     "SyntaxType.comments.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Коментари"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1513,6 +1663,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Commentaires"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कमेंट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megjegyzések"
           }
         },
         "it" : {
@@ -1563,6 +1725,12 @@
             "value" : "Yorumlar"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коментарі"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1586,12 +1754,6 @@
     "SyntaxType.keywords.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ключови думи"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1626,6 +1788,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mots-clés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कीवर्ड"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kulcsszavak"
           }
         },
         "it" : {
@@ -1676,6 +1850,12 @@
             "value" : "Anahtar sözcükler"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключові слова"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1699,12 +1879,6 @@
     "SyntaxType.numbers.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Числа"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1741,6 +1915,18 @@
             "value" : "Nombres"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संख्याएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Számok"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1762,7 +1948,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nummers"
+            "value" : "Getallen"
           }
         },
         "pl" : {
@@ -1780,13 +1966,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Номера"
+            "value" : "Числа"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sayılar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Числа"
           }
         },
         "zh-Hans" : {
@@ -1812,12 +2004,6 @@
     "SyntaxType.strings.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Низове"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1852,6 +2038,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chaînes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्ट्रिंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karakterláncok"
           }
         },
         "it" : {
@@ -1899,7 +2097,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diziler"
+            "value" : "Dizgiler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядки"
           }
         },
         "zh-Hans" : {
@@ -1925,12 +2129,6 @@
     "SyntaxType.types.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Типове"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1967,6 +2165,18 @@
             "value" : "Types"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रकार"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Típusok"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1988,7 +2198,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soorten"
+            "value" : "Typen"
           }
         },
         "pl" : {
@@ -2015,6 +2225,12 @@
             "value" : "Türler"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Типи"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2038,12 +2254,6 @@
     "SyntaxType.values.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Стойности"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2078,6 +2288,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Valeurs"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मान"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Értékek"
           }
         },
         "it" : {
@@ -2128,6 +2350,12 @@
             "value" : "Değerler"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значення"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2151,12 +2379,6 @@
     "SyntaxType.variables.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Променливи"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2191,6 +2413,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Variables"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वेरिएबल"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Változók"
           }
         },
         "it" : {
@@ -2239,6 +2473,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Değişkenler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінні"
           }
         },
         "zh-Hans" : {

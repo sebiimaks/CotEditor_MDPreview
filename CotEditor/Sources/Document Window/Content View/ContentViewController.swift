@@ -58,6 +58,7 @@ final class ContentViewController: NSViewController {
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -108,18 +109,31 @@ final class ContentViewController: NSViewController {
     ///
     /// - Parameter document: The represented document.
     /// - Returns: A view controller.
-    private static func viewController(document: DataDocument?) -> sending NSViewController {
+    private static func viewController(document: DataDocument?) -> NSViewController {
         
         switch document {
-            case let document as Document:
+            case let document as TextDocument:
                 DocumentContentViewController(document: document)
             case let document as PreviewDocument:
-                NSHostingController(rootView: FilePreviewView(item: document))
+                Self.hostingController(rootView: FilePreviewView(item: document))
             case .none:
-                NSHostingController(rootView: NoDocumentView())
+                Self.hostingController(rootView: NoDocumentView())
             default:
                 preconditionFailure()
         }
+    }
+    
+    
+    /// Creates a hosting controller that doesn’t propagate the SwiftUI content’s ideal size to the split view pane layout.
+    ///
+    /// - Parameter rootView: The SwiftUI view to host.
+    /// - Returns: A hosting controller.
+    private static func hostingController(rootView: some View) -> NSViewController {
+        
+        let controller = NSHostingController(rootView: rootView)
+        controller.sizingOptions = []
+        
+        return controller
     }
 }
 

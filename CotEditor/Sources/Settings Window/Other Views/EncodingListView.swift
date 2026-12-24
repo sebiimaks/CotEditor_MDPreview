@@ -48,7 +48,7 @@ struct EncodingListView: View {
         
         private(set) var items: [Item]
         
-        @ObservationIgnored var undoManager: UndoManager?
+        var undoManager: UndoManager?
         
         private let defaults: UserDefaults
         private let defaultEncoding: CFStringEncoding
@@ -86,16 +86,28 @@ struct EncodingListView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         if item.isSeparator {
                             Divider()
+                                .accessibilityRepresentation {
+                                    Text("Separator", tableName: "EncodingList", comment: "noun; menu item")
+                                }
                         } else if item.encoding == .utf8 {
                             EncodingView(encoding: item.encoding)
                             EncodingView(encoding: item.encoding, withUTF8BOM: true)
                         } else {
                             EncodingView(encoding: item.encoding)
                         }
-                    }.listRowSeparator(.hidden)
+                    }
+                    .listRowSeparator(.hidden)
+                    .accessibilityElement(children: .combine)
                 }
                 .onMove { indexes, index in
                     self.model.move(from: indexes, to: index)
+                }
+            }
+            .contextMenu(forSelectionType: Model.Item.ID.self) { ids in
+                if !ids.isEmpty {
+                    MoveButtons(items: self.model.items, ids: ids) { down in
+                        self.model.move(ids: ids, down: down)
+                    }
                 }
             }
             .onDeleteCommand {
@@ -104,7 +116,7 @@ struct EncodingListView: View {
             .animation(.default, value: self.model.items)
             .scrollContentBackground(.hidden)
             .background(.fill.quaternary, in: .rect(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator))
+            .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
             .environment(\.defaultMinListRowHeight, 14)
             .frame(minHeight: 100, idealHeight: 250)
             
@@ -116,12 +128,12 @@ struct EncodingListView: View {
                             .filter { !listedEncodings.contains($0.cfEncoding) }
                             .sorted(using: KeyPathComparator(\.localizedName, comparator: .localizedStandard))
                         
-                        Button(.init("Separator", table: "EncodingList")) {
+                        Button(.init("Separator", table: "EncodingList", comment: "noun; menu item")) {
                             let item = self.model.addSeparator(after: self.selection)
                             self.selection = [item.id]
                         }
                         
-                        Section(.init("Text Encoding", table: "EncodingList")) {
+                        Section(.init("Text Encoding", table: "EncodingList", comment: "noun; menu item header")) {
                             ForEach(encodings, id: \.rawValue) { encoding in
                                 Button(encoding.localizedName) {
                                     let item = self.model.addEncoding(encoding.cfEncoding, after: self.selection)
@@ -143,9 +155,6 @@ struct EncodingListView: View {
                 .labelStyle(.iconOnly)
                 
                 Spacer()
-                
-                Button(.init("Action.restoreDefaults.label", defaultValue: "Restore Defaults"), action: self.model.restore)
-                    .disabled(!self.model.canRestore)
             }
             
             Text("This order is used for the Encoding menu and for encoding detection. Only the encodings listed here are considered during detection, with higher items taking priority.", tableName: "EncodingList")
@@ -155,6 +164,9 @@ struct EncodingListView: View {
             SubmitButtonGroup(helpAnchor: "howto_customize_encoding_order") {
                 self.model.save()
                 self.dismiss()
+            } supplementalButton: {
+                Button(.init("Action.restoreDefaults.label", defaultValue: "Restore Defaults"), action: self.model.restore)
+                    .disabled(!self.model.canRestore)
             }
             .padding(.top)
         }
@@ -233,6 +245,24 @@ private extension EncodingListView.Model {
         
         var items = self.items
         items.move(fromOffsets: source, toOffset: destination)
+        
+        guard items != self.items else { return }
+        
+        self.registerUndo()
+        
+        self.items = items
+    }
+    
+    
+    /// Moves the items with the given IDs by one position, keeping their order.
+    ///
+    /// - Parameters:
+    ///   - ids: The identifiers of the items to move.
+    ///   - down: Whether to move the items down instead of up.
+    func move(ids: Set<Item.ID>, down: Bool) {
+        
+        var items = self.items
+        items.move(ids: ids, down: down)
         
         guard items != self.items else { return }
         
@@ -381,7 +411,7 @@ private extension EncodingListView.Model.RemovalError {
                        comment: "%@ is a localized encoding name.")
             case .defaultEncoding:
                 String(localized: "EncodingListView.Model.RemovalError.defaultEncoding.description",
-                       defaultValue: "The encoding set as default can’t be removed.",
+                       defaultValue: "The default encoding can’t be removed.",
                        table: "EncodingList")
         }
     }

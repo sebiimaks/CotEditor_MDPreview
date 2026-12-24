@@ -72,10 +72,10 @@ public extension NSString {
         
         guard location > 0 else { return 0 }
         
-        // avoid returning index between CRLF
-        let offset = self.isInsideCRLF(at: location - 1) ? -1 : 0
+        let index = self.rangeOfComposedCharacterSequence(at: location - 1).lowerBound
         
-        return self.rangeOfComposedCharacterSequence(at: location - 1 + offset).lowerBound
+        // avoid returning index between CRLF
+        return self.isInsideCRLF(at: index) ? self.rangeOfComposedCharacterSequence(at: index - 1).lowerBound : index
     }
     
     
@@ -249,7 +249,7 @@ public extension NSString {
             count += 1
         }
         
-        if self.character(at: location - 1).isNewline, !self.isInsideCRLF(at: location) {
+        if self.character(at: location - 1).isLineEnding, !self.isInsideCRLF(at: location) {
             count += 1
         }
         
@@ -301,38 +301,6 @@ public extension NSString {
 
 extension NSString {
     
-    /// Returns the lower bound of the composed character sequence by moving the bound toward the start by the given offset in composed character sequences.
-    ///
-    /// - Parameters:
-    ///   - index: The reference character index in UTF-16.
-    ///   - offset: The number of composed character sequences to move the index.
-    /// - Returns: A character index in UTF-16.
-    final func lowerBoundOfComposedCharacterSequence(_ index: Int, offsetBy offset: Int) -> Int {
-        
-        assert((0...self.length).contains(index))
-        assert(offset >= 0)
-        
-        if index == self.length, offset == 0 { return index }
-        
-        var remainingCount = (index == self.length) ? offset : offset + 1
-        var boundary = index
-        
-        let range = NSRange(..<min(index + 1, self.length))
-        let options: EnumerationOptions = [.byComposedCharacterSequences, .substringNotRequired, .reverse]
-        unsafe self.enumerateSubstrings(in: range, options: options) { _, range, _, stop in
-            
-            boundary = range.lowerBound
-            remainingCount -= 1
-            
-            if remainingCount <= 0 {
-                unsafe stop.pointee = true
-            }
-        }
-        
-        return boundary
-    }
-    
-    
     /// Returns whether the given location is between CR and LF in a CRLF pair.
     ///
     /// - Parameter location: The UTF-16 location to test.
@@ -356,6 +324,18 @@ public extension unichar {
         
         switch self {
             case 0xA, 0xB, 0xC, 0xD, 0x85, 0x2028, 0x2029: true
+            default: false
+        }
+    }
+    
+    
+    /// A Boolean value indicating whether this character is a line ending character.
+    ///
+    /// Unlike `isNewline`, VT (U+000B) and FF (U+000C) are excluded because they break lines only visually.
+    var isLineEnding: Bool {
+        
+        switch self {
+            case 0xA, 0xD, 0x85, 0x2028, 0x2029: true
             default: false
         }
     }

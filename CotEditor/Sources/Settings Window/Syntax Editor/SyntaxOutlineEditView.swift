@@ -62,17 +62,12 @@ struct SyntaxOutlineEditView: View {
                         RegexTextField(text: $item.value.pattern)
                             .style(.table)
                             .focused($focusedField, equals: item.id)
-                        if (try? NSRegularExpression(pattern: item.value.pattern)) == nil {
-                            Image(systemName: "exclamationmark.triangle")
-                                .symbolVariant(.fill)
-                                .symbolRenderingMode(.multicolor)
-                                .help(Syntax.Error.Code.regularExpression.localizedDescription)
-                        }
+                        RegexValidationMark(pattern: item.value.pattern)
                     }
                 }
                 .width(min: 180, ideal: 240)
                 
-                TableColumn(.init("Display Pattern", table: "SyntaxEditor", comment: "table column header")) { $item in
+                TableColumn(.init("Display Pattern", table: "SyntaxEditor", comment: "noun; table column header; template used to generate outline item titles")) { $item in
                     let isSeparator = (item.value.kind == .separator)
                     
                     RegexTextField(
@@ -80,7 +75,8 @@ struct SyntaxOutlineEditView: View {
                         mode: .replacement(unescapes: false),
                         prompt: isSeparator
                             ? "–"
-                            : String(localized: "Entire match", table: "SyntaxEditor", comment: "placeholder for outline item table")
+                            : String(localized: "Entire match", table: "SyntaxEditor",
+                                     comment: "noun; placeholder for outline item table; the entire text matched by the regular expression")
                     )
                     .style(.table)
                     .disabled(isSeparator)

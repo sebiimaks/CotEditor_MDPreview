@@ -3,12 +3,6 @@
   "strings" : {
     "Detection failed" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разпознаването е неуспешно"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -30,13 +24,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La detección falló"
+            "value" : "La detección ha fallado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec de la détection"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहचान विफल"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A felismerés nem sikerült"
           }
         },
         "it" : {
@@ -60,7 +66,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detentie mislukt"
+            "value" : "Detectie mislukt"
           }
         },
         "pl" : {
@@ -78,13 +84,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ошибка распознования"
+            "value" : "Ошибка распознавания"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Algılama başarısız"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося розпізнати"
           }
         },
         "zh-Hans" : {
@@ -107,121 +119,8 @@
         }
       }
     },
-    "Insert" : {
-      "comment" : "button label",
-      "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вмъкни"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vložit"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hinzufügen"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Insert"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserción"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Insérer"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserisci"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "挿入"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "삽입"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voeg in"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wstaw"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserir"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вставить"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ekle"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插入"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插入"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插入"
-          }
-        }
-      }
-    },
     "No text detected" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Няма открит текст"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -250,6 +149,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun texte détecté"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई टेक्स्ट नहीं मिला"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem található szöveg"
           }
         },
         "it" : {
@@ -298,6 +209,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saptanan metin yok"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст не розпізнано"
           }
         },
         "zh-Hans" : {

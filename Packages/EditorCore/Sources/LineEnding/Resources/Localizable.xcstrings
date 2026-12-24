@@ -4,12 +4,6 @@
     "LineEnding.cr.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Класически Mac OS"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37,13 +31,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac OS clásico"
+            "value" : "Mac OS clásico"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac OS classic"
+            "value" : "Classic Mac OS"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्लासिक Mac OS"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasszikus Mac OS"
           }
         },
         "it" : {
@@ -67,7 +73,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Classic Mac OS"
+            "value" : "Classic Mac OS"
           }
         },
         "pl" : {
@@ -94,6 +100,12 @@
             "value" : "Klasik Mac OS"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classic Mac OS"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -117,12 +129,6 @@
     "LineEnding.crlf.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -159,6 +165,18 @@
             "value" : "Windows"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -202,6 +220,12 @@
           }
         },
         "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Windows"
@@ -230,12 +254,6 @@
     "LineEnding.lf.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS / Unix"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -272,6 +290,18 @@
             "value" : "macOS / Unix"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS / Unix"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS / Unix"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -293,7 +323,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacOS / Unix"
+            "value" : "macOS / Unix"
           }
         },
         "pl" : {
@@ -315,6 +345,12 @@
           }
         },
         "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS / Unix"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS / Unix"
@@ -344,12 +380,6 @@
       "comment" : "Since this is a technical term, it should be left as-is.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделител на редове в Unix"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -377,13 +407,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separador línea Unix"
+            "value" : "Unix Line Separator"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unix line separator"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix लाइन सेपरेटर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix Line Separator"
           }
         },
         "it" : {
@@ -419,7 +461,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unix line separator"
+            "value" : "Unix Line Separator"
           }
         },
         "ru" : {
@@ -429,6 +471,12 @@
           }
         },
         "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix Line Separator"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unix Line Separator"
@@ -458,12 +506,6 @@
       "comment" : "Since this is a technical term, it should be left as-is.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Следващ ред в Unix"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -491,13 +533,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nueva línea Unix"
+            "value" : "Unix Next Line"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unix next line"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix नेक्स्ट लाइन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix Next Line"
           }
         },
         "it" : {
@@ -533,7 +587,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unix next line"
+            "value" : "Unix Next Line"
           }
         },
         "ru" : {
@@ -543,6 +597,12 @@
           }
         },
         "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix Next Line"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unix Next Line"
@@ -572,12 +632,6 @@
       "comment" : "Since this is a technical term, it should be left as-is.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделител на абзаци в Unix"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -605,13 +659,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Separador párrafo Unix"
+            "value" : "Unix Paragraph Separator"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unix paragraph separator"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix पैराग्राफ़ सेपरेटर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix Paragraph Separator"
           }
         },
         "it" : {
@@ -647,7 +713,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unix paragraph separator"
+            "value" : "Unix Paragraph Separator"
           }
         },
         "ru" : {
@@ -657,6 +723,12 @@
           }
         },
         "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unix Paragraph Separator"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unix Paragraph Separator"

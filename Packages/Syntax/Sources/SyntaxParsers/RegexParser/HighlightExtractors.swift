@@ -30,7 +30,7 @@ import StringUtils
 
 protocol HighlightExtractable: Sendable, Equatable {
     
-    func ranges(in string: String, range: NSRange) throws -> [NSRange]
+    func ranges(in string: String, range: NSRange) throws(CancellationError) -> [NSRange]
 }
 
 
@@ -74,7 +74,7 @@ struct BeginEndStringExtractor: HighlightExtractable {
     }
     
     
-    func ranges(in string: String, range: NSRange) throws -> [NSRange] {
+    func ranges(in string: String, range: NSRange) throws(CancellationError) -> [NSRange] {
         
         var ranges: [NSRange] = []
         
@@ -84,23 +84,29 @@ struct BeginEndStringExtractor: HighlightExtractable {
             let beginRange = (string as NSString).range(of: self.begin, options: self.options, range: NSRange(location..<range.upperBound))
             location = beginRange.upperBound
             
-            guard beginRange.location != NSNotFound else { break }
+            // -> `.caseInsensitive` can find some characters, such as U+0902, as an empty range.
+            guard beginRange.location != NSNotFound, !beginRange.isEmpty else { break }
             
             // find end string
             let upperBound = self.isMultiline
                 ? range.upperBound
                 : min(range.upperBound, (string as NSString).lineContentsEndIndex(at: beginRange.upperBound))
+            
+            // -> The begin string can end between CR and LF.
+            guard location <= upperBound else { continue }
+            
             let endRange = (string as NSString).range(of: self.end, options: self.options, range: NSRange(location..<upperBound))
             location = endRange.upperBound
             
-            guard endRange.location != NSNotFound else {
+            // -> `.caseInsensitive` can find some characters, such as U+0902, as an empty range.
+            guard endRange.location != NSNotFound, !endRange.isEmpty else {
                 location = upperBound
                 continue
             }
             
             ranges.append(NSRange(beginRange.lowerBound..<endRange.upperBound))
             
-            try Task.checkCancellation()
+            guard !Task.isCancelled else { throw CancellationError() }
         }
         
         return ranges
@@ -123,7 +129,7 @@ struct RegularExpressionExtractor: HighlightExtractable {
     }
     
     
-    func ranges(in string: String, range: NSRange) throws -> [NSRange] {
+    func ranges(in string: String, range: NSRange) throws(CancellationError) -> [NSRange] {
         
         try self.regex.cancellableMatchRanges(in: string, options: [.withTransparentBounds, .withoutAnchoringBounds], range: range)
     }
@@ -148,7 +154,7 @@ struct BeginEndRegularExpressionExtractor: HighlightExtractable {
     }
     
     
-    func ranges(in string: String, range: NSRange) throws -> [NSRange] {
+    func ranges(in string: String, range: NSRange) throws(CancellationError) -> [NSRange] {
         
         let options: NSRegularExpression.MatchingOptions = [.withTransparentBounds, .withoutAnchoringBounds]
         
@@ -156,7 +162,7 @@ struct BeginEndRegularExpressionExtractor: HighlightExtractable {
         var location = range.lowerBound
         
         while location < range.upperBound {
-            try Task.checkCancellation()
+            guard !Task.isCancelled else { throw CancellationError() }
             
             // find start pattern
             let beginRange = self.beginRegex.rangeOfFirstMatch(in: string, options: options, range: NSRange(location..<range.upperBound))

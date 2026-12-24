@@ -3,12 +3,6 @@
   "strings" : {
     "Begin:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начало:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37,6 +31,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Début :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आरंभ :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kezdet:"
           }
         },
         "it" : {
@@ -87,6 +93,12 @@
             "value" : "Başlangıç:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Початок:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -109,12 +121,6 @@
     },
     "End:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Край:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -143,6 +149,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fin :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अंत :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vég:"
           }
         },
         "it" : {
@@ -193,6 +211,12 @@
             "value" : "Bitiş:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кінець:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -215,16 +239,10 @@
     },
     "Surround with:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Огради с:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obklopit s:"
+            "value" : "Obklopit znaky:"
           }
         },
         "de" : {
@@ -249,6 +267,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entourer avec :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इससे घेरें :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kijelölés körülvétele:"
           }
         },
         "it" : {
@@ -290,13 +320,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вокруг:"
+            "value" : "Обрамить:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Şunlarla sar:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оточити:"
           }
         },
         "zh-Hans" : {

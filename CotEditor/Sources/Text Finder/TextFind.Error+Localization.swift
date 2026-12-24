@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2015-2025 1024jp
+//  © 2015-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -33,15 +33,15 @@ extension TextFind.Error: @retroactive LocalizedError {
         switch self {
             case .regularExpression:
                 String(localized: "TextFind.Error.regularExpression.errorDescription",
-                       defaultValue: "Invalid regular expression",
+                       defaultValue: "Invalid regular expression.",
                        table: "TextFind")
             case .emptyFindString:
                 String(localized: "TextFind.Error.emptyFindString.errorDescription",
-                       defaultValue: "Empty find text",
+                       defaultValue: "The search text is empty.",
                        table: "TextFind")
             case .emptyInSelectionSearch:
                 String(localized: "TextFind.Error.emptyInSelectionSearch.errorDescription",
-                       defaultValue: "The option “in selection” is selected, although nothing is selected.",
+                       defaultValue: "The “In Selection” option is on, but nothing is selected.",
                        table: "TextFind")
         }
     }
@@ -58,7 +58,7 @@ extension TextFind.Error: @retroactive LocalizedError {
                        table: "TextFind")
             case .emptyInSelectionSearch:
                 String(localized: "TextFind.Error.emptyInSelectionSearch.recoverySuggestion",
-                       defaultValue: "Select the search scope in the document or deselect the “in selection” option.",
+                       defaultValue: "Select the text to search in the document, or turn off the “In Selection” option.",
                        table: "TextFind")
         }
     }

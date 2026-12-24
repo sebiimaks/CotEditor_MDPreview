@@ -2,14 +2,8 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Go" : {
-      "comment" : "button label",
+      "comment" : "verb; button",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Напред"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38,6 +32,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aller"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ugrás"
           }
         },
         "it" : {
@@ -79,13 +85,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вперед"
+            "value" : "Перейти"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти"
           }
         },
         "zh-Hans" : {
@@ -109,14 +121,8 @@
       }
     },
     "Line Number" : {
-      "comment" : "placeholder",
+      "comment" : "noun; placeholder",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Номер на ред"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -145,6 +151,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Numéro de ligne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति संख्या"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorszám"
           }
         },
         "it" : {
@@ -193,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Satır Numarası"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Номер рядка"
           }
         },
         "zh-Hans" : {

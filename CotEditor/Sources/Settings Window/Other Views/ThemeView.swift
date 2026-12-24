@@ -68,8 +68,8 @@ struct ThemeView: View {
                 }
         }
         .background()
-        .clipShape(.rect(cornerRadius: 6, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator))
+        .clipShape(.rect(cornerRadius: 7))
+        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
         .onAppear {
             self.selectDefaultTheme()
             
@@ -187,8 +187,16 @@ private struct ThemeListView: View {
             .listRowSeparator(.hidden)
         }
         .safeAreaBar(edge: .bottom) {
-            self.bottomAccessoryView
-                .padding(6)
+            if #available(macOS 27, *) {
+                self.bottomAccessoryView
+                    .padding(6)
+            } else {
+                VStack(spacing: 0) {
+                    Divider()
+                    self.bottomAccessoryView
+                        .padding(6)
+                }
+            }
         }
         .scrollEdgeEffectStyle(.hard, for: .bottom)
         .dragConfiguration(DragConfiguration(allowMove: false, allowDelete: true))
@@ -214,7 +222,7 @@ private struct ThemeListView: View {
         .fileDialogConfirmationLabel(.init("Action.import.label", defaultValue: "Import"))
         .confirmationDialog(.init("ImportDuplicationError.description",
                                   defaultValue: "“\(self.importingError?.name ?? String(localized: .unknown))” already exists. Do you want to replace it?",
-                                  comment: "%@ is a name of a setting. Refer to the same expression by Apple."),
+                                  comment: "%@ is a name of a setting. Refer to Apple’s translation."),
                             item: $importingError) { item in
             Button(.init("Action.replace.label", defaultValue: "Replace")) {
                 do {
@@ -270,21 +278,19 @@ private struct ThemeListView: View {
                 }
             } label: {
                 Label(.init("Action.add.label", defaultValue: "Add"), systemImage: "plus")
-                    .padding(2)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.add.tooltip", defaultValue: "Add new item"))
             .labelStyle(.iconOnly)
-            .frame(width: 16)
             
             Button {
                 self.deletingItem = self.selection
             } label: {
                 Label(.init("Action.delete.label", defaultValue: "Delete"), systemImage: "minus")
-                    .padding(2)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.delete.tooltip", defaultValue: "Delete selected items"))
             .labelStyle(.iconOnly)
-            .frame(width: 16)
             .disabled(self.manager.state(of: self.selection)?.isBundled != false)
             
             Spacer()
@@ -352,8 +358,8 @@ private struct ThemeListView: View {
             }
             
             Button(isContext
-                   ? .init("Action.export.label", defaultValue: "Export…")
-                   : .init("Action.export.named.label", defaultValue: "Export “\(selection.name)”…"),
+                   ? .init("Action.export.ellipsis.label", defaultValue: "Export…")
+                   : .init("Action.export.ellipsis.named.label", defaultValue: "Export “\(selection.name)”…"),
                    systemImage: "square.and.arrow.up")
             {
                 if let url = self.manager.urlForUserSetting(name: selection.name) {
@@ -387,7 +393,7 @@ private struct ThemeListView: View {
                 self.isImporterPresented = true
             }
             .modifierKeyAlternate(.option) {
-                Button(.init("Reload All Themes", table: "ThemeEditor"), systemImage: "arrow.clockwise") {
+                Button(.init("Reload All Themes", table: "ThemeEditor", comment: "verb; menu item"), systemImage: "arrow.clockwise") {
                     Task {
                         await self.manager.invalidateUserSettings()
                     }
@@ -402,9 +408,7 @@ private struct ThemeListView: View {
     /// - Parameter urls: The file URLs to import.
     private func importSettings(at urls: [URL]) {
         
-        for url in urls {
-            guard url.isFileURL else { continue }
-            
+        for url in urls where url.isFileURL {
             let accessing = url.startAccessingSecurityScopedResource()
             defer {
                 if accessing { url.stopAccessingSecurityScopedResource() }
@@ -463,7 +467,7 @@ private struct ThemeEditorView: View {
                                       selection: $theme.selection,
                                       systemColor: Color(nsColor: .selectedTextBackgroundColor.forDarkMode(self.theme.isDarkTheme)),
                                       supportsOpacity: false)
-                    SystemColorPicker(.init("Highlight:", table: "ThemeEditor"),
+                    SystemColorPicker(.init("Highlight:", table: "ThemeEditor", comment: "noun, the highlight color"),
                                       selection: $theme.highlight,
                                       systemColor: .accentColor,
                                       supportsOpacity: false)
@@ -480,35 +484,25 @@ private struct ThemeEditorView: View {
             
             GridRow {
                 VStack(alignment: .trailing, spacing: 3) {
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.keywords.label):"),
-                                selection: $theme.keywords.binding)
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.commands.label):"),
-                                selection: $theme.commands.binding)
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.types.label):"),
-                                selection: $theme.types.binding)
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.attributes.label):"),
-                                selection: $theme.attributes.binding)
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.variables.label):"),
-                                selection: $theme.variables.binding)
+                    ColorPicker("\(SyntaxType.keywords.label):", selection: $theme.keywords.binding)
+                    ColorPicker("\(SyntaxType.commands.label):", selection: $theme.commands.binding)
+                    ColorPicker("\(SyntaxType.types.label):", selection: $theme.types.binding)
+                    ColorPicker("\(SyntaxType.attributes.label):", selection: $theme.attributes.binding)
+                    ColorPicker("\(SyntaxType.variables.label):", selection: $theme.variables.binding)
                 }.accessibilityElement(children: .contain)
                 
                 VStack(alignment: .trailing, spacing: 3) {
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.values.label):"),
-                                selection: $theme.values.binding)
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.numbers.label):"),
-                                selection: $theme.numbers.binding)
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.strings.label):"),
-                                selection: $theme.strings.binding)
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.characters.label):"),
-                                selection: $theme.characters.binding)
-                    ColorPicker(LocalizedStringResource("\(SyntaxType.comments.label):"),
-                                selection: $theme.comments.binding)
+                    ColorPicker("\(SyntaxType.values.label):", selection: $theme.values.binding)
+                    ColorPicker("\(SyntaxType.numbers.label):", selection: $theme.numbers.binding)
+                    ColorPicker("\(SyntaxType.strings.label):", selection: $theme.strings.binding)
+                    ColorPicker("\(SyntaxType.characters.label):", selection: $theme.characters.binding)
+                    ColorPicker("\(SyntaxType.comments.label):", selection: $theme.comments.binding)
                 }.accessibilityElement(children: .contain)
             }
             
             HStack {
                 Spacer()
-                Button(.init("Show theme file information", table: "ThemeEditor"), systemImage: "info") {
+                Button(.init("Show theme file information", table: "ThemeEditor", comment: "verb; button"), systemImage: "info") {
                     self.isMetadataPresenting.toggle()
                 }
                 .symbolVariant(.circle)
@@ -528,7 +522,7 @@ private struct ThemeEditorView: View {
 
 private struct SystemColorPicker: View {
     
-    var label: LocalizedStringResource
+    var titleResource: LocalizedStringResource
     @Binding var selection: Theme.SystemDefaultStyle
     var systemColor: Color
     var supportsOpacity: Bool
@@ -536,9 +530,9 @@ private struct SystemColorPicker: View {
     @Namespace private var accessibility
     
     
-    init(_ label: LocalizedStringResource, selection: Binding<Theme.SystemDefaultStyle>, systemColor: Color, supportsOpacity: Bool = true) {
+    init(_ titleResource: LocalizedStringResource, selection: Binding<Theme.SystemDefaultStyle>, systemColor: Color, supportsOpacity: Bool = true) {
         
-        self.label = label
+        self.titleResource = titleResource
         self._selection = selection
         self.systemColor = systemColor
         self.supportsOpacity = supportsOpacity
@@ -549,11 +543,11 @@ private struct SystemColorPicker: View {
         
         VStack(alignment: .trailing, spacing: 4) {
             ColorPicker(selection: self.selection.usesSystemSetting ? .constant(self.systemColor) : $selection.binding, supportsOpacity: self.supportsOpacity) {
-                Text(self.label)
+                Text(self.titleResource)
                     .accessibilityLabeledPair(role: .label, id: "color", in: self.accessibility)
             }
             .disabled(self.selection.usesSystemSetting)
-            Toggle(.init("Use system color", table: "ThemeEditor", comment: "toggle button label"), isOn: $selection.usesSystemSetting)
+            Toggle(.init("Use system color", table: "ThemeEditor", comment: "verb; checkbox"), isOn: $selection.usesSystemSetting)
                 .controlSize(.small)
                 .accessibilityLabeledPair(role: .content, id: "color", in: self.accessibility)
         }.accessibilityElement(children: .contain)
@@ -575,7 +569,6 @@ private struct ThemeMetadataView: View {
                 self.itemView(.init("URL", table: "ThemeEditor"), text: $metadata.distributionURL)
                     .textContentType(.URL)
                 LinkButton(url: self.metadata.distributionURL ?? "")
-                    .foregroundStyle(.secondary)
             }
             self.itemView(.init("License", table: "ThemeEditor"), text: $metadata.license)
             self.itemView(.init("Description", table: "ThemeEditor"), text: $metadata.description)
@@ -588,12 +581,12 @@ private struct ThemeMetadataView: View {
     }
     
     
-    @ContentBuilder private func itemView(_ title: LocalizedStringResource, text: Binding<String?>) -> some View {
+    @ContentBuilder private func itemView(_ titleResource: LocalizedStringResource, text: Binding<String?>) -> some View {
         
         if self.isEditable {
-            TextField(title, text: text ?? "", prompt: Text("Not defined", tableName: "ThemeEditor", comment: "placeholder"), axis: .vertical)
+            TextField(titleResource, text: text ?? "", prompt: Text("Not defined", tableName: "ThemeEditor", comment: "placeholder"), axis: .vertical)
         } else {
-            LabeledContent(title, value: text.wrappedValue ?? "")
+            LabeledContent(titleResource, value: text.wrappedValue ?? "")
                 .padding(.bottom, 2)
         }
     }

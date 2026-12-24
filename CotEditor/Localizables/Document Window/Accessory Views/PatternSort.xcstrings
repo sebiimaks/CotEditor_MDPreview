@@ -2,13 +2,8 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Clear Recents" : {
+      "comment" : "verb; menu item",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Изчисти последните"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37,6 +32,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Effacer les éléments récents"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाल के साफ़ करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legutóbbiak törlése"
           }
         },
         "it" : {
@@ -78,13 +85,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отчистить недавние"
+            "value" : "Очистить недавние"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Son Kullanılanları Sil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистити недавні"
           }
         },
         "zh-Hans" : {
@@ -110,12 +123,6 @@
     "Column" : {
       "comment" : "pattern sort key option",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Колона"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -144,6 +151,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colonne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कॉलम"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oszlop"
           }
         },
         "it" : {
@@ -194,6 +213,12 @@
             "value" : "Sütun"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стовпець"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -216,12 +241,6 @@
     },
     "Delimiter:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разделител:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -250,6 +269,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Délimiteur :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सीमांकक :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Határoló:"
           }
         },
         "it" : {
@@ -300,6 +331,12 @@
             "value" : "Sınırlandırıcı:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роздільник:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -321,14 +358,8 @@
       }
     },
     "Empty pattern" : {
-      "comment" : "error message (“pattern” is a regular expression pattern)",
+      "comment" : "error message; “pattern” is a regular expression pattern",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Празен модел"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -356,7 +387,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pattern vide"
+            "value" : "Motif vide"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खाली पैटर्न"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üres minta"
           }
         },
         "it" : {
@@ -404,7 +447,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Boş dizgi"
+            "value" : "Boş örüntü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порожній шаблон"
           }
         },
         "zh-Hans" : {
@@ -430,12 +479,6 @@
     "Entire line" : {
       "comment" : "pattern sort key option",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Целият ред"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -445,7 +488,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gesamte Linie"
+            "value" : "Gesamte Zeile"
           }
         },
         "en-GB" : {
@@ -464,6 +507,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligne entière"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपूर्ण पंक्ति"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teljes sor"
           }
         },
         "it" : {
@@ -499,7 +554,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toda a linha"
+            "value" : "Toda a Linha"
           }
         },
         "ru" : {
@@ -512,6 +567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tüm satır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увесь рядок"
           }
         },
         "zh-Hans" : {
@@ -535,13 +596,8 @@
       }
     },
     "Ignore case" : {
+      "comment" : "verb; checkbox",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Игнорирай главни букви"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -563,13 +619,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignorar capitalización"
+            "value" : "Ignorar mayúsculas y minúsculas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ignorer la casse"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "केस अनदेखा करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kis- és nagybetűk azonosak"
           }
         },
         "it" : {
@@ -605,7 +673,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ignorar maiúsculas/minúsculas"
+            "value" : "Ignorar Maiúsculas/Minúsculas"
           }
         },
         "ru" : {
@@ -617,7 +685,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BÜYÜK/küçük harf duyarsız"
+            "value" : "Büyük-küçük harf fark etmez"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ігнорувати регістр"
           }
         },
         "zh-Hans" : {
@@ -641,17 +715,12 @@
       }
     },
     "In descending order" : {
+      "comment" : "checkbox",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В низходящ ред"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V sestupném pořadí"
+            "value" : "V sestupném pořadí"
           }
         },
         "de" : {
@@ -676,6 +745,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ordre descendant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अवरोही क्रम में"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csökkenő sorrendben"
           }
         },
         "it" : {
@@ -711,7 +792,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em ordem decrescente"
+            "value" : "Em Ordem Decrescente"
           }
         },
         "ru" : {
@@ -724,6 +805,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Azalan sıralamada"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У порядку спадання"
           }
         },
         "zh-Hans" : {
@@ -747,14 +834,8 @@
       }
     },
     "Invalid pattern" : {
-      "comment" : "error message (“pattern” is a regular expression pattern)",
+      "comment" : "error message; “pattern” is a regular expression pattern",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Невалиден шаблон"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -782,7 +863,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pattern invalide"
+            "value" : "Motif non valide"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमान्य पैटर्न"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Érvénytelen minta"
           }
         },
         "it" : {
@@ -830,7 +923,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz dizgi"
+            "value" : "Geçersiz örüntü"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Некоректний шаблон"
           }
         },
         "zh-Hans" : {
@@ -854,13 +953,8 @@
       }
     },
     "Keep the first line at the top" : {
+      "comment" : "verb; checkbox",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запазете първия ред отгоре"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -882,13 +976,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantén la primera línea en la parte superior"
+            "value" : "Mantener la primera línea en la parte superior"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Garder la première ligne en haut"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहली पंक्ति को सबसे ऊपर रखें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Első sor megtartása legfelül"
           }
         },
         "it" : {
@@ -924,7 +1030,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manter primeira linha no topo"
+            "value" : "Manter Primeira Linha no Topo"
           }
         },
         "ru" : {
@@ -937,6 +1043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Üstteki ilk satırı tut"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Залишати перший рядок угорі"
           }
         },
         "zh-Hans" : {
@@ -961,12 +1073,6 @@
     },
     "Pattern:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Шаблон:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -994,13 +1100,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pattern :"
+            "value" : "Motif :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पैटर्न :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minta:"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Motivo:"
+            "value" : "Pattern:"
           }
         },
         "ja" : {
@@ -1042,7 +1160,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dizgi:"
+            "value" : "Örüntü:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон:"
           }
         },
         "zh-Hans" : {
@@ -1067,12 +1191,6 @@
     },
     "Position:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Позиция:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1101,6 +1219,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Position :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्थिति :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozíció:"
           }
         },
         "it" : {
@@ -1151,6 +1281,12 @@
             "value" : "Konum:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позиція:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1172,14 +1308,8 @@
       }
     },
     "Recents" : {
-      "comment" : "menu header",
+      "comment" : "menu item header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Последни"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1210,6 +1340,18 @@
             "value" : "Récents"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाल के"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legutóbbiak"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1231,7 +1373,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recente"
+            "value" : "Recent"
           }
         },
         "pl" : {
@@ -1249,13 +1391,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Надавние"
+            "value" : "Недавние"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Son Kullanılanlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недавні"
           }
         },
         "zh-Hans" : {
@@ -1273,7 +1421,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "最近"
+            "value" : "最近項目"
           }
         }
       }
@@ -1281,12 +1429,6 @@
     "Regular expression" : {
       "comment" : "pattern sort key option",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Регулярен израз"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1317,6 +1459,18 @@
             "value" : "Expression régulière"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेगुलर एक्सप्रेशन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguláris kifejezés"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1332,7 +1486,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정규표현식"
+            "value" : "정규 표현식"
           }
         },
         "nl" : {
@@ -1350,7 +1504,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Expressão regular"
+            "value" : "Expressão Regular"
           }
         },
         "ru" : {
@@ -1363,6 +1517,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Düzenli ifade"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регулярний вираз"
           }
         },
         "zh-Hans" : {
@@ -1386,14 +1546,8 @@
       }
     },
     "Regular Expression" : {
-      "comment" : "placeholder for regular expression pattern field",
+      "comment" : "noun; placeholder",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Регулярен израз"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1424,6 +1578,18 @@
             "value" : "Expression régulière"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रेगुलर एक्सप्रेशन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguláris kifejezés"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1439,7 +1605,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정규표현식"
+            "value" : "정규 표현식"
           }
         },
         "nl" : {
@@ -1463,13 +1629,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Регулярное Выражение"
+            "value" : "Регулярное выражение"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Düzenli İfade"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регулярний вираз"
           }
         },
         "zh-Hans" : {
@@ -1493,13 +1665,8 @@
       }
     },
     "Respect language rules" : {
+      "comment" : "verb; checkbox",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Уважавайте езиковите правила"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1521,13 +1688,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Respeta las reglas del lenguaje"
+            "value" : "Respetar las reglas del idioma"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Respecter les règles de la langue"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "भाषा नियमों का पालन करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyelvi szabályok követése"
           }
         },
         "it" : {
@@ -1563,19 +1742,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Respeitar regras do idioma"
+            "value" : "Respeitar Regras do Idioma"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Соблюдайть правила языка"
+            "value" : "Соблюдать правила языка"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dil kurallarına uy"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Враховувати мовні правила"
           }
         },
         "zh-Hans" : {
@@ -1601,12 +1786,6 @@
     "Sample line to check which part of a line will be used for sorting." : {
       "comment" : "tooltip",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Примерен ред, за да проверите коя част от ред ще се използва за сравнение на сортиране."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1616,7 +1795,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probe linie zu prüfen, welchen Teil einer Linie für den Vergleich verwendet wird."
+            "value" : "Prüfe anhand einer Beispielzeile, welcher Teil der Zeile zum Sortieren verwendet wird."
           }
         },
         "en-GB" : {
@@ -1635,6 +1814,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ligne d’exemple pour vérifier quelle section sera utilisée pour la comparaison."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नमूना पंक्ति यह जाँचने के लिए कि पंक्ति का कौन-सा भाग क्रमबद्ध करने के लिए उपयोग होगा।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Példasor, amelyen ellenőrizheti, hogy a rendezés a sor melyik részét veszi alapul."
           }
         },
         "it" : {
@@ -1664,25 +1855,31 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przykładowy wiersz pozwalający sprawdzić, która część wiersza zostanie użyta do porównania w sortowaniu."
+            "value" : "Przykładowy wiersz pozwalający sprawdzić, która część wiersza zostanie użyta do porównania w sortowaniu"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linha de amostra para verificar qual parte de uma linha será usada ao ordenar a comparação."
+            "value" : "Linha de exemplo para verificar qual parte de uma linha será usada na ordenação."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пример строки для проверки того, какая часть строки будет использоваться для сравнения сортировок."
+            "value" : "Пример строки для проверки того, какая ее часть будет использоваться для сортировки."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sıralama karşılaştırması için bir satırdaki hangi kısmın kullanılacağını denetlemek için örnek satır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зразок рядка для перевірки, яка його частина використовуватиметься для сортування."
           }
         },
         "zh-Hans" : {
@@ -1707,12 +1904,6 @@
     },
     "Sample:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пример:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1741,6 +1932,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échantillon :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नमूना :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Példa:"
           }
         },
         "it" : {
@@ -1782,13 +1985,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Семпл:"
+            "value" : "Пример:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Örnek:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зразок:"
           }
         },
         "zh-Hans" : {
@@ -1812,14 +2021,8 @@
       }
     },
     "Sort" : {
-      "comment" : "button label",
+      "comment" : "verb; button",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сортиране"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1848,6 +2051,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सॉर्ट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendezés"
           }
         },
         "it" : {
@@ -1889,13 +2104,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сортировка"
+            "value" : "Сортировать"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sırala"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сортувати"
           }
         },
         "zh-Hans" : {
@@ -1920,12 +2141,6 @@
     },
     "Sort key:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ключ за сортиране:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1947,13 +2162,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ordenar clave:"
+            "value" : "Clave de ordenación:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clé de tri :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रम कुंजी :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rendezési kulcs:"
           }
         },
         "it" : {
@@ -2004,6 +2231,12 @@
             "value" : "Sıralama anahtarı:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ сортування:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2026,12 +2259,6 @@
     },
     "Sort option:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Опция за сортиране:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2053,13 +2280,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ordenar opción:"
+            "value" : "Opción de ordenación:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Options de tri :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्रम विकल्प :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beállítások:"
           }
         },
         "it" : {
@@ -2083,7 +2322,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sorteeroptie"
+            "value" : "Sorteeroptie:"
           }
         },
         "pl" : {
@@ -2110,6 +2349,12 @@
             "value" : "Sıralama seçeneği:"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметр сортування:"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2131,17 +2376,12 @@
       }
     },
     "Treat numbers as numeric values" : {
+      "comment" : "verb; checkbox",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Третирайте числата като числови стойности"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zacházet s čísly jako s číselnou hodnotou"
+            "value" : "Zacházet s čísly jako s číselnou hodnotou"
           }
         },
         "de" : {
@@ -2166,6 +2406,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Traiter les nombres comme des valeurs numériques"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संख्याओं को संख्यात्मक मानों के रूप में मानें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Számok kezelése számértékként"
           }
         },
         "it" : {
@@ -2201,7 +2453,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tratar números como valor numérico"
+            "value" : "Tratar Números como Valores Numéricos"
           }
         },
         "ru" : {
@@ -2216,16 +2468,22 @@
             "value" : "Sayıları rakamsal değer olarak kullan"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сприймати числа як числові значення"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将数组视为数值"
+            "value" : "将数字视为数值"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將陣列視為數值"
+            "value" : "將數字視為數值"
           }
         },
         "zh-HK" : {
@@ -2236,36 +2494,30 @@
         }
       }
     },
-    "Use captured group:" : {
+    "Use capture group:" : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Използвай прихваната група:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Použít zachycenou skupinu:"
+            "value" : "Použít zachytávací skupinu:"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "erfasste Gruppe benutzen:"
+            "value" : "Erfassungsgruppe verwenden:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use captured group:"
+            "value" : "Use capture group:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usar grupo capturado:"
+            "value" : "Usar grupo de captura:"
           }
         },
         "fr" : {
@@ -2274,16 +2526,28 @@
             "value" : "Utiliser le groupe de capture :"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैप्चर समूह का उपयोग करें :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zárójeles csoport használata:"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa il gruppo selezionato:"
+            "value" : "Usa il gruppo di acquisizione:"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "キャプチャされたグループを使用:"
+            "value" : "キャプチャグループを使用:"
           }
         },
         "ko" : {
@@ -2295,19 +2559,19 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gebruik vastgelegde groep:"
+            "value" : "Gebruik capturegroep:"
           }
         },
         "pl" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Użyj przechwyconą grupę:"
+            "state" : "needs_review",
+            "value" : "Użyj grupy przechwytującej:"
           }
         },
         "pt" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usar grupo capturado:"
+            "state" : "needs_review",
+            "value" : "Usar Grupo de Captura:"
           }
         },
         "ru" : {
@@ -2319,7 +2583,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yakalanan grup kullan:"
+            "value" : "Yakalama grubunu kullan:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовувати групу:"
           }
         },
         "zh-Hans" : {
@@ -2331,13 +2601,13 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用捕獲組："
+            "value" : "使用擷取群組："
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用捕捉組："
+            "value" : "使用截取群組："
           }
         }
       }

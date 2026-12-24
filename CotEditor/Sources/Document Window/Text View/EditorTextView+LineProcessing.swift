@@ -42,7 +42,7 @@ extension EditorTextView {
             let context = self.string.moveLineUp(in: ranges)
         else { return NSSound.beep() }
         
-        self.edit(with: context, actionName: String(localized: "Move Line", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Move Line", table: "MainMenu", comment: "verb; undo action name"))
         self.scrollRangeToVisible(self.selectedRange)
     }
     
@@ -55,7 +55,7 @@ extension EditorTextView {
             let context = self.string.moveLineDown(in: ranges)
         else { return NSSound.beep() }
         
-        self.edit(with: context, actionName: String(localized: "Move Line", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Move Line", table: "MainMenu", comment: "verb; undo action name"))
         self.scrollRangeToVisible(self.selectedRange)
     }
     
@@ -71,7 +71,7 @@ extension EditorTextView {
         self.isApprovedTextChange = true
         defer { self.isApprovedTextChange = false }
         
-        self.edit(with: context, actionName: String(localized: "Sort Lines", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Sort Lines", table: "MainMenu", comment: "verb; undo action name"))
     }
     
     
@@ -86,7 +86,7 @@ extension EditorTextView {
         self.isApprovedTextChange = true
         defer { self.isApprovedTextChange = false }
         
-        self.edit(with: context, actionName: String(localized: "Reverse Lines", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Reverse Lines", table: "MainMenu", comment: "verb; undo action name"))
     }
     
     
@@ -101,7 +101,7 @@ extension EditorTextView {
         self.isApprovedTextChange = true
         defer { self.isApprovedTextChange = false }
         
-        self.edit(with: context, actionName: String(localized: "Shuffle Lines", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Shuffle Lines", table: "MainMenu", comment: "verb; undo action name"))
     }
     
     
@@ -115,7 +115,7 @@ extension EditorTextView {
         
         guard let context = self.string.deleteDuplicateLine(in: ranges) else { return }
         
-        self.edit(with: context, actionName: String(localized: "Delete Duplicate Lines", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Delete Duplicate Lines", table: "MainMenu", comment: "verb; undo action name"))
     }
     
     
@@ -126,7 +126,7 @@ extension EditorTextView {
         
         guard let context = self.string.duplicateLine(in: selectedRanges, lineEnding: self.lineEnding.rawValue) else { return }
         
-        self.edit(with: context, actionName: String(localized: "Duplicate Line", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Duplicate Line", table: "MainMenu", comment: "verb; undo action name"))
     }
     
     
@@ -137,7 +137,7 @@ extension EditorTextView {
         
         guard let context = self.string.deleteLine(in: selectedRanges) else { return }
         
-        self.edit(with: context, actionName: String(localized: "Delete Line", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Delete Line", table: "MainMenu", comment: "verb; undo action name"))
     }
     
     
@@ -152,7 +152,7 @@ extension EditorTextView {
             self.string.joinLines(after: selectedRanges)
         }
         
-        self.edit(with: context, actionName: String(localized: "Join Lines", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Join Lines", table: "MainMenu", comment: "verb; undo action name"))
     }
     
     
@@ -169,16 +169,44 @@ extension EditorTextView {
         guard self.isEditable else { return NSSound.beep() }
         
         // sample the first line
-        let location = self.selectedRange.isEmpty
-            ? self.string.startIndex
-            : String.Index(utf16Offset: self.selectedRange.location, in: self.string)
-        let lineRange = self.string.lineContentsRange(at: location)
-        let sampleLine = String(self.string[lineRange])
-        let fontName = self.font?.fontName
+        let selection = self.selectedRange.isEmpty ? NSRange() : self.selectedRange
+        let string = self.string as NSString
+        let lineRange = string.lineContentsRange(at: selection.location)
+        let sampleLine = string.substring(with: lineRange)
         
         self.window?.beginSheet {
-            PatternSortView(sampleLine: sampleLine, sampleFontName: fontName) { [weak self] pattern, options in
+            PatternSortView(sampleLine: sampleLine, sampleFontName: self.font?.fontName) { [weak self] pattern, options in
                 self?.sortLines(pattern: pattern, options: options)
+            }
+            .scenePadding()
+        }
+    }
+    
+    
+    /// Shows the line numbering sheet.
+    @IBAction func insertNumbers(_ sender: Any?) {
+        
+        guard self.isEditable else { return NSSound.beep() }
+        
+        // sample the first line
+        let selection = self.rangesForUserTextChange?.first?.rangeValue ?? self.selectedRange
+        let string = self.string as NSString
+        let lineRange = string.lineRange(at: selection.location)
+        let sampleLine = string.substring(with: lineRange)
+        let sampleRange = selection.intersection(lineRange)?.shifted(by: -lineRange.location) ?? NSRange(location: lineRange.length, length: 0)
+        
+        self.window?.beginSheet {
+            LineNumberingView(rule: self.numberingRule, sampleLine: sampleLine, sampleRange: sampleRange, sampleFontName: self.font?.fontName) { [weak self] rule in
+                guard let self else { return }
+                
+                self.numberingRule = rule
+                
+                guard
+                    let editingRanges = self.rangesForUserTextChange?.map(\.rangeValue),
+                    let context = rule.number(self.string, in: editingRanges)
+                else { return }
+                
+                self.edit(with: context)
             }
             .scenePadding()
         }
@@ -203,15 +231,19 @@ extension EditorTextView {
         guard !lineRange.isEmpty else { return }
         
         let lineString = string.substring(with: lineRange)
+        let includesTrailingLineEnding = lineString.last?.isNewline == true
         let newString = pattern.sort(lineString, options: options, baseLineEnding: self.lineEnding.string)
-        let length = (newString as NSString).lineContentsRange(for: newString.range).length
+        // -> select the whole string without the trailing line ending, as the last line can be an empty line moved from another position
+        let length = includesTrailingLineEnding
+            ? (newString as NSString).lineContentsRange(for: newString.range).length
+            : newString.length
         let selectedRange = NSRange(location: lineRange.location, length: length)
         
         self.isApprovedTextChange = true
         defer { self.isApprovedTextChange = false }
         
         self.replace(with: newString, range: lineRange, selectedRange: selectedRange,
-                     actionName: String(localized: "Sort Lines", table: "MainMenu"))
+                     actionName: String(localized: "Sort Lines", table: "MainMenu", comment: "verb; undo action name"))
     }
 }
 
@@ -228,6 +260,18 @@ extension EditorTextView {
         
         guard let context = self.string.trimTrailingWhitespace(ignoringEmptyLines: ignoringEmptyLines, keepingEditingPoint: keepingEditingPoint, in: editingRanges) else { return }
         
-        self.edit(with: context, actionName: String(localized: "Trim Trailing Whitespace", table: "MainMenu"))
+        self.edit(with: context, actionName: String(localized: "Trim Trailing Whitespace", table: "MainMenu", comment: "verb; undo action name"))
+    }
+    
+    
+    /// Adds a line ending to the end of the text unless the text is empty or already ends with one.
+    final func insertFinalLineEnding() {
+        
+        guard let lastCharacter = self.string.last, !lastCharacter.isNewline else { return }
+        
+        // -> Keep the insertion points at the end of the text on the last line.
+        let selectedRanges = (self.rangesForUserTextChange ?? self.selectedRanges).map(\.rangeValue)
+        
+        self.replace(with: [self.lineEnding.string], ranges: [NSRange(location: self.string.length, length: 0)], selectedRanges: selectedRanges)
     }
 }

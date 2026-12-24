@@ -55,12 +55,12 @@ struct SyntaxListCustomizationView: View {
                     .listRowSeparator(.hidden)
             }
             .scrollContentBackground(.hidden)
-            .background(.fill.quaternary, in: .rect(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator))
+            .clipShape(.rect(cornerRadius: 7))
+            .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
             .frame(minHeight: 100, idealHeight: 250)
             
             HStack {
-                Button(.init("Select All", table: "SyntaxListCustomization")) {
+                Button(.init("Select All", table: "SyntaxListCustomization", comment: "verb; button")) {
                     self.hiddenItems.removeAll()
                 }
                 .disabled(self.hiddenItems.isEmpty)

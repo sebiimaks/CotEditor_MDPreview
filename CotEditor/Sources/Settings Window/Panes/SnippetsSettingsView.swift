@@ -25,6 +25,7 @@
 
 import SwiftUI
 import Defaults
+import Shortcut
 
 struct SnippetsSettingsView: View {
     
@@ -39,14 +40,14 @@ struct SnippetsSettingsView: View {
                     CommandSnippetsView()
                         .padding(self.insets)
                 } label: {
-                    Text("Command", tableName: "SnippetsSettings", comment: "tab label")
+                    Text("Command", tableName: "SnippetsSettings", comment: "tab")
                 }
                 
                 Tab {
                     FileDropView()
                         .padding(self.insets)
                 } label: {
-                    Text("File Drop", tableName: "SnippetsSettings", comment: "tab label")
+                    Text("File Drop", tableName: "SnippetsSettings", comment: "tab")
                 }
             }
             .tabViewStyle(.tabBarOnly)
@@ -57,6 +58,7 @@ struct SnippetsSettingsView: View {
                 HelpLink(anchor: "settings_snippets")
             }
         }
+        .frame(width: SettingsPane.width)
     }
 }
 
@@ -72,14 +74,14 @@ private struct CommandSnippetsView: View {
     @State private var selection: Set<Item.ID> = []
     @State private var syntaxes: [String] = []
     
-    @State private var error: any Error?
+    @State private var error: Shortcut.CustomizationError?
     @State private var format: String?
     
     
     var body: some View {
         
         VStack(alignment: .leading) {
-            Text("Text to be inserted by a command in the menu or by keyboard shortcut:", tableName: "SnippetsSettings")
+            Text("Text to insert with a menu command or keyboard shortcut:", tableName: "SnippetsSettings")
             
             Table(of: Binding<Item>.self, selection: $selection) {
                 TableColumn(.init("Syntax", table: "SnippetsSettings", comment: "table column header")) { $item in
@@ -91,8 +93,10 @@ private struct CommandSnippetsView: View {
                     TextField(text: $item.name, label: EmptyView.init)
                 }
                 
-                TableColumn(.init("Key", table: "SnippetsSettings", comment: "table column header")) { $item in
-                    ShortcutField(value: $item.shortcut, error: $error)
+                TableColumn(.init("Key", table: "SnippetsSettings", comment: "table column header; keyboard shortcut")) { $item in
+                    ShortcutField(value: $item.shortcut, error: $error) { shortcut throws(Shortcut.CustomizationError) in
+                        try KeyBindingManager.shared.checkCustomizationAvailability(for: shortcut)
+                    }
                 }
                 .width(80)
                 
@@ -110,6 +114,13 @@ private struct CommandSnippetsView: View {
                     
                     withAnimation {
                         self.items.move(fromOffsets: IndexSet(indexes), toOffset: index)
+                    }
+                }
+            }
+            .contextMenu(forSelectionType: Item.ID.self) { ids in
+                if !ids.isEmpty {
+                    MoveButtons(items: self.items, ids: ids) { down in
+                        self.items.move(ids: ids, down: down)
                     }
                 }
             }
@@ -138,6 +149,7 @@ private struct CommandSnippetsView: View {
                     Text(error.localizedDescription)
                         .foregroundStyle(.red)
                         .controlSize(.small)
+                        .accessibilityLabel(Text(error.accessibilityDescription))
                 }
             }
             .padding(.bottom)
@@ -175,7 +187,7 @@ private struct FileDropView: View {
     var body: some View {
         
         VStack(alignment: .leading) {
-            Text("Text to be inserted by dropping files to the editor:", tableName: "SnippetsSettings")
+            Text("Text to insert when files are dropped onto the editor:", tableName: "SnippetsSettings")
             
             Table(of: Binding<Item>.self, selection: $selection) {
                 TableColumn(.init("Syntax", table: "SnippetsSettings", comment: "table column header")) { $item in
@@ -186,7 +198,7 @@ private struct FileDropView: View {
                 
                 TableColumn(.init("Extensions", table: "SnippetsSettings", comment: "table column header")) { $item in
                     TextField(value: $item.extensions, format: .csv(omittingEmptyItems: true), prompt: Text("All", tableName: "SnippetsSettings"), label: EmptyView.init)
-                        .help(.init("File extensions of dropped file (comma-separated).", table: "SnippetsSettings", comment: "tooltip"))
+                        .help(.init("File extensions of dropped files (comma-separated).", table: "SnippetsSettings", comment: "tooltip"))
                 }
                 
                 TableColumn(.init("Description", table: "SnippetsSettings", comment: "table column header")) { $item in
@@ -202,6 +214,13 @@ private struct FileDropView: View {
                     
                     withAnimation {
                         self.items.move(fromOffsets: IndexSet(indexes), toOffset: index)
+                    }
+                }
+            }
+            .contextMenu(forSelectionType: Item.ID.self) { ids in
+                if !ids.isEmpty {
+                    MoveButtons(items: self.items, ids: ids) { down in
+                        self.items.move(ids: ids, down: down)
                     }
                 }
             }
@@ -338,15 +357,15 @@ private struct InsertionFormatView<Variable: TokenRepresentable, MenuContent: Vi
                     .accessibilityLabeledPair(role: .label, id: "insertionFormat", in: self.accessibility)
                 Spacer()
                 
-                Menu(.init("Insert Variable", table: "SnippetsSettings", comment: "button label")) {
+                Menu(.init("Insert Variable", table: "SnippetsSettings", comment: "verb; button")) {
                     self.menuContent
                 }
             }
             
-            TokenTextEditor<Variable>(text: $text)
+            TokenTextEditor<Variable>(.init("Insertion format:", table: "SnippetsSettings"), text: $text)
                 .accessibilityLabeledPair(role: .content, id: "insertionFormat", in: self.accessibility)
-                .clipShape(.rect(cornerRadius: 6, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator))
+                .clipShape(.rect(cornerRadius: 7))
+                .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
                 .frame(height: 100)
                 .overlay {
                     if let prompt {
@@ -383,7 +402,7 @@ private struct InsertionMenuContent<Item: TokenRepresentable>: View {
                 NSApp.sendAction(#selector(NSTextView.insertVariable), to: nil, from: menuItem)
             } label: {
                 Text(item.rawValue)
-                Text(item.localizedDescription)
+                Text(item.descriptionResource)
             }
         }
     }

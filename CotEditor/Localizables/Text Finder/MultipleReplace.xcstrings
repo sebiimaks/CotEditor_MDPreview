@@ -2,14 +2,8 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Delete Rules" : {
-      "comment" : "action name",
+      "comment" : "verb; undo action name",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Изтриване на правила"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31,7 +25,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eliminar reglas"
+            "value" : "eliminar reglas"
           }
         },
         "fr" : {
@@ -40,10 +34,22 @@
             "value" : "Supprimer les règles"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नियम डिलीट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szabályok törlése"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elimina Regole"
+            "value" : "Elimina regole"
           }
         },
         "ja" : {
@@ -61,7 +67,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwijder linialen"
+            "value" : "Verwijder regels"
           }
         },
         "pl" : {
@@ -79,13 +85,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалить правило"
+            "value" : "удаление правил"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuralı Sil"
+            "value" : "Kuralları Sil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити правила"
           }
         },
         "zh-Hans" : {
@@ -109,14 +121,8 @@
       }
     },
     "Edit Rule" : {
-      "comment" : "action name",
+      "comment" : "verb; undo action name",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Редактиране на правило"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -138,7 +144,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Editar regla"
+            "value" : "editar regla"
           }
         },
         "fr" : {
@@ -147,10 +153,22 @@
             "value" : "Modifier la règle"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नियम संपादित करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szabály szerkesztése"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modifica Regola"
+            "value" : "Modifica regola"
           }
         },
         "ja" : {
@@ -168,7 +186,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewerk liniaal"
+            "value" : "Wijzig regel"
           }
         },
         "pl" : {
@@ -186,13 +204,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Изменить правило"
+            "value" : "изменение правила"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kuralı Düzenle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінити правило"
           }
         },
         "zh-Hans" : {
@@ -219,16 +243,10 @@
       "comment" : "CotEditor Replace Definition is a proper file type name. Refer to InfoPlist.xcstrings.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Изберете файлове на CotEditor Replace Definition или TSV (стойности, разделени с табулация)."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyberte soubor definice nahrazení CotEditoru nebo TSV (hodnoty oddělené tabulátory)."
+            "value" : "Vyberte soubory typu Definice nahrazení CotEditoru nebo TSV (hodnoty oddělené tabulátory)."
           }
         },
         "de" : {
@@ -257,20 +275,32 @@
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choisissez des fichiers de la liste de remplacements CotEditor ou des fichiers TSV (valeurs séparées par des tabulations)."
+            "state" : "translated",
+            "value" : "Choisissez des fichiers « Liste de remplacements CotEditor » ou des fichiers TSV (valeurs séparées par des tabulations)."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor रिप्लेस परिभाषा या TSV (टैब-पृथक मान) फ़ाइलें चुनें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válasszon CotEditor-cseredefiníciót vagy TSV-fájlt (tabulátorral elválasztott értékek)."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegliere una definizione di sostituzione di CotEditor oppure un file TSV (valori separati da tabulatore)."
+            "value" : "Scegli file di definizione sostituzioni di CotEditor o file TSV (valori separati da tabulazioni)."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CotEditor置換定義かTSV（タブ区切り値）ファイルを選択してください。"
+            "value" : "CotEditor置換定義またはTSV（タブ区切り値）ファイルを選択してください。"
           }
         },
         "ko" : {
@@ -306,7 +336,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dosyalardan CotEditor Değişiklik Tanımları veya Tab ile Ayrılmış Değerler seçin."
+            "value" : "CotEditor Değiştirme Tanımı veya TSV (sekmeyle ayrılmış değerler) dosyalarını seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оберіть файл замін CotEditor або TSV (файл значень, розділених символом табуляції)"
           }
         },
         "zh-Hans" : {
@@ -330,14 +366,8 @@
       }
     },
     "Insert Rule" : {
-      "comment" : "action name",
+      "comment" : "verb; undo action name",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вмъкване на правило"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -359,7 +389,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insertar regla"
+            "value" : "insertar regla"
           }
         },
         "fr" : {
@@ -368,10 +398,22 @@
             "value" : "Nouvelle règle"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नियम सम्मिलित करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szabály beszúrása"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci Regola"
+            "value" : "Inserisci regola"
           }
         },
         "ja" : {
@@ -389,7 +431,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voeg liniaal in"
+            "value" : "Voeg regel in"
           }
         },
         "pl" : {
@@ -407,13 +449,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вставить правило"
+            "value" : "вставку правила"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kural Ekle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставити правило"
           }
         },
         "zh-Hans" : {
@@ -437,14 +485,8 @@
       }
     },
     "Move Rules" : {
-      "comment" : "action name",
+      "comment" : "verb; undo action name",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Правила за преместване"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -466,7 +508,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mover reglas"
+            "value" : "mover reglas"
           }
         },
         "fr" : {
@@ -475,10 +517,22 @@
             "value" : "Déplacer les règles"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नियम ले जाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szabályok áthelyezése"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sposta Regole"
+            "value" : "Sposta regole"
           }
         },
         "ja" : {
@@ -496,13 +550,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verplaats liniaal"
+            "value" : "Verplaats regels"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przesuń regułę"
+            "value" : "Przesuń reguły"
           }
         },
         "pt" : {
@@ -514,13 +568,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Переместить правило"
+            "value" : "перемещение правил"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kuralı Taşı"
+            "value" : "Kuralları Taşı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемістити правила"
           }
         },
         "zh-Hans" : {
@@ -546,12 +606,6 @@
     "Multiple Replace" : {
       "comment" : "window title",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Множествена замяна"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -580,6 +634,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remplacements multiples"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मल्टीपल रिप्लेस"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Többszörös csere"
           }
         },
         "it" : {
@@ -630,6 +696,12 @@
             "value" : "Çoklu Değiştir"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Множинна заміна"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -651,13 +723,8 @@
       }
     },
     "Reload All Definitions" : {
+      "comment" : "verb; menu item",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Презареди всички дефиниции"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -668,12 +735,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alle Definitionen neu laden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Reload All Definitions"
           }
         },
         "en-GB" : {
@@ -692,6 +753,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recharger toutes les définitions"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी परिभाषाएँ फिर से लोड करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Összes definíció újratöltése"
           }
         },
         "it" : {
@@ -742,6 +815,12 @@
             "value" : "Tüm Tanımları Yeniden Yükle"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезавантажити всі визначення"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -751,120 +830,13 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "過載全部定義"
+            "value" : "重新載入全部定義"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新載入全部定義"
-          }
-        }
-      }
-    },
-    "Sidebar" : {
-      "comment" : "accessibility label",
-      "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Странична лента"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Boční panel"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seitenleiste"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sidebar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Barra lateral"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Barre latérale"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Barra laterale"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サイドバー"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사이드바"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navigatiekolom"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pasek boczny"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Barra Lateral"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Боковая панель"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kenar çubuğu"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "边栏"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "側邊欄"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "側邊欄"
           }
         }
       }

@@ -111,12 +111,12 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
     ///   - documentSpecifier: The script object specifier of the target document.
     func dispatch(event eventType: ScriptingEventType, document documentSpecifier: NSScriptObjectSpecifier) async {
         
-        guard let scripts = self.scriptHandlersTable[eventType], !scripts.isEmpty else { return }
-        
         // wait for the ongoing script scan before reading scriptHandlersTable
         while self.isUpdatingMenu, let menuUpdateTask = self.menuUpdateTask {
             try? await menuUpdateTask.value
         }
+        
+        guard let scripts = self.scriptHandlersTable[eventType], !scripts.isEmpty else { return }
         
         let event = NSAppleEventDescriptor(eventClass: AEEventClass(code: "cEd1"),
                                            eventID: eventType.eventID,
@@ -141,10 +141,14 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
         
         guard let script = sender.representedObject as? any Script else { return assertionFailure() }
         
+        let modifierFlags = sender.isInvokedByShortcut
+            ? []
+            : NSEvent.modifierFlags.intersection([.shift, .control, .option, .command])
+        
         Task {
             do {
                 // change behavior if modifier key is pressed
-                switch NSEvent.modifierFlags {
+                switch modifierFlags {
                     case [.option]:  // open
                         guard NSWorkspace.shared.open(script.url) else {
                             throw ScriptFileError(.open, url: script.url)
@@ -177,7 +181,7 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
         
         guard let directoryURL = self.scriptsDirectoryURL else { return }
         
-        NSWorkspace.shared.activateFileViewerSelecting([directoryURL])
+        NSWorkspace.shared.selectFile(nil, inFileViewerRootedAtPath: directoryURL.path(percentEncoded: false))
     }
     
     
@@ -193,7 +197,7 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
         self.isUpdatingMenu = !waitsForActivation
         
         self.menuUpdateTask?.cancel()
-        self.menuUpdateTask = Task {
+        self.menuUpdateTask = Task.immediate(priority: .medium) {
             if waitsForActivation {
                 for await _ in NotificationCenter.default.notifications(named: NSApplication.didBecomeActiveNotification) {
                     break
@@ -218,13 +222,13 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
     /// Builds the Script menu and scan script handlers.
     ///
     /// - Throws: `CancellationError`.
-    private func updateMenu() async throws {
+    private func updateMenu() async throws(CancellationError) {
         
         guard let directoryURL = self.scriptsDirectoryURL else { return }
         
         let scriptMenuItems = try await Self.scriptMenuItems(at: directoryURL)
         
-        try Task.checkCancellation()
+        guard !Task.isCancelled else { throw CancellationError() }
         
         self.scriptHandlersTable.removeAll()
         
@@ -236,7 +240,7 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
         
         let menuItems = scriptMenuItems.map { $0.menuItem(action: #selector(launchScript), target: self) }
         
-        let openMenuItem = NSMenuItem(title: String(localized: "Open Scripts Folder", table: "MainMenu"),
+        let openMenuItem = NSMenuItem(title: String(localized: "Open Scripts Folder", table: "MainMenu", comment: "verb; menu item"),
                                       systemImage: "folder",
                                       action: #selector(openScriptFolder), keyEquivalent: "")
         openMenuItem.target = self
@@ -291,9 +295,9 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
     ///   - directoryURL: The directory where to find files recursively.
     /// - Returns: An array of `ScriptMenuItem` that represents scripts.
     /// - Throws: `CancellationError`.
-    @concurrent private static func scriptMenuItems(at directoryURL: URL) async throws -> [ScriptMenuItem] {
+    @concurrent private static func scriptMenuItems(at directoryURL: URL) async throws(CancellationError) -> [ScriptMenuItem] {
         
-        try Task.checkCancellation()
+        guard !Task.isCancelled else { throw CancellationError() }
         
         guard let directoryContents = try? FileManager.default
             .contentsOfDirectory(at: directoryURL,
@@ -308,10 +312,10 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
         var items: [ScriptMenuItem] = []
         
         for url in urls {
-            try Task.checkCancellation()
+            guard !Task.isCancelled else { throw CancellationError() }
             
             let name = url.deletingPathExtension().lastPathComponent
-                .replacing(/^\d+\)/.asciiOnlyDigits(), with: "", maxReplacements: 1)  // remove ordering prefix
+                .replacing(/^[0-9]+\)/, with: "", maxReplacements: 1)  // remove ordering prefix
             
             let item: ScriptMenuItem? = if name == "-" {
                 .separator
@@ -355,6 +359,20 @@ extension NSAppleEventDescriptor: @retroactive @unchecked Sendable { }
 
 
 private extension NSMenuItem {
+    
+    /// Whether the receiver is performed with its keyboard shortcut.
+    @MainActor var isInvokedByShortcut: Bool {
+        
+        guard
+            !self.keyEquivalent.isEmpty,
+            let event = NSApp.currentEvent,
+            event.type == .keyDown
+        else { return false }
+        
+        // -> The Return, Enter, and Space keys choose the item in the open menu.
+        return !["\r", "\u{3}", " "].contains(event.charactersIgnoringModifiers)
+    }
+    
     
     /// Removes all keyboard shortcuts recursively.
     func removeAllShortcuts() {

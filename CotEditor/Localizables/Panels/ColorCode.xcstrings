@@ -2,14 +2,8 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Color Code" : {
-      "comment" : "placeholder",
+      "comment" : "noun; placeholder",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цветен код"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -31,13 +25,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "código de color"
+            "value" : "Código de color"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Code couleur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कलर कोड"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Színkód"
           }
         },
         "it" : {
@@ -73,19 +79,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "código de Cor"
+            "value" : "Código de cor"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Цвет кода"
+            "value" : "Код цвета"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renk Kodu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код кольору"
           }
         },
         "zh-Hans" : {
@@ -111,12 +123,6 @@
     "ColorCodeType.cssHSL.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS HSL"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -148,6 +154,18 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HSL"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HSL"
+          }
+        },
+        "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CSS HSL"
@@ -201,6 +219,12 @@
             "value" : "CSS HSL"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HSL"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -224,70 +248,76 @@
     "ColorCodeType.cssHSLa.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS HSLa"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HSLA"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HSLA"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "pl" : {
@@ -299,37 +329,43 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "HSLa CSS"
+            "value" : "HSLA CSS"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HSLA"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HSLa"
+            "value" : "CSS HSLA"
           }
         }
       }
@@ -337,12 +373,6 @@
     "ColorCodeType.cssHWB.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS HWB"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -374,6 +404,18 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HWB"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HWB"
+          }
+        },
+        "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CSS HWB"
@@ -422,6 +464,12 @@
           }
         },
         "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HWB"
+          }
+        },
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CSS HWB"
@@ -450,16 +498,10 @@
     "ColorCodeType.cssHWBWithAlpha.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS HWB с алфа"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HWB s alfa kanálem"
+            "value" : "CSS HWB s alfa kanálem"
           }
         },
         "de" : {
@@ -489,13 +531,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HWB avec Alpha"
+            "value" : "CSS HWB avec alpha"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अल्फ़ा के साथ CSS HWB"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HWB alfával"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HWB"
+            "value" : "CSS HWB con alpha"
           }
         },
         "ja" : {
@@ -531,13 +585,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS HWB с альфоканалом"
+            "value" : "CSS HWB с альфа-каналом"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CSS Alfa ile HWB"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS HWB з альфа-каналом"
           }
         },
         "zh-Hans" : {
@@ -555,7 +615,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS帶有Alpha的HWB"
+            "value" : "帶有Alpha的CSS HWB"
           }
         }
       }
@@ -563,12 +623,6 @@
     "ColorCodeType.cssKeyword.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS ключова дума"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -596,7 +650,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS Palabra clave"
+            "value" : "Palabra clave CSS"
           }
         },
         "fr" : {
@@ -605,10 +659,22 @@
             "value" : "Nom CSS"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS कीवर्ड"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS-kulcsszó"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS Parola chiave"
+            "value" : "Parola chiave CSS"
           }
         },
         "ja" : {
@@ -644,13 +710,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS ключи"
+            "value" : "Ключевое слово CSS"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CSS Anahtar Sözcük"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключове слово CSS"
           }
         },
         "zh-Hans" : {
@@ -676,12 +748,6 @@
     "ColorCodeType.cssRGB.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS RGB"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -713,6 +779,18 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS RGB"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS RGB"
+          }
+        },
+        "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "CSS RGB"
@@ -766,6 +844,12 @@
             "value" : "CSS RGB"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS RGB"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -789,70 +873,76 @@
     "ColorCodeType.cssRGBa.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CSS RGBa"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS RGBA"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS RGBA"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "pl" : {
@@ -864,37 +954,43 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RGBa CSS"
+            "value" : "RGBA CSS"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS RGBA"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CSS RGBa"
+            "value" : "CSS RGBA"
           }
         }
       }
@@ -902,12 +998,6 @@
     "ColorCodeType.hex.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Шестнадесетичен"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -944,6 +1034,18 @@
             "value" : "Hexa"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हेक्साडेसिमल"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hexadecimális"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -977,19 +1079,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexa"
+            "value" : "Hexadecimal"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexadecimal"
+            "value" : "Шестнадцатеричный"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Onaltılık"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шістнадцятковий"
           }
         },
         "zh-Hans" : {
@@ -1015,16 +1123,10 @@
     "ColorCodeType.hexWithAlpha.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Шестнадесетичен с алфа"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexadecimální s alfa kanálem"
+            "value" : "Hexadecimální s alfa kanálem"
           }
         },
         "de" : {
@@ -1054,7 +1156,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexa avec Alpha"
+            "value" : "Hexa avec alpha"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अल्फ़ा के साथ हेक्साडेसिमल"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hexadecimális alfával"
           }
         },
         "it" : {
@@ -1090,19 +1204,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexa com Alfa"
+            "value" : "Hexadecimal com Alfa"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexadecimal с альфоканалом"
+            "value" : "Шестнадцатеричный с альфа-каналом"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alfa ile Onaltılık"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шістнадцятковий з альфа-каналом"
           }
         },
         "zh-Hans" : {
@@ -1128,12 +1248,6 @@
     "ColorCodeType.shortHex.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Шестнадесетичен (кратък)"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1167,13 +1281,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexa (Court)"
+            "value" : "Hexa (court)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हेक्साडेसिमल (लघु)"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hexadecimális (rövid)"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esadecimale (Breve)"
+            "value" : "Esadecimale (breve)"
           }
         },
         "ja" : {
@@ -1191,7 +1317,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexadecimaal (Kort)"
+            "value" : "Hexadecimaal (kort)"
           }
         },
         "pl" : {
@@ -1203,19 +1329,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexa (Curto)"
+            "value" : "Hexadecimal (Curto)"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexadecimal (сокращенное)"
+            "value" : "Шестнадцатеричный (краткий)"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Onaltılık (Kısa)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шістнадцятковий (скорочений)"
           }
         },
         "zh-Hans" : {
@@ -1241,16 +1373,10 @@
     "ColorCodeType.shortHexWithAlpha.label" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Шестнадесетичен с алфа (кратък)"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexadecimální s alfa kanálem (krátký)"
+            "value" : "Hexadecimální s alfa kanálem (krátký)"
           }
         },
         "de" : {
@@ -1280,13 +1406,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexa avec Alpha (Court)"
+            "value" : "Hexa avec alpha (court)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अल्फ़ा के साथ हेक्साडेसिमल (लघु)"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hexadecimális alfával (rövid)"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esadecimale con alpha (Breve)"
+            "value" : "Esadecimale con alpha (breve)"
           }
         },
         "ja" : {
@@ -1304,7 +1442,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexadecimaal met alpha (Kort)"
+            "value" : "Hexadecimaal met alpha (kort)"
           }
         },
         "pl" : {
@@ -1316,19 +1454,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexa com Alfa (Curto)"
+            "value" : "Hexadecimal com Alfa (Curto)"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hexadecimal с альфоканалом (сокращенное)"
+            "value" : "Шестнадцатеричный с альфа-каналом (краткий)"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alfa ile Onaltılık (Kısa)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шістнадцятковий з альфа-каналом (скорочений)"
           }
         },
         "zh-Hans" : {
@@ -1351,122 +1495,9 @@
         }
       }
     },
-    "Insert" : {
-      "comment" : "button label",
-      "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поставете"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vložit"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hinzufügen"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Insert"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserción"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Insérer"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserisci"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "挿入"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "삽입"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invoegen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wstaw"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserir"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вставить"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ekle"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插入"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插入"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "插入"
-          }
-        }
-      }
-    },
     "Stylesheet Keywords" : {
       "comment" : "color list name",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ключови думи в таблицата със стилове"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1495,6 +1526,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mots-clés CSS"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "स्टाइलशीट कीवर्ड"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSS-kulcsszavak"
           }
         },
         "it" : {
@@ -1543,6 +1586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stil Sayfası Anahtar Sözcükleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключові слова таблиць стилів"
           }
         },
         "zh-Hans" : {

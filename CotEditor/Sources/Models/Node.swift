@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2023 1024jp
+//  © 2023-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -23,7 +23,9 @@
 //  limitations under the License.
 //
 
-struct Node<Value> {
+import struct Foundation.UUID
+
+struct Node<Value>: Identifiable {
     
     enum Item {
         
@@ -31,6 +33,7 @@ struct Node<Value> {
         case children([Node])
     }
     
+    let id = UUID()
     var name: String
     var item: Item
 }
@@ -73,5 +76,17 @@ extension Node {
             case .children(let nodes):
                 nodes.flatMap(\.flatValues)
         }
+    }
+    
+    
+    /// Finds the node with the given identifier in the node and its descendants.
+    ///
+    /// - Parameter id: The identifier of the node to find.
+    /// - Returns: The found node, or `nil` if not found.
+    func node(with id: ID) -> Node? {
+        
+        if self.id == id { return self }
+        
+        return self.children?.lazy.compactMap { $0.node(with: id) }.first
     }
 }

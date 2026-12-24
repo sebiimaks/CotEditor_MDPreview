@@ -61,7 +61,7 @@ struct IssueReport {
     private var description: String {
         
         String(localized: "IssueReport.description",
-               defaultValue: "Fill in the following template, then post it on \(Self.issueLink) or send it to \(Self.mail). Note that the content of your email may be shared on the Issue page. Please write your message in either English or Japanese.",
+               defaultValue: "Fill in the following template, then post it on \(Self.issueLink) or send it to \(Self.mail). Note that the content of your email may be shared on the Issues page. Write your message in either English or Japanese.",
                comment: "%1$@ is a link to a web page and %2$@ is an e-mail")
     }
     
@@ -69,7 +69,7 @@ struct IssueReport {
     private var environment: String {
         
         """
-        - CotEditor: \(Bundle.main.shortVersion) (\(Bundle.main.bundleVersion))
+        - CotEditor: \(Bundle.main.shortVersion!) (\(Bundle.main.bundleVersion!))
         - System: macOS \(ProcessInfo.processInfo.operatingSystemVersionString)
         - Language: \(self.appLanguage, default: "–")
         """
@@ -125,17 +125,17 @@ private extension IssueReport {
             
             switch self {
                 case .environment:
-                    LocalizedStringResource("IssueReport.Heading.environment",
-                                            defaultValue: "Environment")
+                        .init("IssueReport.Heading.environment",
+                              defaultValue: "Environment")
                 case .shortDescription:
-                    LocalizedStringResource("IssueReport.Heading.shortDescription",
-                                            defaultValue: "Short Description")
+                        .init("IssueReport.Heading.shortDescription",
+                              defaultValue: "Short Description")
                 case .stepsToReproduce:
-                    LocalizedStringResource("IssueReport.Heading.stepsToReproduce",
-                                            defaultValue: "Steps to Reproduce the Issue")
+                        .init("IssueReport.Heading.stepsToReproduce",
+                              defaultValue: "Steps to Reproduce the Issue")
                 case .expectedResult:
-                    LocalizedStringResource("IssueReport.Heading.expectedResult",
-                                            defaultValue: "Expected Result")
+                        .init("IssueReport.Heading.expectedResult",
+                              defaultValue: "Expected Result")
             }
         }
     }

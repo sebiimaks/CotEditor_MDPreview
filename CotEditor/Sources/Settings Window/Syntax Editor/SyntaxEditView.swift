@@ -62,23 +62,30 @@ struct SyntaxEditView: View {
     }
     
     
+    private enum Focus {
+        
+        case nameField
+        case sidebar
+    }
+    
+    
     @Environment(\.dismiss) private var dismiss
     
     private var isBundled: Bool = false
     private var customizableFeatures: ParserFeatures = .all
     private var saveAction: SaveAction
-    private var validationAction: NameValidationAction
+    private var nameValidationAction: NameValidationAction
     
     @State private var syntax: SyntaxObject
     @State private var name: String
-    @State private var message: String?
+    @State private var nameError: any Error?
     
     @State private var pane: Pane = .fileMapping
     @State private var errors: [Syntax.Error] = []
     @State private var validationTask: Task<Void, any Error>?
     @State private var error: any Error?
     
-    @FocusState private var isNameFieldFocused: Bool
+    @FocusState private var focus: Focus?
     
     
     init(syntax: Syntax? = nil, name: String? = nil, isBundled: Bool = false, customizableFeatures: ParserFeatures = .all, saveAction: @escaping SaveAction, validationAction: @escaping NameValidationAction = { _ in }) {
@@ -89,7 +96,7 @@ struct SyntaxEditView: View {
         self.isBundled = isBundled
         self.customizableFeatures = customizableFeatures
         self.saveAction = saveAction
-        self.validationAction = validationAction
+        self.nameValidationAction = validationAction
     }
     
     
@@ -128,7 +135,11 @@ struct SyntaxEditView: View {
                         }
                     }
                 }
-            }.environment(\.sidebarRowSize, .medium)
+            }
+            .focused($focus, equals: .sidebar)
+            .simultaneousGesture(TapGesture().onEnded { self.focus = .sidebar })  // workaround (2026-08, macOS 27)
+            .environment(\.sidebarRowSize, .medium)
+            .navigationSplitViewColumnWidth(min: 80, ideal: 180)
             
         } detail: {
             VStack(spacing: 0) {
@@ -140,16 +151,17 @@ struct SyntaxEditView: View {
                                         comment: "tooltip for name field for bundled syntax"))
                     } else {
                         TextField(.init("Syntax name", table: "SyntaxEditor"), text: $name)
-                            .focused($isNameFieldFocused)
+                            .focused($focus, equals: .nameField)
                             .fontWeight(.medium)
                             .frame(minWidth: 80, maxWidth: 160)
+                            .accessibilityLabel(.init("Syntax name", table: "SyntaxEditor"))
                             .onChange(of: self.name) { _, newValue in
                                 self.validate(name: newValue)
                             }
                     }
                     
-                    if let message {
-                        Label(message, systemImage: "arrow.backward")
+                    if let nameError {
+                        Label(nameError.localizedDescription, systemImage: "arrow.backward")
                             .symbolVariant(.circle.fill)
                             .foregroundStyle(.secondary)
                             .controlSize(.small)
@@ -187,7 +199,7 @@ struct SyntaxEditView: View {
                 self.validationTask?.cancel()
                 self.validationTask = Task { [isInitial] in
                     if !isInitial {
-                        try await Task.sleep(for: .seconds(0.3))  // debounce
+                        try await Task.sleep(for: .seconds(0.3), tolerance: .seconds(0.1))  // debounce
                         try Task.checkCancellation()
                     }
                     self.errors = value.validate()
@@ -277,12 +289,14 @@ struct SyntaxEditView: View {
     private func submit() {
         
         // end editing
-        self.isNameFieldFocused = false
+        if self.focus == .nameField {
+            self.focus = nil
+        }
         
         // syntax name validation
         self.name = self.name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard self.validate(name: self.name) else {
-            self.isNameFieldFocused = true
+            self.focus = .nameField
             NSSound.beep()
             return
         }
@@ -317,13 +331,13 @@ struct SyntaxEditView: View {
         if self.isBundled { return true }  // cannot edit syntax name
         
         do {
-            try self.validationAction(name)
+            try self.nameValidationAction(name)
         } catch {
-            self.message = error.localizedDescription
+            self.nameError = error
             return false
         }
         
-        self.message = nil
+        self.nameError = nil
         return true
     }
 }
@@ -332,7 +346,7 @@ struct SyntaxEditView: View {
 extension SyntaxEditView.Pane {
     
     /// The localized label.
-    var label: String {
+    var label: LocalizedStringResource {
         
         switch self {
             case .keywords:
@@ -357,37 +371,37 @@ extension SyntaxEditView.Pane {
                 SyntaxType.comments.label
                 
             case .fileMapping:
-                String(localized: "File Mapping",
-                       table: "SyntaxEditor",
-                       comment: "menu item in sidebar")
+                .init("File Mapping",
+                      table: "SyntaxEditor",
+                      comment: "menu item in sidebar")
             case .delimiters:
-                String(localized: "Delimiters",
-                       table: "SyntaxEditor",
-                       comment: "syntax definition type")
+                .init("Delimiters",
+                      table: "SyntaxEditor",
+                      comment: "syntax definition type")
             case .outline:
-                String(localized: "Syntax.key.outlines.label",
-                       defaultValue: "Outline",
-                       table: "SyntaxEditor",
-                       comment: "syntax definition type")
+                .init("Syntax.key.outlines.label",
+                      defaultValue: "Outline",
+                      table: "SyntaxEditor",
+                      comment: "syntax definition type")
             case .completion:
-                String(localized: "Syntax.key.completions.label",
-                       defaultValue: "Completion",
-                       table: "SyntaxEditor",
-                       comment: "syntax definition type")
+                .init("Syntax.key.completions.label",
+                      defaultValue: "Completion",
+                      table: "SyntaxEditor",
+                      comment: "syntax definition type; noun, word completion")
                 
             case .syntaxInfo:
-                String(localized: "Information",
-                       table: "SyntaxEditor",
-                       comment: "menu item in sidebar")
+                .init("Information",
+                      table: "SyntaxEditor",
+                      comment: "menu item in sidebar")
             case .validation:
-                String(localized: "Validation",
-                       table: "SyntaxEditor",
-                       comment: "menu item in sidebar")
+                .init("Validation",
+                      table: "SyntaxEditor",
+                      comment: "menu item in sidebar")
                 
             case .builtIn:
-                String(localized: "Built-in",
-                       table: "SyntaxEditor",
-                       comment: "menu item in sidebar")
+                .init("Built-in",
+                      table: "SyntaxEditor",
+                      comment: "menu item in sidebar")
         }
     }
 }

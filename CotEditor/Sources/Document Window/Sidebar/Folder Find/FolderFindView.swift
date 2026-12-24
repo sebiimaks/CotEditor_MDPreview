@@ -40,8 +40,19 @@ struct FolderFindView: View {
         
         List(selection: $selection) {
             if case .finished(let summary) = self.model.state {
-                ForEach(summary.files) { file in
-                    FolderFindFileResultView(file: file, revision: self.model.resultRevision)
+                ForEach(summary.files, id: \.resultID) { file in
+                    FolderFindFileResultView(file: file)
+                }
+                
+                if summary.metrics.hasUnsearchedFiles {
+                    Text(.init("FolderFind.Metrics.hasUnsearchedFiles.label",
+                               defaultValue: "Search Limit Reached", table: "Document",
+                               comment: "shown when the search stopped before searching all files"))
+                    .fontWeight(.medium)
+                    .foregroundStyle(.secondary)
+                    .selectionDisabled()
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.top)
                 }
             }
         }
@@ -59,11 +70,11 @@ struct FolderFindView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .scrollEdgeEffectStyle(.soft, for: .top)  // workaround for macOS 27.0 beta 5 (2026-08)
+        .scrollEdgeEffectStyle(.hard, for: .top)
         .contextMenu(forSelectionType: FolderFind.ResultID.self) { selections in
             if selections.count == 1,
                let selection = selections.first,
-               let result = self.summary?.result(for: selection)
+               let result = self.model.result(for: selection)
             {
                 self.contextMenu(for: result.file)
             }
@@ -71,21 +82,19 @@ struct FolderFindView: View {
         .dragPreviewsFormation(.list)
         .onChange(of: self.model.resultRevision) {
             self.selection.removeAll()
+            
+            if let announcement = self.model.state.announcement {
+                AccessibilityNotification.Announcement(announcement).post()
+            }
         }
         .onChange(of: self.selection) { _, newValue in
-            guard
-                newValue.count == 1,
-                let selection = newValue.first,
-                let result = self.summary?.result(for: selection)
-            else { return }
+            guard newValue.count == 1, let selection = newValue.first else { return }
             
-            self.model.selectResult(fileURL: result.file.fileURL, range: result.match?.range)
+            self.model.selectResult(for: selection)
         }
         .onDeleteCommand {
             withAnimation {
-                for resultID in self.selection {
-                    self.model.removeResult(for: resultID)
-                }
+                self.model.removeResults(for: self.selection)
             } completion: {
                 self.selection.removeAll()
             }
@@ -95,36 +104,27 @@ struct FolderFindView: View {
     }
     
     
-    /// The current search summary if results are available.
-    private var summary: FolderFind.Summary? {
-        
-        guard case .finished(let summary) = self.model.state else { return nil }
-        
-        return summary
-    }
-    
-    
     /// Builds the context menu for a file result.
     ///
     /// - Parameter file: The file result represented by the selected row.
     /// - Returns: The context menu content.
     @ContentBuilder private func contextMenu(for file: FolderFind.FileResult) -> some View {
         
-        Button(.init("Reveal in File Browser", table: "Document"), systemImage: "folder") {
+        Button(.init("Reveal in File Browser", table: "Document", comment: "verb; menu item"), systemImage: "folder") {
             self.model.document.revealInFileBrowser(fileURL: file.fileURL)
         }
         
-        Button(.init("Show in Finder", table: "Document"), systemImage: "finder") {
+        Button(.init("Show in Finder", table: "Document", comment: "verb; menu item"), systemImage: "finder") {
             NSWorkspace.shared.activateFileViewerSelecting([file.fileURL])
         }
         
-        Button(.init("Open in New Window", table: "Document"), systemImage: "macwindow.badge.plus") {
+        Button(.init("Open in New Window", table: "Document", comment: "verb; menu item"), systemImage: "macwindow.badge.plus") {
             self.model.document.openInNewWindow(fileURL: file.fileURL)
         }
         
         Divider()
         
-        Button(.init("Open with External Editor", table: "Document"), systemImage: "arrow.up.forward.square") {
+        Button(.init("Open with External Editor", table: "Document", comment: "verb; menu item"), systemImage: "arrow.up.forward.square") {
             NSWorkspace.shared.openWithOtherApplication([file.fileURL])
         }
     }
@@ -166,13 +166,13 @@ private struct FolderFindControlView: View {
                 
                 Toggle(isOn: Binding(get: { !self.ignoresCase }, set: { self.ignoresCase = !$0 })) {
                     Label {
-                        Text(.init("Case Sensitive", table: "TextFind", comment: "toggle button label"))
+                        Text("Case Sensitive", tableName: "TextFind", comment: "toggle button")
                     } icon: {
                         Image(systemName: "textformat")
                             .environment(\.locale, Locale(script: .latin))
                     }
                 }
-                .help(.init("Case Sensitive", table: "TextFind", comment: "toggle button label"))
+                .help(.init("Case Sensitive", table: "TextFind", comment: "toggle button"))
                 .toggleStyle(.button)
                 .fontWeight(self.ignoresCase ? .medium : .bold)
                 .labelStyle(.iconOnly)
@@ -182,7 +182,7 @@ private struct FolderFindControlView: View {
             .controlSize(.small)
             
             SearchField(text: $textFinderSettings.findString,
-                        placeholder: String(localized: "Search in Folder", table: "Document", comment: "placeholder"))
+                        placeholder: String(localized: "Search in Folder", table: "Document", comment: "noun; placeholder"))
             .autosaveName("FolderSearch")
             .isRegex(self.usesRegularExpression)
             .onSubmit { findString in
@@ -196,6 +196,7 @@ private struct FolderFindControlView: View {
             .onTextChange { findString in
                 self.model.findStringDidChange(to: findString)
             }
+            .accessibilityLabel(.init("Search in Folder", table: "Document", comment: "noun; placeholder"))
             
             FileScopeMenu(selection: $fileScopeSelection,
                           includesHiddenFiles: $includesHiddenFiles,
@@ -220,32 +221,30 @@ private struct FileScopeMenu: View {
     
     @Environment(\.accessibilityDifferentiateWithoutColor) private var differentiateWithoutColor
     
-    @State private var savedScopesData: [String: Data] = [:]
+    @State private var savedScopes = FolderFindSavedScopes()
     @State private var isFileScopeEditorPresented = false
     @State private var isSavedScopesEditorPresented = false
     
     
     var body: some View {
         
-        let savedScopes = self.savedScopesData.compactMapValues { try? JSONDecoder().decode(FileScope.self, from: $0) }
-        
         Menu {
             Section {
-                Toggle(.init("Include Hidden Files", table: "Document", comment: "toggle button label"), isOn: $includesHiddenFiles)
-                Toggle(.init("Include Other File Types", table: "Document", comment: "toggle button label"), isOn: $includesOtherFileTypes)
+                Toggle(.init("Include Hidden Files", table: "Document", comment: "verb; menu item"), isOn: $includesHiddenFiles)
+                Toggle(.init("Include Other File Types", table: "Document", comment: "verb; menu item"), isOn: $includesOtherFileTypes)
             }
             
-            Button(.init("Edit File Scope…", table: "Document")) {
+            Button(.init("Edit File Scope…", table: "Document", comment: "verb; menu item")) {
                 self.isFileScopeEditorPresented = true
             }
-            Button(.init("Clear File Scope", table: "Document")) {
+            Button(.init("Clear File Scope", table: "Document", comment: "verb; menu item")) {
                 self.selection = FileScopeSelection()
             }
             .disabled(self.selection.fileScope.isEmpty)
             
-            if !savedScopes.isEmpty {
-                Picker(.init("Saved Scopes", table: "Document"), selection: $selection.name) {
-                    ForEach(savedScopes.keys.sorted(using: .localizedStandard), id: \.self) { name in
+            if !self.savedScopes.scopes.isEmpty {
+                Picker(.init("Saved Scopes", table: "Document", comment: "noun; menu item"), selection: $selection.name) {
+                    ForEach(self.savedScopes.sortedNames, id: \.self) { name in
                         Label(name, systemImage: "text.magnifyingglass")
                             .tag(name)
                     }
@@ -253,12 +252,12 @@ private struct FileScopeMenu: View {
                 .pickerStyle(.inline)
                 .labelStyle(.titleAndIcon)
                 
-                Button(.init("Manage Saved Scopes…", table: "Document")) {
+                Button(.init("Manage Saved Scopes…", table: "Document", comment: "verb; menu item")) {
                     self.isSavedScopesEditorPresented = true
                 }
             }
         } label: {
-            Label(self.selection.name ?? String(localized: "File Scope", table: "Document"), systemImage: "text.magnifyingglass")
+            Label(self.selection.name ?? String(localized: "Scope", table: "Document", comment: "noun; menu button; file scope label in the Folder Find sidebar pane"), systemImage: "text.magnifyingglass")
                 .foregroundStyle(self.selection.fileScope.isEmpty ? .secondary : Color.accentColor)
                 .fontWeight((self.differentiateWithoutColor && !self.selection.fileScope.isEmpty) ? .semibold : .regular)
                 .labelIconToTitleSpacing(6)
@@ -268,29 +267,26 @@ private struct FileScopeMenu: View {
         .onChange(of: self.selection.name) { _, newValue in
             // fired also on programmatic selection updates, in which case the reassignment below
             // is harmless because the looked-up scope is identical to the one already assigned
-            if let newValue, let fileScope = savedScopes[newValue] {
+            if let newValue, let fileScope = self.savedScopes.scopes[newValue] {
                 self.selection.fileScope = fileScope
             }
         }
         .sheet(isPresented: $isFileScopeEditorPresented) {
-            FolderFindFileScopeView(fileScope: self.selection.fileScope, name: self.selection.name, savedScopeNames: Set(self.savedScopesData.keys)) { fileScope, name in
+            FolderFindFileScopeView(fileScope: self.selection.fileScope, name: self.selection.name, savedScopeNames: self.savedScopes.reservedNames) { fileScope, name in
                 self.apply(fileScope, name: name)
             }
             .scenePadding()
             .presentationSizing(FolderFindFileScopeView.sheetPresentationSizing)
         }
         .sheet(isPresented: $isSavedScopesEditorPresented) {
-            FolderFindSavedScopesView(scopes: savedScopes,
-                                      savedScopeNames: Set(self.savedScopesData.keys),
+            FolderFindSavedScopesView(savedScopes: self.savedScopes,
                                       changeHandler: self.handleSavedScopesChange)
             .scenePadding()
             .presentationSizing(.fitted)
         }
-        .onReceive(UserDefaults.standard.publisher(for: .folderFindSavedScopes, initial: true)) { scopesData in
-            self.savedScopesData = scopesData
-            
+        .onChange(of: self.savedScopes.scopes, initial: true) { _, scopes in
             if let name = self.selection.name {
-                if let data = scopesData[name], let fileScope = try? JSONDecoder().decode(FileScope.self, from: data) {
+                if let fileScope = scopes[name] {
                     self.selection.fileScope = fileScope
                 } else {
                     self.selection.name = nil
@@ -307,14 +303,11 @@ private struct FileScopeMenu: View {
     ///   - name: The name under which the file scope is saved, or `nil` for an unnamed scope.
     private func apply(_ fileScope: FileScope, name: String?) {
         
-        if let name {
-            self.save(fileScope, name: name, replacing: self.selection.name)
-        }
-        
+        let originalName = self.selection.name
         self.selection = FileScopeSelection(name: name, fileScope: fileScope)
         
-        if name != nil {
-            self.persistSavedScopes()
+        if let name {
+            self.savedScopes.save(fileScope, name: name, replacing: originalName)
         }
     }
     
@@ -326,54 +319,20 @@ private struct FileScopeMenu: View {
         
         switch change {
             case .add(let name, let fileScope):
-                self.save(fileScope, name: name)
+                self.savedScopes.save(fileScope, name: name)
                 
             case .update(let originalName, let name, let fileScope):
-                self.save(fileScope, name: name, replacing: originalName)
-                
                 if self.selection.name == originalName {
                     self.selection = FileScopeSelection(name: name, fileScope: fileScope)
                 }
+                self.savedScopes.save(fileScope, name: name, replacing: originalName)
                 
             case .delete(let name):
-                self.savedScopesData[name] = nil
-                
                 if self.selection.name == name {
                     self.selection.name = nil
                 }
+                self.savedScopes.remove(name: name)
         }
-        
-        self.persistSavedScopes()
-    }
-    
-    
-    /// Saves a file scope in the persisted representation.
-    ///
-    /// - Parameters:
-    ///   - fileScope: The file scope to save.
-    ///   - name: The name under which to save the file scope.
-    ///   - originalName: The current name to remove, or `nil` when adding a scope.
-    private func save(_ fileScope: FileScope, name: String, replacing originalName: String? = nil) {
-        
-        let data: Data
-        do {
-            data = try JSONEncoder().encode(fileScope)
-        } catch {
-            assertionFailure("Failed to encode a saved file scope: \(error)")
-            return
-        }
-        
-        if let originalName {
-            self.savedScopesData[originalName] = nil
-        }
-        self.savedScopesData[name] = data
-    }
-    
-    
-    /// Writes the saved scopes to the user defaults.
-    private func persistSavedScopes() {
-        
-        UserDefaults.standard[.folderFindSavedScopes] = self.savedScopesData
     }
 }
 
@@ -388,11 +347,12 @@ private struct FolderFindMetricsBarView: View {
         switch self.state {
             case .searching(let progress):
                 TimelineView(.periodic(from: .now, by: 0.1)) { _ in
-                    MessageView(metrics: progress.snapshot)
+                    let metrics = progress.snapshot
+                    MessageView(metrics: metrics, isTruncated: metrics.hasUnsearchedFiles)
                 }
                 
             case .finished(let summary):
-                MessageView(metrics: summary.metrics)
+                MessageView(metrics: summary.metrics, isTruncated: summary.isTruncated)
                 
             case .idle, .failed:
                 EmptyView()
@@ -403,13 +363,14 @@ private struct FolderFindMetricsBarView: View {
     private struct MessageView: View {
         
         var metrics: FolderFind.Metrics
+        var isTruncated: Bool
         
         
         var body: some View {
             
             VStack(spacing: 6) {
                 Divider()
-                Text(self.metrics.message)
+                Text(self.metrics.message(isTruncated: self.isTruncated))
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                     .controlSize(.small)
@@ -430,8 +391,7 @@ private struct FolderFindOverlayView: View {
         
         switch self.state {
             case .searching:
-                ProgressView(.init("FolderFind.SearchState.searching.label",
-                                   defaultValue: "Searching in folder…", table: "Document"))
+                ProgressView(.init("Searching in folder…", table: "Document"))
                 
             case .finished(let summary) where summary.metrics.matchCount == 0:
                 ContentUnavailableView(
@@ -459,7 +419,6 @@ private struct FolderFindOverlayView: View {
 private struct FolderFindFileResultView: View {
     
     var file: FolderFind.FileResult
-    var revision: Int
     
     @State private var isExpanded = true
     
@@ -467,9 +426,15 @@ private struct FolderFindFileResultView: View {
     var body: some View {
         
         DisclosureGroup(isExpanded: $isExpanded) {
-            ForEach(self.file.matches) { match in
-                ItemView(line: match.line, rangeInLine: match.rangeInLine)
-                    .tag(FolderFind.ResultID.match(fileID: self.file.id, matchID: match.id))
+            ForEach(self.file.matchRows) { row in
+                ItemView(line: row.match.line, rangeInLine: row.match.rangeInLine)
+            }
+            
+            if self.file.isTruncated {
+                Text(.init("FolderFind.FileResult.truncated.label", defaultValue: "Only the first \(self.file.matches.count) matches were found.", table: "Document",
+                           comment: "shown at the end of the matches in a file when the search stopped listing further matches in the file"))
+                .foregroundStyle(.secondary)
+                .selectionDisabled()
             }
         } label: {
             Label {
@@ -493,8 +458,7 @@ private struct FolderFindFileResultView: View {
         }
         .labelIconToTitleSpacing(4)
         .listRowSeparator(.hidden)
-        .tag(FolderFind.ResultID.file(self.file.id))
-        .onChange(of: self.revision) {
+        .onChange(of: self.file) {
             self.isExpanded = true
         }
     }
@@ -619,14 +583,57 @@ extension FolderFinder.Error: LocalizedError {
 }
 
 
+private extension FolderFind.FileResult {
+    
+    struct MatchRow: Identifiable {
+        
+        var id: FolderFind.ResultID
+        var match: FolderFind.Match
+    }
+    
+    
+    /// The identity of the file row in search results.
+    var resultID: FolderFind.ResultID  { .file(self.id) }
+    
+    /// The match rows identified by result IDs.
+    var matchRows: [MatchRow]  { self.matches.map { MatchRow(id: .match(fileID: self.id, matchID: $0.id), match: $0) } }
+}
+
+
+private extension FolderFinder.SearchState {
+    
+    /// The message to announce the search result to assistive apps, if any.
+    var announcement: String? {
+        
+        switch self {
+            case .finished(let summary):
+                String(localized: summary.metrics.message(isTruncated: summary.isTruncated))
+            case .failed(let error):
+                error.localizedDescription
+            case .idle, .searching:
+                nil
+        }
+    }
+}
+
+
 private extension FolderFind.Metrics {
     
-    /// The localized summary message.
-    var message: LocalizedStringResource {
+    /// Returns the localized summary message.
+    ///
+    /// - Parameter isTruncated: Whether the match count is a lower bound.
+    /// - Returns: The summary message.
+    func message(isTruncated: Bool) -> LocalizedStringResource {
         
-        .init("FolderFind.Metrics.message",
-              defaultValue: "\(self.matchCount) matches in \(self.matchedFileCount) files",
-              table: "Document", comment: "folder find result summary")
+        if isTruncated {
+            .init("FolderFind.Metrics.message.truncated",
+                  defaultValue: "\(self.matchCount)+ matches in \(self.matchedFileCount) files",
+                  table: "Document", comment: "folder find result summary when the search stopped at the maximum number of matches; the match count is a lower bound")
+        } else {
+            .init("FolderFind.Metrics.message",
+                  defaultValue: "\(self.matchCount) matches in \(self.matchedFileCount) files",
+                  table: "Document", comment: "folder find result summary")
+        }
     }
 }
 

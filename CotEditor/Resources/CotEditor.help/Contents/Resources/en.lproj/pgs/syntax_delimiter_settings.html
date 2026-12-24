@@ -23,7 +23,7 @@
 <section>
 <h2>Define comment delimiters</h2>
 
-<p>Define comment delimiters so CotEditor can use Comment Out and Uncomment for this syntax. In regular-expression-based syntax definitions, they are also used for comment highlighting.</p>
+<p>Define comment delimiters so CotEditor can comment out and uncomment text in this syntax. In regular-expression-based syntax definitions, they are also used for comment highlighting.</p>
 
 <h3>Inline comment</h3>
 <p>Inline comments treat text from the Begin String to the end of the line as a comment.</p>
@@ -34,7 +34,7 @@
 	</thead>
 	<tbody>
 		<tr><th>Begin String</th><td><p>Delimiter that starts an inline comment. Text from this delimiter to the end of the line is treated as a comment.</p></td></tr>
-		<tr><th>Line Start Only</th><td><p>If selected, the Begin String matches only at the start of a line, after any leading spaces.</p></td></tr>
+		<tr><th>Line Start Only</th><td><p>If selected, the Begin String matches only at the start of a line, after any leading whitespace.</p></td></tr>
 	</tbody>
 </table>
 
@@ -52,7 +52,7 @@
 	</tbody>
 </table>
 
-<p>When both inline and block comment delimiters are defined, the Comment Out command uses inline delimiters first. If multiple delimiters are defined, the first one in the list is used.</p>
+<p>When both inline and block comment delimiters are defined, the Toggle Comment command uses inline delimiters first. If multiple delimiters are defined, the first one in the list is used.</p>
 </section>
 
 
@@ -101,7 +101,7 @@
 <section>
 <h2>Define indentation delimiters</h2>
 
-<p>Block delimiters are used for automatic indentation while typing. When the token at the end of a line matches a Begin String, pressing <kbd>Return</kbd> inserts one additional indentation level on the new line.</p>
+<p>Block delimiters are used for automatic indentation while typing. When the token at the end of a line matches a Begin String, pressing the <kbd>Return</kbd> key inserts one additional indentation level on the new line.</p>
 
 <table>
 	<thead>

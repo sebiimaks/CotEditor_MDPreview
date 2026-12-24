@@ -32,8 +32,14 @@ import StringUtils
 
 @MainActor @Observable private final class OutlineInspectorViewModel: OutlineInspectorView.ModelProtocol {
     
-    var isPresented = false  { didSet { self.invalidateObservation() } }
-    var document: Document?  { didSet { self.invalidateObservation() } }
+    var isPresented = false {
+        
+        didSet {
+            guard oldValue != self.isPresented else { return }
+            self.invalidateObservation()
+        }
+    }
+    var document: TextDocument?  { didSet { self.invalidateObservation() } }
     
     var items: [Item] = []  { didSet { self.rebuildOutline() } }
     var selection: Item.ID?  { didSet { self.selectItem(id: selection) } }
@@ -47,6 +53,11 @@ import StringUtils
     private var isOwnSelectionChange = false
     private var documentObserver: Task<Void, Never>?
     private var selectionObserver: AnyCancellable?
+    
+    
+    isolated deinit {
+        self.documentObserver?.cancel()
+    }
     
     
     /// Selects correspondence range of the item in the editor.
@@ -139,10 +150,9 @@ struct OutlineInspectorView: View, HostedPaneView {
         
         typealias Item = OutlineItem
         
-        var document: Document? { get set }
+        var document: TextDocument? { get set }
         var isPresented: Bool { get set }
         
-        var items: [Item] { get }
         var selection: Item.ID? { get set }
         var outlineNodes: [OutlineNode] { get }
         var outlineAllIDs: [OutlineItem.ID] { get }
@@ -174,12 +184,12 @@ struct OutlineInspectorView: View, HostedPaneView {
                 
                 Spacer()
                 Menu(.init("Options", table: "Document"), systemImage: "ellipsis.circle") {
-                    Toggle(.init("Wrap Lines", table: "MainMenu"), isOn: $wrapsLines)
+                    Toggle(.init("Wrap Lines", table: "MainMenu", comment: "verb; menu item"), isOn: $wrapsLines)
                     
-                    Section(.init("Text Size", table: "MainMenu")) {
-                        Button(.init("Bigger", table: "MainMenu"), systemImage: "textformat.size.larger", action: self.biggerFont)
-                        Button(.init("Smaller", table: "MainMenu"), systemImage: "textformat.size.smaller", action: self.smallerFont)
-                        Button(.init("Reset to Default", table: "MainMenu"), systemImage: "textformat.size", action: self.resetFont)
+                    Section(.init("Text Size", table: "MainMenu", comment: "noun; menu item header")) {
+                        Button(.init("Bigger", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.larger", action: self.biggerFont)
+                        Button(.init("Smaller", table: "MainMenu", comment: "menu item; for font size change"), systemImage: "textformat.size.smaller", action: self.smallerFont)
+                        Button(.init("Reset to Default", table: "MainMenu", comment: "verb; menu item"), systemImage: "textformat.size", action: self.resetFont)
                     }
                 }
                 .menuStyle(.button)
@@ -195,7 +205,7 @@ struct OutlineInspectorView: View, HostedPaneView {
                     .listRowSeparator(.hidden)
             }
             .environment(\.defaultMinListRowHeight, self.fontSize)
-            .clipShape(.rect(cornerRadius: 8, style: .continuous))
+            .clipShape(.rect(cornerRadius: 8))
             .onChange(of: self.model.outlineAllIDs, initial: true) { oldValue, newValue in
                 if self.model.filterString.isEmpty {
                     let newIDs = Set(newValue)
@@ -224,11 +234,12 @@ struct OutlineInspectorView: View, HostedPaneView {
             
             FilterField(text: $model.filterString)
                 .autosaveName("OutlineSearch")
+                .accessibilityLabel(.init("Outline filter", table: "Document", comment: "accessibility label"))
                 .accessibilityAddTraits(.isSearchField)
                 .controlSize(.regular)
         }
         .onChange(of: self.document, initial: true) { _, newValue in
-            self.model.document = newValue as? Document
+            self.model.document = newValue as? TextDocument
         }
         .onChange(of: self.isPresented, initial: true) { _, newValue in
             self.model.isPresented = newValue
@@ -375,7 +386,7 @@ private final class OutlineBuildNode {
     ///
     /// - Parameter items: The flat outline items.
     /// - Returns: Root nodes of the constructed tree and all node IDs in document order.
-    static func build(from items: [OutlineItem]) -> (roots: [OutlineBuildNode], allIDs: [OutlineItem.ID]) {
+    static func build(from items: [OutlineItem]) -> sending (roots: [OutlineBuildNode], allIDs: [OutlineItem.ID]) {
         
         var roots: [OutlineBuildNode] = []
         var stack: [(level: Int, node: OutlineBuildNode)] = []
@@ -436,14 +447,20 @@ private final class OutlineBuildNode {
     
     struct MockedModel: OutlineInspectorView.ModelProtocol {
         
-        var document: Document?
+        var document: TextDocument?
         var isPresented: Bool = true
         
         var items: [Item] = []
         var selection: Item.ID?
         var filterString: String = ""
-        var outlineNodes: [OutlineNode] = []
-        var outlineAllIDs: [OutlineItem.ID] = []
+        
+        var outlineNodes: [OutlineNode] {
+            
+            OutlineBuildNode.build(from: self.items).roots
+                .compactMap { $0.filteredNode(filter: self.filterString) }
+        }
+        
+        var outlineAllIDs: [OutlineItem.ID]  { self.items.map(\.id) }
     }
     
     @Previewable @State var model = MockedModel(items: [

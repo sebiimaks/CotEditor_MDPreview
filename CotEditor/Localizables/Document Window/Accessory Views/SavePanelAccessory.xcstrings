@@ -2,18 +2,12 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Make file executable" : {
-      "comment" : "toggle button label",
+      "comment" : "verb; checkbox",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Направи файла изпълним"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vytvořit spustitelný soubor"
+            "value" : "Nastavit soubor jako spustitelný"
           }
         },
         "de" : {
@@ -40,6 +34,18 @@
             "value" : "Rendre ce fichier exécutable"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल को निष्पादन योग्य बनाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájl végrehajthatóvá tétele"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -55,7 +61,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "파일을 실행 가능하게"
+            "value" : "파일을 실행 가능하게 설정"
           }
         },
         "nl" : {
@@ -73,19 +79,25 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transforme em arquivo executável"
+            "value" : "Tornar Arquivo Executável"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сделать выполняемым"
+            "value" : "Сделать файл исполняемым"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dosyayı çalıştırılabilir yap"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зробити файл виконуваним"
           }
         },
         "zh-Hans" : {

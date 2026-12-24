@@ -25,6 +25,7 @@
 //
 
 import Foundation
+import StringUtils
 import SyntaxFormat
 import SwiftTreeSitter
 
@@ -117,7 +118,57 @@ extension TreeSitterOutlineFormatting {
     /// - Returns: The parameters range, or `nil` if the match has no parameter capture.
     static func parametersRange(for match: QueryMatch) -> NSRange? {
         
-        match.captures(named: "outline.signature.parameters").first?.range
+        Self.parametersNode(for: match)?.range
+    }
+    
+    
+    /// Returns the node of the first `outline.signature.parameters` capture in the match.
+    ///
+    /// - Parameter match: The resolved query match.
+    /// - Returns: The parameters node, or `nil` if the match has no parameter capture.
+    static func parametersNode(for match: QueryMatch) -> Node? {
+        
+        match.captures(named: "outline.signature.parameters").first?.node
+    }
+    
+    
+    /// Returns the source text in the node with the extras, such as comments, replaced with a space.
+    ///
+    /// - Parameters:
+    ///   - node: The node to take the text from.
+    ///   - range: The range of the text in the node, or `nil` for the whole node.
+    ///   - source: The source text as `NSString`.
+    ///   - isExtra: The predicate that determines whether a node is an extra to replace; by default, the extras of the grammar.
+    /// - Returns: The source text without extras.
+    static func text(of node: Node, in range: NSRange? = nil, source: NSString, isExtra: (Node) -> Bool = { $0.isExtra }) -> String {
+        
+        let range = range ?? node.range
+        let cursor = node.treeCursor
+        var extraRanges: [NSRange] = []
+        
+        if cursor.goToFirstChild() {
+            traversal: while true {
+                if let child = cursor.currentNode, let intersection = child.range.intersection(range) {
+                    if isExtra(child) {
+                        extraRanges.append(intersection)
+                    } else if cursor.goToFirstChild() {
+                        continue
+                    }
+                }
+                while !cursor.gotoNextSibling() {
+                    guard cursor.gotoParent() else { break traversal }
+                }
+            }
+        }
+        
+        guard !extraRanges.isEmpty else { return source.substring(with: range) }
+        
+        let text = NSMutableString(string: source.substring(with: range))
+        for extraRange in extraRanges.reversed() {
+            text.replaceCharacters(in: extraRange.shifted(by: -range.location), with: " ")
+        }
+        
+        return text as String
     }
 }
 
@@ -166,8 +217,14 @@ extension OutlinePolicy {
         
         guard let node else { return 0 }
         
-        return sequence(first: node, next: \.parent).count { node in
-            self.ignoredDepthNodeTypes.isEmpty || !self.ignoredDepthNodeTypes.contains(node.nodeType ?? "")
+        // -> The node types in `ignoredMemberDepthNodeTypes` count only for their own children, such as their names.
+        return sequence(first: node, next: \.parent).enumerated().count { index, node in
+            if self.ignoredDepthNodeTypes.isEmpty, self.ignoredMemberDepthNodeTypes.isEmpty { return true }
+            
+            let nodeType = node.nodeType ?? ""
+            
+            return !self.ignoredDepthNodeTypes.contains(nodeType)
+                && (index < 2 || !self.ignoredMemberDepthNodeTypes.contains(nodeType))
         }
     }
     

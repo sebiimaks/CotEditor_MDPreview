@@ -4,14 +4,6 @@
     "Create a document in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringSet" : {
-            "state" : "translated",
-            "values" : [
-              "Създай документ в ${applicationName}"
-            ]
-          }
-        },
         "cs" : {
           "stringSet" : {
             "state" : "translated",
@@ -58,6 +50,20 @@
             "state" : "needs_review",
             "values" : [
               "Créer un document dans ${applicationName}"
+            ]
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} में एक दस्तावेज़ बनाएँ"
+          }
+        },
+        "hu" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Dokumentum létrehozása itt: ${applicationName}"
             ]
           }
         },
@@ -123,6 +129,14 @@
             "state" : "translated",
             "values" : [
               "${applicationName} ile belge oluştur"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Створити документ в ${applicationName}"
             ]
           }
         },

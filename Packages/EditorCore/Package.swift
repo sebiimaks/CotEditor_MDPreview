@@ -13,11 +13,16 @@ let package = Package(
             "CharacterInfo",
             "Defaults",
             "DocumentFile",
+            "EditorConfig",
+            "ExceptionCatching",
             "FileEncoding",
             "FolderFind",
+            "GitClient",
             "Invisible",
+            "LineDiff",
             "LineEnding",
             "LineSort",
+            "RMate",
             "SemanticVersioning",
             "StringUtils",
             "TextClipping",
@@ -28,10 +33,10 @@ let package = Package(
         ]),
     ],
     dependencies: [
-        .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", from: Version(0, 62, 0)),
+        .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", from: Version(0, 65, 0)),
     ],
     targets: [
-        .target(name: "CharacterInfo", resources: [.process("Resources")]),
+        .target(name: "CharacterInfo"),
         .testTarget(name: "CharacterInfoTests", dependencies: ["CharacterInfo"]),
         
         .target(name: "Defaults"),
@@ -40,24 +45,39 @@ let package = Package(
         .target(name: "DocumentFile", dependencies: ["FileEncoding", "URLUtils"]),
         .testTarget(name: "DocumentFileTests", dependencies: ["DocumentFile"]),
         
-        .target(name: "FileEncoding", dependencies: ["ValueRange"], resources: [.process("Resources")]),
+        .target(name: "EditorConfig"),
+        .testTarget(name: "EditorConfigTests", dependencies: ["EditorConfig"]),
+        
+        .target(name: "ExceptionCatching"),
+        .testTarget(name: "ExceptionCatchingTests", dependencies: ["ExceptionCatching"]),
+        
+        .target(name: "FileEncoding", dependencies: ["ValueRange"]),
         .testTarget(name: "FileEncodingTests", dependencies: ["FileEncoding"], resources: [.process("Resources")]),
         
         .target(name: "FolderFind", dependencies: ["DocumentFile", "FileEncoding", "LineEnding", "StringUtils", "TextFind"]),
         .testTarget(name: "FolderFindTests", dependencies: ["FolderFind"]),
         
+        .target(name: "GitClient", dependencies: ["FileEncoding", "LineDiff"]),
+        .testTarget(name: "GitClientTests", dependencies: ["GitClient", "LineDiff"]),
+        
         .target(name: "Invisible"),
         
-        .target(name: "LineEnding", dependencies: ["StringUtils", "ValueRange"], resources: [.process("Resources")]),
+        .target(name: "LineDiff", dependencies: ["StringUtils"]),
+        .testTarget(name: "LineDiffTests", dependencies: ["LineDiff"]),
+        
+        .target(name: "LineEnding", dependencies: ["StringUtils", "ValueRange"]),
         .testTarget(name: "LineEndingTests", dependencies: ["LineEnding", "StringUtils"]),
         
         .target(name: "LineSort", dependencies: ["StringUtils"]),
         .testTarget(name: "LineSortTests", dependencies: ["LineSort"]),
         
+        .target(name: "RMate"),
+        .testTarget(name: "RMateTests", dependencies: ["RMate"]),
+        
         .target(name: "SemanticVersioning"),
         .testTarget(name: "SemanticVersioningTests", dependencies: ["SemanticVersioning"]),
         
-        .target(name: "StringUtils", resources: [.process("Resources")]),
+        .target(name: "StringUtils"),
         .testTarget(name: "StringUtilsTests", dependencies: ["StringUtils"]),
         
         .target(name: "TextClipping"),
@@ -66,8 +86,8 @@ let package = Package(
         .target(name: "TextEditing", dependencies: ["StringUtils"]),
         .testTarget(name: "TextEditingTests", dependencies: ["TextEditing"]),
         
-        .target(name: "TextFind", dependencies: ["StringUtils", "ValueRange"]),
-        .testTarget(name: "TextFindTests", dependencies: ["TextFind"]),
+        .target(name: "TextFind", dependencies: ["LineEnding", "StringUtils", "ValueRange"]),
+        .testTarget(name: "TextFindTests", dependencies: ["LineEnding", "TextFind"]),
         
         .target(name: "URLUtils"),
         .testTarget(name: "URLUtilsTests", dependencies: ["URLUtils"]),

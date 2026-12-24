@@ -29,6 +29,7 @@ import Combine
 import SwiftUI
 import UniformTypeIdentifiers
 import Defaults
+import RMate
 import ControlUI
 import URLUtils
 
@@ -73,14 +74,14 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     
     private lazy var editedIndicator: NSView = NSHostingView(rootView: EditedIndicator())
     
-    private var opacityObserver: AnyCancellable?
-    private var appearanceModeObserver: AnyCancellable?
+    private var opacityObserver: DefaultsObservation?
+    private var appearanceModeObserver: DefaultsObservation?
     private var fileDocumentNameObserver: AnyCancellable?
     private var documentObservers: [NotificationCenter.ObservationToken] = []
     
     private var documentSyntaxObserver: Task<Void, Never>?
     private var syntaxNamesObserver: Task<Void, Never>?
-    private var syntaxDefaultsObserver: AnyCancellable?
+    private var syntaxDefaultsObserver: DefaultsObservation?
     private weak var syntaxPopUpButton: NSPopUpButton?
     private weak var markdownPreviewButton: NSButton?
     
@@ -96,23 +97,27 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         self.isDirectoryDocument = (directoryDocument != nil)
         
         // store own autosave name
-        // -> `NSWindowController.windowFrameAutosaveName` doesn't work
-        //    if multiple window instances have the same name (2024-10, macOS 15).
+        // -> `NSWindowController.windowFrameAutosaveName` doesn't work for multiple window instances (2024-10, macOS 15).
         self.windowAutosaveName = self.isDirectoryDocument ? "DirectoryDocument" : "Document"
         
-        let viewController = WindowContentViewController(document: document, directoryDocument: directoryDocument)
-        let window = DocumentWindow(contentViewController: viewController)
-        window.styleMask.update(with: .fullSizeContentView)
+        // create window
+        // -> Changing the style mask after setting the content lays out the whole content again (2026-12, macOS 27).
+        let styleMask: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
+        let window = DocumentWindow(contentRect: .zero, styleMask: styleMask, backing: .buffered, defer: true)
+        window.isReleasedWhenClosed = false
         window.animationBehavior = .documentWindow
-        window.setFrameAutosaveName(self.windowAutosaveName)
+        window.tabbingMode = self.isDirectoryDocument ? .disallowed : .automatic
         
-        if self.isDirectoryDocument {
-            window.tabbingMode = .disallowed
-        }
+        window.contentViewController = WindowContentViewController(document: document, directoryDocument: directoryDocument)
         
-        // set window size
+        // set window frame
+        let hasStoredFrame = window.setFrameUsingName(self.windowAutosaveName)
         if let frameSize = Self.userFrameSize(for: window) {
-            window.setFrame(NSRect(origin: window.frame.origin, size: frameSize), display: false)
+            let origin = NSPoint(x: window.frame.minX, y: window.frame.maxY - frameSize.height)
+            window.setFrame(NSRect(origin: origin, size: frameSize), display: false)
+        }
+        if !hasStoredFrame {
+            window.center()
         }
         
         // cascade window position
@@ -142,30 +147,29 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         // observe opacity setting change
         // -> Keep opaque when the window was created as a browsing window (the right side ones in the browsing mode).
         if document?.isInViewingMode != true {
-            self.opacityObserver = UserDefaults.standard.publisher(for: .windowAlpha, initial: true)
-                .assign(to: \.backgroundAlpha, on: window)
+            self.opacityObserver = UserDefaults.standard.observe(.windowAlpha, initial: true) { [window] in
+                window.backgroundAlpha = $0
+            }
         }
         
         // observe appearance setting change
-        self.appearanceModeObserver = UserDefaults.standard.publisher(for: .documentAppearance, initial: true)
-            .map { value in
-                switch value {
-                    case .default: nil
-                    case .light: NSAppearance(named: .aqua)
-                    case .dark: NSAppearance(named: .darkAqua)
-                }
+        self.appearanceModeObserver = UserDefaults.standard.observe(.documentAppearance, initial: true) { [window] value in
+            window.appearance = switch value {
+                case .default: nil
+                case .light: NSAppearance(named: .aqua)
+                case .dark: NSAppearance(named: .darkAqua)
             }
-            .assign(to: \.appearance, on: window)
+        }
         
         // observe for syntax line-up change
-        self.syntaxNamesObserver = Task { [weak self] in
-            for await _ in Observations({ SyntaxManager.shared.settingNames }) {
+        self.syntaxNamesObserver = Task { [weak self, syntaxNames = SyntaxManager.shared.settingNames] in
+            for await _ in Observations({ SyntaxManager.shared.settingNames }).drop(while: { $0 == syntaxNames }) {
                 self?.buildSyntaxPopUpButton()
             }
         }
-        self.syntaxDefaultsObserver = Publishers.Merge(UserDefaults.standard.publisher(for: .recentSyntaxNames),
-                                                       UserDefaults.standard.publisher(for: .hiddenSyntaxes))
-            .sink { [weak self] _ in self?.buildSyntaxPopUpButton() }
+        self.syntaxDefaultsObserver = UserDefaults.standard.observe([.recentSyntaxNames, .hiddenSyntaxes]) { [weak self] in
+            self?.buildSyntaxPopUpButton()
+        }
         
         // observe documents to update window title
         self.documentObservers = [
@@ -175,6 +179,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -209,7 +214,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     
     override func windowTitle(forDocumentDisplayName displayName: String) -> String {
         
-        if let uniqueDirectory {
+        if let uniqueDirectory, (self.fileDocument as? RemoteDocument)?.remoteState == nil {
             displayName + " \u{2014} " + uniqueDirectory  // EM DASH
         } else {
             displayName
@@ -221,6 +226,14 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         
         super.synchronizeWindowTitleWithDocumentName()
         
+        if let remoteState = (self.fileDocument as? RemoteDocument)?.remoteState {
+            self.window?.representedURL = nil
+            self.window?.subtitle = remoteState.file.isConnected
+                ? String(localized: "Remote", table: "Document", comment: "window subtitle; for remote document")
+                : String(localized: "Disconnected", table: "Document", comment: "window subtitle; for remote document")
+            return
+        }
+        
         if self.isDirectoryDocument {
             // display current document title as window subtitle
             self.window?.subtitle = self.fileDocument?.fileURL?.lastPathComponent
@@ -231,6 +244,13 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     
     
     // MARK: Window Delegate
+    
+    func windowWillReturnUndoManager(_ window: NSWindow) -> UndoManager? {
+        
+        // -> The window never asks the delegate again once `nil` was returned before the document is set (2026-12, macOS 27).
+        self.fileDocument?.undoManager ?? self.directoryDocument?.undoManager
+    }
+    
     
     func windowWillUseStandardFrame(_ window: NSWindow, defaultFrame newFrame: NSRect) -> NSRect {
         
@@ -347,11 +367,14 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         self.documentSyntaxObserver?.cancel()
         self.markdownPreviewButton?.state = .off
         (self.contentViewController as? WindowContentViewController)?.setMarkdownPreviewVisible(false)
-        if let document = document as? Document {
+        if let document = document as? TextDocument {
+            let syntaxName = document.syntaxName
+            
             self.syntaxPopUpButton?.isEnabled = true
-            self.updateMarkdownPreviewAvailability(for: document.syntaxName)
+            self.selectSyntaxPopUpItem(with: syntaxName)
+            self.updateMarkdownPreviewAvailability(for: syntaxName)
             self.documentSyntaxObserver = Task { [weak self] in
-                for await syntaxName in Observations({ document.syntaxName }) {
+                for await syntaxName in Observations({ document.syntaxName }).drop(while: { $0 == syntaxName }) {
                     self?.selectSyntaxPopUpItem(with: syntaxName)
                     self?.updateMarkdownPreviewAvailability(for: syntaxName)
                 }
@@ -360,6 +383,10 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
             self.syntaxPopUpButton?.isEnabled = false
             self.updateMarkdownPreviewAvailability(for: nil)
         }
+        
+        // update the window title for the new document
+        // -> NSWindowController synchronizes the title before `fileDocument` is updated.
+        self.synchronizeWindowTitleWithDocumentName()
     }
     
     
@@ -406,7 +433,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
     @objc private func toggleMarkdownPreview(_ sender: NSButton) {
         
         guard
-            let document = self.fileDocument as? Document,
+            let document = self.fileDocument as? TextDocument,
             document.syntaxName == SyntaxName.markdown,
             let viewController = self.contentViewController as? WindowContentViewController
         else {
@@ -426,6 +453,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
         let fileURLs = NSApp.windows
             .compactMap(\.windowController)
             .compactMap { $0.document as? NSDocument }
+            .filter { ($0 as? RemoteDocument)?.remoteState == nil }  // exclude working copies of remote files
             .compactMap(\.fileURL)
         
         let uniqueDirectory = (self.document as? NSDocument)?.fileURL?
@@ -483,8 +511,10 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
                 return item
             }
         
-        if let document = self.fileDocument as? Document {
+        if let document = self.fileDocument as? TextDocument {
             self.selectSyntaxPopUpItem(with: document.syntaxName, in: popUpButton)
+        } else {
+            self.updateSyntaxPopUpButtonWidth(popUpButton)
         }
     }
     
@@ -526,6 +556,30 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate {
             
             menu.insertItem(.separator(), at: 1)
             menu.item(at: 1)?.tag = deletedTag
+        }
+        
+        self.updateSyntaxPopUpButtonWidth(popUpButton)
+    }
+    
+    
+    /// Updates the fixed width of the syntax pop-up button to fit its menu items.
+    ///
+    /// - Parameter popUpButton: The syntax pop-up button to update.
+    private func updateSyntaxPopUpButtonWidth(_ popUpButton: NSPopUpButton) {
+        
+        guard #available(macOS 27, *) else { return }
+        guard #unavailable(macOS 27.2.1) else { return }
+        
+        // Work around an AppKit layout loop near the toolbar overflow threshold (2026-09, macOS 27, fixed in macOS 27.2.1, FB25001982).
+        // -> The pop-up button's intrinsic width alternates depending on its toolbar layout, so constrain it explicitly.
+        let identifier = "syntaxPopUpButtonWidth"
+        let width = popUpButton.intrinsicContentSize.width
+        if let constraint = popUpButton.constraints.first(where: { $0.identifier == identifier }) {
+            constraint.constant = width
+        } else {
+            let constraint = popUpButton.widthAnchor.constraint(equalToConstant: width)
+            constraint.identifier = identifier
+            constraint.isActive = true
         }
     }
 }
@@ -744,7 +798,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                 popUpButton.identifier = .syntaxPopUpButton
                 popUpButton.setAccessibilityIdentifier("syntaxPopUpButton")
                 popUpButton.bezelStyle = .toolbar
-                popUpButton.isEnabled = (self.fileDocument is Document)
+                popUpButton.isEnabled = (self.fileDocument is TextDocument)
                 
                 let previewLabel = String(
                     localized: "Toolbar.markdownPreview.label",
@@ -767,7 +821,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                     table: "Document"
                 )
                 previewButton.setAccessibilityLabel(previewLabel)
-                previewButton.isHidden = (self.fileDocument as? Document)?.syntaxName != SyntaxName.markdown
+                previewButton.isHidden = (self.fileDocument as? TextDocument)?.syntaxName != SyntaxName.markdown
                 previewButton.isEnabled = !previewButton.isHidden
                 let showsPreview = (self.contentViewController as? WindowContentViewController)?.showsMarkdownPreview == true
                 previewButton.state = (!previewButton.isHidden && showsPreview) ? .on : .off
@@ -791,6 +845,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                                       defaultValue: "Change syntax", table: "Document")
                 item.view = stackView
                 item.visibilityPriority = .high
+                popUpButton.setAccessibilityLabel(item.label)
                 
                 let menuItem = NSMenuItem()
                 menuItem.submenu = popUpButton.menu
@@ -916,9 +971,10 @@ extension DocumentWindowController: NSToolbarDelegate {
             case .comment:
                 let item = NSToolbarItem(itemIdentifier: itemIdentifier)
                 item.label = String(localized: "Toolbar.comment.label",
-                                    defaultValue: "Comment", table: "Document")
+                                    defaultValue: "Comment", table: "Document",
+                                    comment: "verb, toggle commenting of the selection")
                 item.toolTip = String(localized: "Toolbar.comment.tooltip",
-                                      defaultValue: "Comment-out or uncomment selection", table: "Document")
+                                      defaultValue: "Comment out or uncomment selection", table: "Document")
                 item.image = NSImage(resource: .textCommentout)
                 item.action = #selector(EditorTextView.toggleComment)
                 return item
@@ -926,7 +982,8 @@ extension DocumentWindowController: NSToolbarDelegate {
             case .tabStyle:
                 let item = StatableMenuToolbarItem(itemIdentifier: itemIdentifier)
                 item.label = String(localized: "Toolbar.tabStyle.label",
-                                    defaultValue: "Tab Style", table: "Document")
+                                    defaultValue: "Tab Style", table: "Document",
+                                    comment: "Tab refers to indentation")
                 item.toolTip = String(localized: "Toolbar.tabStyle.tooltip.off",
                                       defaultValue: "Use spaces for indentation", table: "Document")
                 item.stateImages[.on] = NSImage(resource: .tabForwardSplit)
@@ -934,7 +991,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                 item.action = #selector(DocumentViewController.toggleAutoTabExpand)
                 item.menu.items = [
                     .sectionHeader(title: String(localized: "Toolbar.tabStyle.menu.tabWidth.label",
-                                                 defaultValue: "Tab Width", table: "Document", comment: "menu item header")),
+                                                 defaultValue: "Tab Width", table: "Document", comment: "noun; menu section header; Tab refers to indentation")),
                 ] + [2, 4, 8].map { width in
                     let item = NSMenuItem(title: width.formatted(), action: #selector(DocumentViewController.changeTabWidth), keyEquivalent: "")
                     item.tag = width
@@ -991,7 +1048,8 @@ extension DocumentWindowController: NSToolbarDelegate {
             case .keepOnTop:
                 let item = StatableToolbarItem(itemIdentifier: itemIdentifier)
                 item.label = String(localized: "Toolbar.keepOnTop.label",
-                                    defaultValue: "Keep on Top", table: "Document")
+                                    defaultValue: "Keep on Top", table: "Document",
+                                    comment: "refer to Apple’s translation in Notes.app")
                 item.toolTip = String(localized: "Toolbar.keepOnTop.tooltip",
                                       defaultValue: "Keep the window always on top", table: "Document")
                 item.stateImages[.on] = NSImage(systemSymbolName: "pin.slash", accessibilityDescription: item.label)
@@ -1007,7 +1065,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                                       defaultValue: "Prevent the document from being edited", table: "Document")
                 item.stateImages[.on] = NSImage(systemSymbolName: "pencil", accessibilityDescription: item.label)
                 item.stateImages[.off] = NSImage(systemSymbolName: "pencil.slash", accessibilityDescription: item.label)
-                item.action = #selector(Document.toggleEditable)
+                item.action = #selector(TextDocument.toggleEditable)
                 return item
                 
             case .spellCheck:
@@ -1027,7 +1085,11 @@ extension DocumentWindowController: NSToolbarDelegate {
                                     defaultValue: "Emoji & Symbols", table: "Document")
                 item.toolTip = String(localized: "Toolbar.emojiAndSymbols.tooltip",
                                       defaultValue: "Show Emoji & Symbols", table: "Document")
-                item.image = NSImage(resource: .emoji)
+                item.image = if #available(macOS 27.3, *) {
+                    NSImage(systemSymbolName: "emoji.face.grinning", accessibilityDescription: item.label)
+                } else {
+                    NSImage(resource: .emoji)
+                }
                 item.action = #selector(NSApplication.orderFrontCharacterPalette)
                 return item
                 
@@ -1036,7 +1098,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                 item.label = String(localized: "Toolbar.fonts.label",
                                     defaultValue: "Fonts", table: "Document")
                 item.toolTip = String(localized: "Toolbar.fonts.tooltip",
-                                      defaultValue: "Change Font", table: "Document")
+                                      defaultValue: "Change font", table: "Document")
                 item.image = NSImage(systemSymbolName: "textformat", accessibilityDescription: item.label)
                 item.showsIndicator = false
                 item.menu.items = [
@@ -1072,7 +1134,7 @@ extension DocumentWindowController: NSToolbarDelegate {
                 let item = NSSharingServicePickerToolbarItem(itemIdentifier: itemIdentifier)
                 item.toolTip = String(localized: "Toolbar.share.tooltip",
                                       defaultValue: "Share document file", table: "Document",
-                                      comment: "(label for the Share toolbar item is automatically set)")
+                                      comment: "(label for the Share toolbar item is set automatically)")
                 item.delegate = self
                 return item
                 

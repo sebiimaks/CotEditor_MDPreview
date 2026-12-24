@@ -52,17 +52,30 @@ struct OutlinePicker: NSViewRepresentable {
     
     func updateNSView(_ nsView: NSPopUpButton, context: Context) {
         
+        context.coordinator.representable = self
+        
         if self.items != context.coordinator.items {
             if self.items.isDisplayEquivalent(to: context.coordinator.items) {
                 // update only the represented objects to keep the jump ranges fresh
                 // when the changes are only in the ranges by shifting through the user edit
-                for (menuItem, item) in zip(nsView.menu?.items ?? [], self.items) where !item.isSeparator {
+                for (menuItem, item) in zip(nsView.menu?.items.dropFirst() ?? [], self.items) where !item.isSeparator {
                     menuItem.representedObject = item
                 }
             } else {
                 let fontSize = NSFont.systemFontSize(for: nsView.controlSize)
                 let font = nsView.font?.withSize(fontSize) ?? .menuFont(ofSize: fontSize)
-                nsView.menu?.items = self.items.map { item in
+                
+                // hidden item to display when no outline item is selected
+                let placeholder = String(localized: "No Selection", table: "Document",
+                                         comment: "title of the outline menu when no outline item is selected")
+                let placeholderItem = NSMenuItem()
+                placeholderItem.attributedTitle = NSAttributedString(string: placeholder, attributes: [
+                    .font: font,
+                    .foregroundColor: NSColor.secondaryLabelColor,
+                ])
+                placeholderItem.isHidden = true
+                
+                nsView.menu?.items = [placeholderItem] + self.items.map { item in
                     if item.isSeparator {
                         return .separator()
                     } else {
@@ -71,6 +84,8 @@ struct OutlinePicker: NSViewRepresentable {
                         menuItem.action = #selector(Coordinator.itemSelected)
                         menuItem.representedObject = item
                         menuItem.attributedTitle = item.attributedTitle(font: font)
+                        menuItem.setAccessibilityTitle(item.title)  // exclude the icon attachment and indent
+                        menuItem.setAccessibilityHelp(item.kind.map { String(localized: $0.label) })
                         menuItem.indentationLevel = item.indent.level ?? 0
                         return menuItem
                     }
@@ -79,9 +94,9 @@ struct OutlinePicker: NSViewRepresentable {
             context.coordinator.items = self.items
         }
         
-        if let index = self.items.firstIndex(where: { $0.id == self.selection }) {
-            nsView.selectItem(at: index)
-        }
+        // offset by the placeholder item at the top
+        let index = self.items.firstIndex { $0.id == self.selection }.map { $0 + 1 } ?? 0
+        nsView.selectItem(at: index)
         
         if self.isPresented {
             nsView.menu?.popUp(positioning: nil, at: .zero, in: nsView)
@@ -92,7 +107,7 @@ struct OutlinePicker: NSViewRepresentable {
     
     func makeCoordinator() -> Coordinator {
         
-        Coordinator(selection: $selection, onSelect: self.onSelect)
+        Coordinator(self)
     }
     
     
@@ -112,19 +127,17 @@ struct OutlinePicker: NSViewRepresentable {
     }
     
     
-    final class Coordinator: NSObject {
+    @MainActor final class Coordinator: NSObject {
         
-        @Binding var selection: OutlineItem.ID?
-        var onSelect: (OutlineItem) -> Void
+        var representable: OutlinePicker
         
         /// The items currently applied to the menu to avoid rebuilding the menu when the items are unchanged.
         var items: [OutlineItem] = []
         
         
-        init(selection: Binding<OutlineItem.ID?>, onSelect: @escaping (OutlineItem) -> Void) {
+        init(_ representable: OutlinePicker) {
             
-            self._selection = selection
-            self.onSelect = onSelect
+            self.representable = representable
         }
         
         
@@ -132,8 +145,8 @@ struct OutlinePicker: NSViewRepresentable {
             
             let item = sender.representedObject as! OutlineItem
             
-            self.selection = item.id
-            self.onSelect(item)
+            self.representable.selection = item.id
+            self.representable.onSelect(item)
         }
     }
 }

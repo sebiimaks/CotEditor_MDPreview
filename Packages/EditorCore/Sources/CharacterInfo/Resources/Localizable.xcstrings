@@ -5,12 +5,6 @@
       "comment" : "label for the Unicode variation selector that forces to draw the character in the emoji style",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Емоджи стил"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38,19 +32,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estilo Emoji"
+            "value" : "Estilo emoji"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Style d’Emoji"
+            "value" : "Style d’emoji"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इमोजी शैली"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emojistílus"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stile Emoji"
+            "value" : "Stile emoji"
           }
         },
         "ja" : {
@@ -62,7 +68,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이모티콘 스타일"
+            "value" : "이모지 스타일"
           }
         },
         "nl" : {
@@ -86,13 +92,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стиль Emoji"
+            "value" : "Стиль эмодзи"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emoji Biçemi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стиль емодзі"
           }
         },
         "zh-Hans" : {
@@ -119,12 +131,6 @@
       "comment" : "label for the Unicode variation selector that forces to draw the character in the text style",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Текстов стил"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -134,7 +140,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text-Stil"
+            "value" : "Textstil"
           }
         },
         "en" : {
@@ -152,19 +158,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estilo Texto"
+            "value" : "Estilo de texto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Style de Texte"
+            "value" : "Style de texte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टेक्स्ट शैली"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szövegstílus"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stile Testo"
+            "value" : "Stile testo"
           }
         },
         "ja" : {
@@ -200,13 +218,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стиль Текста"
+            "value" : "Стиль текста"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Metin Biçemi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текстовий стиль"
           }
         },
         "zh-Hans" : {
@@ -233,16 +257,10 @@
       "comment" : "label for Unicode emoji modifier applying the skin tone to the character",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Тен на кожата III"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skin Tone III"
+            "value" : "Odstín pleti III"
           }
         },
         "de" : {
@@ -273,6 +291,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ton de chair III"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "त्वचा रंग III"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "III. típusú bőrtónus"
           }
         },
         "it" : {
@@ -323,6 +353,12 @@
             "value" : "Ten Rengi III"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тон шкіри III"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -347,16 +383,10 @@
       "comment" : "label for Unicode emoji modifier applying the skin tone to the character",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Тен на кожата IV"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skin Tone IV"
+            "value" : "Odstín pleti IV"
           }
         },
         "de" : {
@@ -387,6 +417,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ton de chair IV"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "त्वचा रंग IV"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IV. típusú bőrtónus"
           }
         },
         "it" : {
@@ -437,6 +479,12 @@
             "value" : "Ten Rengi IV"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тон шкіри IV"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -461,16 +509,10 @@
       "comment" : "label for Unicode emoji modifier applying the skin tone to the character",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цвят на кожата V"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skin Tone V"
+            "value" : "Odstín pleti V"
           }
         },
         "de" : {
@@ -501,6 +543,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ton de chair V"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "त्वचा रंग V"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V. típusú bőrtónus"
           }
         },
         "it" : {
@@ -551,6 +605,12 @@
             "value" : "Ten Rengi V"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тон шкіри V"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -575,16 +635,10 @@
       "comment" : "label for Unicode emoji modifier applying the skin tone to the character",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цвят на кожата VI"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skin Tone VI"
+            "value" : "Odstín pleti VI"
           }
         },
         "de" : {
@@ -615,6 +669,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ton de chair VI"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "त्वचा रंग VI"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VI. típusú bőrtónus"
           }
         },
         "it" : {
@@ -665,6 +731,12 @@
             "value" : "Ten Rengi VI"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тон шкіри VI"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -689,16 +761,10 @@
       "comment" : "label for Unicode emoji modifier applying the skin tone to the character",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цвят на кожата I-II"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skin Tone I-II"
+            "value" : "Odstín pleti I-II"
           }
         },
         "de" : {
@@ -729,6 +795,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ton de chair I-II"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "त्वचा रंग I-II"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I–II. típusú bőrtónus"
           }
         },
         "it" : {
@@ -779,6 +857,12 @@
             "value" : "Ten Rengi I-II"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тон шкіри I–II"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -802,12 +886,6 @@
     "Variant" : {
       "comment" : "label for general Unicode variation selectors",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вариант"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -836,6 +914,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Variante"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वेरिएंट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Változat"
           }
         },
         "it" : {
@@ -884,6 +974,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Varyant"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Варіант"
           }
         },
         "zh-Hans" : {

@@ -45,25 +45,19 @@ struct ExportSettingsView: View {
         
         VStack(alignment: .leading) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Export Settings", tableName: "SettingsPorting")
+                Text("Export Settings", tableName: "SettingsPorting", comment: "view title")
                     .font(.system(size: 14, weight: .semibold))
-                Text("Export selected settings as an archive to allow importing into other computers.", tableName: "SettingsPorting")
+                Text("Export the selected settings as an archive that you can import on other Macs.", tableName: "SettingsPorting")
+                    .controlSize(.small)
+                    .foregroundStyle(.secondary)
             }
             .padding(.bottom, 12)
             
             PortableTypesView(types: $types, includedTypes: self.includedTypes)
             
-            SubmitButtonGroup(.init("Action.export.label", defaultValue: "Export…"), helpAnchor: "howto_port_settings") {
-                do {
-                    self.document = try PortableSettingsDocument(including: self.types)
-                } catch {
-                    self.error = error
-                    return
-                }
-                self.isFileExporterPresented = true
-            }
-            .disabled(self.types.isEmpty)
-            .padding(.top)
+            SubmitButtonGroup(.init("Action.export.ellipsis.label", defaultValue: "Export…"), helpAnchor: "howto_port_settings", action: self.exportSettings)
+                .disabled(self.selectedTypes.isEmpty)
+                .padding(.top)
         }
         .fileExporter(isPresented: $isFileExporterPresented, document: self.document, contentTypes: [.cotSettings], defaultFilename: nil) { result in
             self.document = nil
@@ -75,10 +69,29 @@ struct ExportSettingsView: View {
             }
         } onCancellation: {
             self.document = nil
-            self.dismiss()
         }
         .alert(error: $error)
-        .frame(width: 340)
+    }
+    
+    
+    /// The selected types among the displayed ones.
+    private var selectedTypes: Types {
+        
+        self.types.intersection(Types(self.includedTypes.keys))
+    }
+    
+    
+    /// Exports the selected settings.
+    private func exportSettings() {
+        
+        do {
+            self.document = try PortableSettingsDocument(including: self.selectedTypes)
+        } catch {
+            self.error = error
+            return
+        }
+        
+        self.isFileExporterPresented = true
     }
 }
 
@@ -87,7 +100,6 @@ struct ImportSettingsView: View {
     
     typealias Types = PortableSettingsDocument.SettingTypes
     
-    var name: String
     var document: PortableSettingsDocument
     
     
@@ -101,7 +113,7 @@ struct ImportSettingsView: View {
     var body: some View {
         
         VStack(alignment: .leading, spacing: 8) {
-            Text(self.name)
+            Text("Import Settings", tableName: "SettingsPorting", comment: "view title")
                 .font(.system(size: 14, weight: .semibold))
             
             if let documentError {
@@ -110,19 +122,12 @@ struct ImportSettingsView: View {
             }
             
             Text("Select the items to import:", tableName: "SettingsPorting")
+                .zIndex(1)
             PortableTypesView(types: $types, includedTypes: self.document.bundledSettings)
             
-            SubmitButtonGroup(.init("Action.import.ellipsis.label", defaultValue: "Import…"), helpAnchor: "howto_port_settings") {
-                do {
-                    try self.document.applySettings(types: self.types)
-                } catch {
-                    self.error = error
-                    return
-                }
-                self.dismiss()
-            }
-            .disabled(self.types.isEmpty)
-            .padding(.top)
+            SubmitButtonGroup(.init("Action.import.ellipsis.label", defaultValue: "Import…"), helpAnchor: "howto_port_settings", action: self.importSettings)
+                .disabled(self.selectedTypes.isEmpty)
+                .padding(.top)
         }
         .onAppear {
             self.documentError = nil
@@ -133,7 +138,27 @@ struct ImportSettingsView: View {
             }
         }
         .alert(error: $error)
-        .frame(width: 340)
+    }
+    
+    
+    /// The selected types among the displayed ones.
+    private var selectedTypes: Types {
+        
+        self.types.intersection(Types(self.document.bundledSettings.keys))
+    }
+    
+    
+    /// Imports the selected settings.
+    private func importSettings() {
+        
+        do {
+            try self.document.applySettings(types: self.selectedTypes)
+        } catch {
+            self.error = error
+            return
+        }
+        
+        self.dismiss()
     }
     
     
@@ -178,27 +203,29 @@ private struct PortableTypesView: View {
     
     var body: some View {
         
-        VStack(alignment: .leading, spacing: 8) {
-            Toggle(isOn: $types.bind(.settings)) {
-                Text(.init("SettingTypes.settings.label", defaultValue: "Settings", table: "SettingsPorting"))
-                Text(.init("SettingTypes.settings.description", defaultValue: "All settings in the Settings window", table: "SettingsPorting"))
+        Form {
+            if self.includedTypes[.settings] != nil {
+                Toggle(isOn: $types.bind(.settings)) {
+                    Text(.init("SettingTypes.settings.label", defaultValue: "Settings", table: "SettingsPorting"))
+                    Text(.init("SettingTypes.settings.description", defaultValue: "All settings in the Settings window", table: "SettingsPorting"))
+                }
             }
             
-            if let names = self.includedTypes[.themes], !names.isEmpty {
+            if let names = self.includedTypes[.themes] {
                 Toggle(isOn: $types.bind(.themes)) {
                     Text(.init("SettingTypes.themes.label", defaultValue: "Themes", table: "SettingsPorting"))
                     Text("\(names.count) custom themes", tableName: "SettingsPorting")
                 }
             }
             
-            if let names = self.includedTypes[.syntaxes], !names.isEmpty {
+            if let names = self.includedTypes[.syntaxes] {
                 Toggle(isOn: $types.bind(.syntaxes)) {
                     Text(.init("SettingTypes.syntaxes.label", defaultValue: "Syntaxes", table: "SettingsPorting"))
                     Text("\(names.count) custom syntaxes", tableName: "SettingsPorting")
                 }
             }
             
-            if let names = self.includedTypes[.replacements], !names.isEmpty {
+            if let names = self.includedTypes[.replacements] {
                 Toggle(isOn: $types.bind(.replacements)) {
                     Text(.init("SettingTypes.replacements.label", defaultValue: "Multiple Replace Definitions", table: "SettingsPorting"))
                     Text("\(names.count) definitions", tableName: "SettingsPorting",
@@ -206,7 +233,7 @@ private struct PortableTypesView: View {
                 }
             }
             
-            if let names = self.includedTypes[.fileScopes], !names.isEmpty {
+            if let names = self.includedTypes[.fileScopes] {
                 Toggle(isOn: $types.bind(.fileScopes)) {
                     Text(.init("SettingTypes.fileScopes.label", defaultValue: "File Scopes", table: "SettingsPorting"))
                     Text("\(names.count) items", tableName: "SettingsPorting",
@@ -215,6 +242,9 @@ private struct PortableTypesView: View {
             }
         }
         .monospacedDigit()
+        .formStyle(.grouped)
+        .scrollBounceBehavior(.basedOnSize)
+        .padding(-20)  // cancel paddings automatically added to grouped form (2026-09, macOS 26)
     }
 }
 
@@ -254,6 +284,6 @@ extension PortableSettingsDocument.Error: LocalizedError {
     var document = try! PortableSettingsDocument(including: .all)
     document.info.version = Version(6, 0, 0)
     
-    return ImportSettingsView(name: "Untitled", document: document)
+    return ImportSettingsView(document: document)
         .scenePadding()
 }

@@ -2,19 +2,13 @@
   "sourceLanguage" : "en",
   "strings" : {
     "New CotEditor Window Containing Selection" : {
-      "comment" : "Refer to how Apple translates “New TextEdit Window Containing Selection”",
+      "comment" : "refer to Apple’s translation of “New TextEdit Window Containing Selection”",
       "extractionState" : "manual",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нов CotEditor прозорец, съдържащ селекция"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nové okno CotEditoru s výběrem"
+            "value" : "Nové okno CotEditoru s výběrem"
           }
         },
         "de" : {
@@ -32,19 +26,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir fichero en CotEditor"
+            "value" : "Ventana de CotEditor con selección"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nouveau document CotEditor avec la sélection"
+            "value" : "Nouvelle fenêtre de CotEditor contenant la sélection"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चयन वाली नई CotEditor विंडो"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kijelölést tartalmazó új CotEditor-ablak"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nuova finestra TextEdit contenente selezione"
+            "value" : "Nuova finestra CotEditor contenente selezione"
           }
         },
         "ja" : {
@@ -74,31 +80,37 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nova Janela do CotEditor Contendo Seleção"
+            "value" : "Nova Janela do CotEditor com Seleção"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Новое окно CotEditor, которое содержит выделенное"
+            "value" : "Открыть выбранное в новом окне CotEditor"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçimi İçeren Yeni CotEditor Belgesi"
+            "value" : "Seçimi İçeren Yeni CotEditor Penceresi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нове вікно CotEditor з вибраним"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用选中内容创建新的CotEditor窗口"
+            "value" : "新CotEditor窗口包含所选内容"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用選中的內容創建新的CotEditor文件"
+            "value" : "新增包含所選範圍的CotEditor視窗"
           }
         },
         "zh-HK" : {
@@ -112,16 +124,10 @@
     "Open in CotEditor" : {
       "extractionState" : "manual",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отвори в CotEditor"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřít v CotEditoru"
+            "value" : "Otevřít v CotEditoru"
           }
         },
         "de" : {
@@ -146,6 +152,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir dans CotEditor"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CotEditor में खोलें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megnyitás a CotEditorban"
           }
         },
         "it" : {
@@ -194,6 +212,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CotEditor’de Aç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити в CotEditor"
           }
         },
         "zh-Hans" : {

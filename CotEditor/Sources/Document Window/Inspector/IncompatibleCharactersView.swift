@@ -49,7 +49,7 @@ struct IncompatibleCharactersView: View {
         var sortOrder: [KeyPathComparator<Item>] = []  { didSet { self.items.sort(using: self.sortOrder) } }
         private(set) var state: State = .idle
         
-        private var document: Document?
+        private var document: TextDocument?
         private var scanRevision = 0
         
         private var task: Task<Void, any Error>?
@@ -58,7 +58,7 @@ struct IncompatibleCharactersView: View {
     }
     
     
-    var document: Document?
+    var document: TextDocument?
     
     @State var model = Model()
     
@@ -76,7 +76,7 @@ struct IncompatibleCharactersView: View {
                 .accessibilityRemoveTraits(.isHeader)
             
             if self.model.state == .scanning(initial: true) {
-                Text("Scanning incompatible characters…", tableName: "Document")
+                Text("Scanning for incompatible characters…", tableName: "Document", comment: "progress message")
             } else if !self.model.items.isEmpty {
                 Text("Found \(self.model.items.count) incompatible characters.", tableName: "Document",
                      comment: "%lld is the number of characters.")
@@ -87,7 +87,7 @@ struct IncompatibleCharactersView: View {
             
             if !self.model.items.isEmpty {
                 Table(self.model.items, selection: $selection, sortOrder: $sortOrder) {
-                    TableColumn(.init("Line", table: "Document", comment: "table column header"), value: \.lowerBound) {
+                    TableColumn(.init("Line", table: "Document", comment: "noun; table column header"), value: \.lowerBound) {
                         // calculate the line number first at this point to postpone the high cost processing as much as possible
                         if let line = self.model.lineNumber(at: $0.lowerBound) {
                             Text(line, format: .number)
@@ -96,10 +96,11 @@ struct IncompatibleCharactersView: View {
                     }
                     .alignment(.trailing)
                     
-                    TableColumn(.init("Character", table: "Document", comment: "table column header"), value: \.value.character) {
+                    TableColumn(.init("Character", table: "Document", comment: "noun; table column header"), value: \.value.character) {
                         let character = $0.value.character
                         let invisibleCategories: Set<Unicode.GeneralCategory> = [
                             .control,
+                            .format,
                             .spaceSeparator,
                             .lineSeparator,
                             .paragraphSeparator,
@@ -114,7 +115,7 @@ struct IncompatibleCharactersView: View {
                         }
                     }
                     
-                    TableColumn(.init("Converted", table: "Document", comment: "table column header for converted character"), sortUsing: KeyPathComparator(\.value.converted)) {
+                    TableColumn(.init("Converted", table: "Document", comment: "noun; table column header for converted character"), sortUsing: KeyPathComparator(\.value.converted)) {
                         if let converted = $0.value.converted {
                             Text(converted)
                         }
@@ -122,7 +123,7 @@ struct IncompatibleCharactersView: View {
                 }
                 .tableStyle(.bordered)
                 .padding(-1)  // remove border
-                .clipShape(.rect(cornerRadius: 8, style: .continuous))
+                .clipShape(.rect(cornerRadius: 8))
                 .onChange(of: self.selection) { _, newValue in
                     self.model.selectItem(id: newValue)
                 }
@@ -180,7 +181,7 @@ private extension IncompatibleCharactersView.Model {
     /// Updates the document.
     ///
     /// - Parameter document: The new document.
-    func updateDocument(_ document: Document?) {
+    func updateDocument(_ document: TextDocument?) {
         
         guard self.document !== document else { return }
         
@@ -260,8 +261,11 @@ private extension IncompatibleCharactersView.Model {
                 }
             }
             
-            let items = try await Self.scan(string, encoding: encoding)
-            try Task.checkCancellation()
+            let items: [Item] = try await { @concurrent () async throws(CancellationError) in
+                try string.charactersIncompatible(with: encoding)
+            }()
+            
+            guard !Task.isCancelled else { throw CancellationError() }
             
             guard
                 self.scanRevision == scanRevision,
@@ -271,19 +275,6 @@ private extension IncompatibleCharactersView.Model {
             self.items = items.sorted(using: self.sortOrder)
             document.textView?.updateBackgroundColor(.unemphasizedSelectedTextBackgroundColor, ranges: items.map(\.range))
         }
-    }
-    
-    
-    /// Scans the string for characters incompatible with the target encoding.
-    ///
-    /// - Parameters:
-    ///   - string: The string to scan.
-    ///   - encoding: The target encoding.
-    /// - Returns: An array of Item.
-    /// - Throws: `CancellationError`
-    @concurrent private static func scan(_ string: String, encoding: String.Encoding) async throws -> [Item] {
-        
-        try string.charactersIncompatible(with: encoding)
     }
 }
 

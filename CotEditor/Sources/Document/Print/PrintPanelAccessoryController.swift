@@ -1,5 +1,5 @@
 //
-//  PrintAccessoryViewController.swift
+//  PrintPanelAccessoryController.swift
 //
 //  CotEditor
 //  https://coteditor.com
@@ -136,6 +136,20 @@ final class PrintPanelAccessoryController: NSViewController, NSPrintPanelAccesso
     }
     
     
+    /// Validates the value for `fontSize` through the key-value coding.
+    ///
+    /// - Parameters:
+    ///   - ioValue: The new value to validate.
+    /// - Throws: Nothing actually, but the key-value coding requires the throwing signature.
+    @objc func validateFontSize(_ ioValue: AutoreleasingUnsafeMutablePointer<AnyObject?>) throws {
+        
+        // keep the current font size when the field is cleared
+        if ioValue.pointee == nil {
+            ioValue.pointee = self.fontSize as NSNumber
+        }
+    }
+    
+    
     // MARK: NSPrintPanelAccessorizing Protocol
     
     /// Returns a set of key paths that might affect the built-in print preview.
@@ -236,7 +250,7 @@ final class PrintPanelAccessoryController: NSViewController, NSPrintPanelAccesso
         popUpButton.addItem(withTitle: ThemeName.blackAndWhite)
         
         popUpButton.menu?.addItem(.separator())
-        popUpButton.menu?.addItem(.sectionHeader(title: String(localized: "Theme", table: "PrintAccessory", comment: "menu header")))
+        popUpButton.menu?.addItem(.sectionHeader(title: String(localized: "Theme", table: "PrintAccessory", comment: "menu item header")))
         
         for themeName in themeNames {
             popUpButton.addItem(withTitle: themeName)
@@ -470,15 +484,18 @@ private extension PrintInfoType {
             case .printDate:
                 String(localized: "PrintInfoType.printDate.label",
                        defaultValue: "Print Date",
-                       table: "PrintAccessory")
+                       table: "PrintAccessory",
+                       comment: "noun; the date the document is printed")
             case .lastModifiedDate:
                 String(localized: "PrintInfoType.lastModifiedDate.label",
                        defaultValue: "Last Modified Date",
-                       table: "PrintAccessory")
+                       table: "PrintAccessory",
+                       comment: "refer to Apple’s translation")
             case .pageNumber:
                 String(localized: "PrintInfoType.pageNumber.label",
                        defaultValue: "Page Number",
-                       table: "PrintAccessory")
+                       table: "PrintAccessory",
+                       comment: "refer to Apple’s translation")
         }
     }
     

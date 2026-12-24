@@ -1,19 +1,13 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Duplicated syntaxes" : {
+    "Duplicate syntaxes" : {
       "comment" : "table column header",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дублиран синтаксис"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplikované syntaxe"
+            "value" : "Duplicitní syntaxe"
           }
         },
         "de" : {
@@ -25,7 +19,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Duplicated syntaxes"
+            "value" : "Duplicate syntaxes"
           }
         },
         "es" : {
@@ -38,6 +32,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Syntaxes dupliquées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डुप्लिकेट सिंटैक्स"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ütköző szintaxisok"
           }
         },
         "it" : {
@@ -55,7 +61,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "복제된 구문"
+            "value" : "중복된 구문"
           }
         },
         "nl" : {
@@ -79,13 +85,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дублирующий синтаксис"
+            "value" : "Дублирующиеся синтаксисы"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yinelenmiş Sözdizimleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дубльовані синтаксиси"
           }
         },
         "zh-Hans" : {
@@ -111,12 +123,6 @@
     "Extension" : {
       "comment" : "heading",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Разширение"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -147,6 +153,18 @@
             "value" : "Extension"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक्सटेंशन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiterjesztés"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
@@ -162,7 +180,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "확장"
+            "value" : "확장자"
           }
         },
         "nl" : {
@@ -174,7 +192,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozszerzenia"
+            "value" : "Rozszerzenie"
           }
         },
         "pt" : {
@@ -193,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uzantı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розширення"
           }
         },
         "zh-Hans" : {
@@ -218,12 +242,6 @@
     "Filename" : {
       "comment" : "heading",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Име на файл"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -252,6 +270,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom du fichier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल नाम"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájlnév"
           }
         },
         "it" : {
@@ -302,10 +332,16 @@
             "value" : "Dosya Adı"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імʼя файлу"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "檔案名稱"
+            "value" : "文件名"
           }
         },
         "zh-Hant" : {
@@ -325,12 +361,6 @@
     "Interpreter" : {
       "comment" : "heading",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Преводач"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -361,10 +391,22 @@
             "value" : "Interpréteur"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंटरप्रेटर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Értelmező"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interpreti"
+            "value" : "Interprete"
           }
         },
         "ja" : {
@@ -388,25 +430,31 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interpterer"
+            "value" : "Interpreter"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Intérpretes"
+            "value" : "Intérprete"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Переводчик"
+            "value" : "Интерпретатор"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yorumlayıcı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інтерпретатор"
           }
         },
         "zh-Hans" : {
@@ -429,15 +477,128 @@
         }
       }
     },
+    "Syntax in use" : {
+      "comment" : "table column header",
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použitá syntaxe"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angewandte Syntax"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syntax in use"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sintaxis usada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syntaxe utilisée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उपयोग किया सिंटैक्स"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Használt szintaxis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sintassi usata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用するシンタックス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용된 구문"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruikte syntaxis"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyta składnia"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sintaxe usada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используемый синтаксис"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanılan Sözdizimi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використаний синтаксис"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用语法"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用的文法定義"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用的語法"
+          }
+        }
+      }
+    },
     "Syntax Mapping Conflicts" : {
       "comment" : "heading",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Конфликти при картографиране на синтаксис"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -459,13 +620,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conflictos de mapeo de sintaxis"
+            "value" : "Conflictos de asignación de sintaxis"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conflits des Associations de Syntaxes"
+            "value" : "Conflits des associations de syntaxes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिंटैक्स मैपिंग विरोध"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fájltársítási ütközések"
           }
         },
         "it" : {
@@ -516,6 +689,12 @@
             "value" : "Sözdizimi Eşlemleme Çakışmaları"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфлікти зіставлення синтаксисів"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -538,12 +717,6 @@
     },
     "The following file mapping rules are registered in multiple syntaxes. CotEditor uses the first syntax automatically. To resolve conflicts, edit each syntax definition." : {
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Следните правила за съпоставяне на файлове са регистрирани в множество синтаксиси. CotEditor използва първия синтаксис автоматично. За да разрешите конфликти, редактирайте всяка дефиниция на синтаксис."
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -565,19 +738,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las siguientes reglas de asignación de archivos están registradas en varias sintaxis. CotEditor utiliza la primera sintaxis automáticamente. Para resolver conflictos, edite cada definición de sintaxis."
+            "value" : "Las siguientes reglas de asignación de archivos están registradas en varias sintaxis. CotEditor utiliza la primera sintaxis automáticamente. Para resolver conflictos, edita cada definición de sintaxis."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les règles d’association de fichiers suivantes sont déclarées dans plusieurs syntaxes. CotEditor utilise la première syntaxe automatiquement. Pour résoudre les conflits, éditez chaque syntaxe."
+            "value" : "Les règles d’association de fichiers suivantes sont déclarées dans plusieurs syntaxes. CotEditor utilise la première syntaxe automatiquement. Pour résoudre les conflits, modifiez chaque syntaxe."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "निम्नलिखित फ़ाइल मैपिंग नियम कई सिंटैक्स में पंजीकृत हैं। CotEditor स्वचालित रूप से पहले सिंटैक्स का उपयोग करता है। विरोध हल करने के लिए, प्रत्येक सिंटैक्स परिभाषा संपादित करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az alábbi fájltársítási szabályok több szintaxisban is szerepelnek. A CotEditor automatikusan az elsőt használja. Az ütközések feloldásához szerkessze egyenként a szintaxisdefiníciókat."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le regole di mappatura del file che seguono sono registrate in più sintassi. CotEditor userà la prima sintassi. Per risolvere i conflitti, modificare le definizioni di ciascuna sintassi."
+            "value" : "Le seguenti regole di mappatura dei file sono registrate in più sintassi. CotEditor usa automaticamente la prima sintassi. Per risolvere i conflitti, modifica la definizione di ciascuna sintassi."
           }
         },
         "ja" : {
@@ -595,7 +780,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De volgende regels voor bestandskoppeling zijn geregistreerd in meerdere syntaxis. CotEditor gebruikt automatisch de eerste syntaxis. Bewerk elke syntaxdefinitie om conflicten op te lossen."
+            "value" : "De volgende regels voor bestandskoppeling zijn geregistreerd in meerdere syntaxen. CotEditor gebruikt automatisch de eerste syntaxis. Bewerk elke syntaxisdefinitie om conflicten op te lossen."
           }
         },
         "pl" : {
@@ -622,6 +807,12 @@
             "value" : "Aşağıdaki dosya eşlemleme kuralları birden çok sözdiziminde kayıtlıdır. CotEditor, kendiliğinden ilk sözdizimini kullanır. Çakışmaları çözmek için her bir sözdizimi tanımını düzenleyin."
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наведені нижче правила зіставлення файлів зареєстровані для кількох синтаксисів. CotEditor автоматично використовує перший синтаксис. Щоб усунути конфлікти, відредагуйте визначення кожного синтаксису."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -637,114 +828,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "以下檔案對應規則使用了多個語法註冊。CotEditor自動使用第一個語法。如要解決衝突，請編輯每個語法定義。"
-          }
-        }
-      }
-    },
-    "Used syntax" : {
-      "comment" : "table column header",
-      "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Използван синтаксис"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Použitá syntaxe"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Angewandte Syntax"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Used syntax"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sintaxis usada"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Syntaxe utilisée"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sintassi usate"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用するシンタックス"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "사용된 구문"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gebruikte syntaxis"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Użyta składnia"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sintaxe usada"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Используемый синтаксис"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kullanılan Sözdizimi"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已使用语法"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已使用的文法定義"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用的語法"
+            "value" : "以下檔案對應規則於多個語法中註冊。CotEditor會自動使用第一個語法。如要解決衝突，請編輯每個語法定義。"
           }
         }
       }

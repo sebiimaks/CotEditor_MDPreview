@@ -31,6 +31,7 @@ struct NavigationBar: View {
     
     @Bindable var outlineNavigator: OutlineNavigator
     var splitState: SplitState
+    var isOpaque: Bool
     
     
     var body: some View {
@@ -39,12 +40,12 @@ struct NavigationBar: View {
             Button {
                 NSApp.sendAction(#selector(DocumentViewController.closeSplitTextView), to: nil, from: self.outlineNavigator.textView)
             } label: {
-                Label(.init("Close Split Editor", table: "Document", comment: "accessibility label for button"), systemImage: "xmark")
+                Label(.init("Close Split Editor", table: "Document", comment: "verb; button"), systemImage: "xmark")
                     .frame(width: 18)
                     .frame(maxHeight: .infinity, alignment: .center)
             }
             .labelStyle(.iconOnly)
-            .help(.init("Close split editor", table: "Document", comment: "tooltip for button"))
+            .help(.init("Close split editor", table: "Document", comment: "verb; tooltip"))
             .symbolEffect(.disappear, isActive: !self.splitState.canClose)
             .opacity(self.splitState.canClose ? 1 : 0)
             .disabled(!self.splitState.canClose)
@@ -64,24 +65,19 @@ struct NavigationBar: View {
             Button {
                 NSApp.sendAction(#selector(DocumentViewController.openSplitTextView), to: nil, from: self.outlineNavigator.textView)
             } label: {
-                Label(.init("Split Editor", table: "Document", comment: "accessibility label for button"), image: .splitAdd)
+                Label(.init("Split Editor", table: "Document", comment: "verb; button; split the editor pane"), image: .splitAdd)
                     .frame(width: 18)
                     .frame(maxHeight: .infinity, alignment: .center)
             }
             .rotationEffect(.degrees(self.splitState.isVertical ? -90 : 0))
             .labelStyle(.iconOnly)
-            .help(.init("Split editor", table: "Document", comment: "tooltip for button"))
+            .help(.init("Split editor", table: "Document", comment: "verb; tooltip; split the editor pane"))
             .contextMenu {
-                Button {
+                Button(self.splitState.isVertical
+                       ? .init("Stack Editors Horizontally", table: "MainMenu", comment: "verb; menu item")
+                       : .init("Stack Editors Vertically", table: "MainMenu", comment: "verb; menu item"))
+                {
                     NSApp.sendAction(#selector(DocumentViewController.toggleSplitOrientation), to: nil, from: nil)
-                } label: {
-                    if self.splitState.isVertical {
-                        Label(.init("Stack Editors Horizontally", table: "MainMenu"),
-                              systemImage: "rectangle.split.1x2")
-                    } else {
-                        Label(.init("Stack Editors Vertically", table: "MainMenu"),
-                              systemImage: "rectangle.split.2x1")
-                    }
                 }
             }
         }
@@ -89,7 +85,7 @@ struct NavigationBar: View {
         .controlSize(.small)
         .padding(.horizontal, 4)
         .frame(height: 24)
-        .background(.windowBackground)
+        .background(.windowBackground.opacity(self.isOpaque ? 1 : 0))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(.init("Navigation Bar", table: "Document", comment: "accessibility label"))
     }
@@ -109,17 +105,7 @@ private struct OutlineNavigationView: View {
         HStack {
             if let items = self.navigator.items {
                 if !items.isEmpty {
-                    HStack(spacing: 0) {
-                        if self.navigator.isVerticalOrientation {
-                            self.nextButton(systemImage: "chevron.left")
-                            self.previousButton(systemImage: "chevron.right")
-                        } else {
-                            self.previousButton(systemImage: "chevron.up")
-                            self.nextButton(systemImage: "chevron.down")
-                        }
-                    }
-                    .fontWeight(.medium)
-                    .labelStyle(.iconOnly)
+                    OutlineNavigationButtons(navigator: self.navigator)
                     
                     // Use AppKit-based picker to open programmatically (2024-05, macOS 14).
                     OutlinePicker(items: items, selection: $navigator.selection, isPresented: $navigator.isOutlinePickerPresented) {
@@ -128,7 +114,7 @@ private struct OutlineNavigationView: View {
                     .accessibilityLabel(.init("Outline Menu", table: "Document", comment: "accessibility label"))
                 }
             } else if self.isLongExtraction {
-                Text("Extracting Outline…", tableName: "Document")
+                Text("Extracting Outline…", tableName: "Document", comment: "progress message")
                     .foregroundStyle(.secondary)
             }
         }
@@ -148,6 +134,28 @@ private struct OutlineNavigationView: View {
                 self.isLongExtraction = false
             }
         }
+    }
+}
+
+
+private struct OutlineNavigationButtons: View {
+    
+    var navigator: OutlineNavigator
+    
+    
+    var body: some View {
+        
+        HStack(spacing: 0) {
+            if self.navigator.isVerticalOrientation {
+                self.nextButton(systemImage: "chevron.left")
+                self.previousButton(systemImage: "chevron.right")
+            } else {
+                self.previousButton(systemImage: "chevron.up")
+                self.nextButton(systemImage: "chevron.down")
+            }
+        }
+        .fontWeight(.medium)
+        .labelStyle(.iconOnly)
     }
     
     
@@ -187,6 +195,6 @@ private struct OutlineNavigationView: View {
         OutlineItem(title: "Heading 2", range: .notFound),
     ]
     
-    return NavigationBar(outlineNavigator: navigator, splitState: SplitState(canClose: true))
+    return NavigationBar(outlineNavigator: navigator, splitState: SplitState(canClose: true), isOpaque: true)
         .frame(width: 300)
 }

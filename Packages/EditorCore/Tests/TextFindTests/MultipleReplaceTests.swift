@@ -25,6 +25,7 @@
 //
 
 import Foundation
+import LineEnding
 import Testing
 @testable import TextFind
 
@@ -171,6 +172,23 @@ struct MultipleReplaceTests {
     }
     
     
+    /// Normalizes inserted text before the next rule without changing unmatched line endings.
+    ///
+    /// - Throws: `CancellationError`.
+    @Test func replaceNormalizesLineEndingsBetweenRules() throws {
+        
+        let definition = MultipleReplace(replacements: [
+            .init(findString: #"dog\Rcow"#, replacementString: "$0", usesRegularExpression: true),
+            .init(findString: #"dog\ncow"#, replacementString: #"cat\r"#, usesRegularExpression: true),
+        ])
+        
+        let result = try definition.replace(string: "before\r|dog\r\ncow|after\r",
+                                            ranges: [NSRange(0..<0)], inSelection: false, lineEnding: .lf)
+        
+        #expect(result.string == "before\r|cat\n|after\r")
+    }
+    
+    
     @Test func ignoreDisabledAndInvalidRules() throws {
         
         let definition = MultipleReplace(replacements: [
@@ -183,6 +201,22 @@ struct MultipleReplaceTests {
         let result = try definition.replace(string: string, ranges: [NSRange(0..<0)], inSelection: false)
         
         #expect(result.string == "hello earth")
+    }
+    
+    
+    /// Treats line endings in find strings as the line ending of the document.
+    ///
+    /// - Throws: A cancellation error.
+    @Test func lineEndingInFindString() throws {
+        
+        let definition = MultipleReplace(replacements: [.init(findString: "a\nb", replacementString: "Z")])
+        let string = "a\r\nb"
+        
+        let result = try definition.replace(string: string, ranges: [NSRange(0..<0)], inSelection: false, lineEnding: .crlf)
+        let ranges = try definition.find(string: string, ranges: [NSRange(0..<0)], inSelection: false, lineEnding: .crlf)
+        
+        #expect(result.string == "Z")
+        #expect(ranges == [NSRange(0..<4)])
     }
     
     
@@ -200,6 +234,44 @@ struct MultipleReplaceTests {
         #expect(ranges[0] == NSRange(location: 0, length: 3))
         #expect(ranges[1] == NSRange(location: 8, length: 3))
         #expect(ranges[2] == NSRange(location: 4, length: 3))
+    }
+    
+    
+    @Test func replaceCancellationByTask() async throws {
+        
+        let definition = MultipleReplace(replacements: [
+            .init(findString: "a", replacementString: "b", usesRegularExpression: true),
+        ])
+        
+        let task = Task {
+            while !Task.isCancelled {
+                await Task.yield()
+            }
+            
+            _ = try definition.replace(string: "aaa", ranges: [NSRange(0..<0)], inSelection: false)
+        }
+        task.cancel()
+        
+        await #expect(throws: CancellationError.self) { try await task.value }
+    }
+    
+    
+    @Test func findCancellationByTask() async throws {
+        
+        let definition = MultipleReplace(replacements: [
+            .init(findString: "a", usesRegularExpression: true),
+        ])
+        
+        let task = Task {
+            while !Task.isCancelled {
+                await Task.yield()
+            }
+            
+            _ = try definition.find(string: "aaa", ranges: [NSRange(0..<0)], inSelection: false)
+        }
+        task.cancel()
+        
+        await #expect(throws: CancellationError.self) { try await task.value }
     }
     
     

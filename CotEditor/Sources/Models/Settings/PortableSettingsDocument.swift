@@ -36,12 +36,17 @@ extension UTType {
 }
 
 
-struct PortableSettingsDocument: FileDocument {
+struct PortableSettingsDocument: FileDocument, Identifiable, Sendable {
     
-    struct Info: Equatable, Codable {
+    struct Info: Equatable, Codable, Sendable {
+        
+        static let filename = "Info.plist"
         
         var date: Date
         var version: Version
+        var machineName: String?
+        var userName: String?
+        var sourceID: UUID?
     }
     
     
@@ -67,9 +72,9 @@ struct PortableSettingsDocument: FileDocument {
     
     private enum WrapperKey {
         
-        static let info = "Info.plist"
         static let defaults = "Defaults.plist"
         static let shortcuts = "Shortcuts.plist"
+        static let textKeyBindings = "TextKeyBindings.plist"
         static let keyBindings = "KeyBindings"
         static let replacements = "Replacements"
         static let syntaxes = "Syntaxes"
@@ -81,9 +86,11 @@ struct PortableSettingsDocument: FileDocument {
     
     
     var info: Info
+    var id = UUID()
     
     var defaults: [String: PropertyListValue]
-    var keyBindings: Data?
+    var menuKeyBindings: Data?
+    var textKeyBindings: Data?
     var replacements: [String: any Persistable]
     var syntaxes: [String: any Persistable]
     var themes: [String: any Persistable]
@@ -93,7 +100,7 @@ struct PortableSettingsDocument: FileDocument {
         
         assert((try? fileURL.resourceValues(forKeys: [.contentTypeKey]))?.contentType == .cotSettings)
         
-        let file = try FileWrapper(url: fileURL)
+        let file = try FileWrapper(url: fileURL, options: [.immediate, .withoutMapping])
         
         try self.init(file: file)
     }
@@ -110,26 +117,43 @@ struct PortableSettingsDocument: FileDocument {
         guard
             file.isDirectory,
             let fileWrappers = file.fileWrappers,
-            let infoData = fileWrappers[WrapperKey.info]?.regularFileContents
+            let infoData = fileWrappers[Info.filename]?.fileContents
         else { throw CocoaError(.fileReadCorruptFile) }
         
         self.info = try PropertyListDecoder().decode(Info.self, from: infoData)
         
         guard
-            let defaultsData = fileWrappers[WrapperKey.defaults]?.regularFileContents,
+            let defaultsData = fileWrappers[WrapperKey.defaults]?.fileContents,
             let plist = try PropertyListSerialization.propertyList(from: defaultsData, format: nil) as? [String: Any]
         else { throw CocoaError(.propertyListReadCorrupt) }
         
-        self.defaults = plist.mapValues(PropertyListValue.init)
+        self.defaults = plist.compactMapValues(PropertyListValue.init)
         
-        self.keyBindings = fileWrappers[WrapperKey.keyBindings]?.fileWrappers?[WrapperKey.shortcuts]?.regularFileContents
-        self.replacements = fileWrappers[WrapperKey.replacements]?.fileWrappers?.compactMapValues(\.persistable) ?? [:]
-        self.syntaxes = fileWrappers[WrapperKey.syntaxes]?.fileWrappers?.compactMapValues(\.persistable) ?? [:]
-        self.themes = fileWrappers[WrapperKey.themes]?.fileWrappers?.compactMapValues(\.persistable) ?? [:]
+        let keyBindings = fileWrappers[WrapperKey.keyBindings]?.directoryContents
+        self.menuKeyBindings = keyBindings?[WrapperKey.shortcuts]?.fileContents
+        self.textKeyBindings = keyBindings?[WrapperKey.textKeyBindings]?.fileContents
+        self.replacements = fileWrappers[WrapperKey.replacements]?.persistableChildren ?? [:]
+        self.syntaxes = fileWrappers[WrapperKey.syntaxes]?.persistableChildren ?? [:]
+        self.themes = fileWrappers[WrapperKey.themes]?.persistableChildren ?? [:]
     }
     
     
+    /// Creates the archive package for a document export.
+    ///
+    /// - Parameter configuration: The framework's export configuration.
+    /// - Returns: The archive's file wrapper.
+    /// - Throws: An error if encoding the archive metadata or defaults fails.
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        
+        try self.fileWrapper()
+    }
+    
+    
+    /// Creates the file package representing the receiver.
+    ///
+    /// - Returns: The archive's file wrapper.
+    /// - Throws: An error if encoding the archive metadata or defaults fails.
+    func fileWrapper() throws -> FileWrapper {
         
         let encoder = PropertyListEncoder()
         encoder.outputFormat = .xml
@@ -141,14 +165,19 @@ struct PortableSettingsDocument: FileDocument {
         let defaultsWrapper = FileWrapper(regularFileWithContents: defaultsData)
         
         var dictionary: [String: FileWrapper] = [
-            WrapperKey.info: infoWrapper,
+            Info.filename: infoWrapper,
             WrapperKey.defaults: defaultsWrapper,
         ]
         
-        if let keyBindings {
-            dictionary[WrapperKey.keyBindings] = FileWrapper(directoryWithFileWrappers: [
-                WrapperKey.shortcuts: FileWrapper(regularFileWithContents: keyBindings),
-            ])
+        var keyBindingWrappers: [String: FileWrapper] = [:]
+        if let menuKeyBindings {
+            keyBindingWrappers[WrapperKey.shortcuts] = FileWrapper(regularFileWithContents: menuKeyBindings)
+        }
+        if let textKeyBindings {
+            keyBindingWrappers[WrapperKey.textKeyBindings] = FileWrapper(regularFileWithContents: textKeyBindings)
+        }
+        if !keyBindingWrappers.isEmpty {
+            dictionary[WrapperKey.keyBindings] = FileWrapper(directoryWithFileWrappers: keyBindingWrappers)
         }
         
         if !self.syntaxes.isEmpty {
@@ -170,15 +199,23 @@ struct PortableSettingsDocument: FileDocument {
     }
     
     
-    /// The mapping of setting types bundled in the receiver.
+    /// The mapping of setting types bundled in the receiver to the names of their items.
+    ///
+    /// Only the types that have something to import are included. `.settings` has no item names.
     var bundledSettings: [SettingTypes: [String]] {
         
-        [
+        var settings: [SettingTypes: [String]] = [
             .replacements: self.replacements.keys.sorted(),
             .syntaxes: self.syntaxes.keys.sorted(),
             .themes: self.themes.keys.sorted(),
-            .fileScopes: self.fileScopes.sorted()
-        ]
+            .fileScopes: self.fileScopes.sorted(),
+        ].filter { !$0.value.isEmpty }
+        
+        if !self.portableDefaults.isEmpty || self.menuKeyBindings != nil || self.textKeyBindings != nil {
+            settings[.settings] = []
+        }
+        
+        return settings
     }
     
     
@@ -191,10 +228,19 @@ struct PortableSettingsDocument: FileDocument {
     }
     
     
+    /// The defaults in the receiver that are applied as the general settings.
+    private var portableDefaults: [String: PropertyListValue] {
+        
+        let portableKeys = Set(DefaultSettings.portableKeys.map(\.rawValue))
+        
+        return self.defaults.filter { portableKeys.contains($0.key) }
+    }
+    
+    
     /// The names of file scopes bundled in the receiver.
     private var fileScopes: [String] {
         
-        switch self.defaults[DefaultKeys.folderFindSavedScopes.rawValue] {
+        switch self.defaults[DefaultKeys.folderFindSavedScopes] {
             case .dictionary(let dictionary):
                 Array(dictionary.keys)
             default:
@@ -206,18 +252,29 @@ struct PortableSettingsDocument: FileDocument {
 
 @MainActor extension PortableSettingsDocument {
     
-    /// The mapping of exportable setting types.
+    /// The mapping of exportable setting types to the names of their items.
+    ///
+    /// Only the types that have something to export are included. `.settings` has no item names.
     static var exportableSettings: [SettingTypes: [String]] {
         
-        [
+        var settings: [SettingTypes: [String]] = [
             .replacements: ReplacementManager.shared.userSettingNames,
             .syntaxes: SyntaxManager.shared.userSettingNames,
             .themes: ThemeManager.shared.userSettingNames,
             .fileScopes: Array(UserDefaults.standard[.folderFindSavedScopes].keys),
-        ]
+        ].filter { !$0.value.isEmpty }
+        settings[.settings] = []
+        
+        return settings
     }
     
     
+    /// Creates an archive of the selected settings in the current user environment.
+    ///
+    /// - Parameters:
+    ///   - types: The setting types to include.
+    ///   - userDefaults: The user defaults store from which settings are exported.
+    /// - Throws: An error if encoding the key binding settings fails.
     init(including types: SettingTypes, userDefaults: UserDefaults = .standard) throws {
         
         self.info = Info(date: .now, version: Bundle.main.version!)
@@ -231,10 +288,11 @@ struct PortableSettingsDocument: FileDocument {
         }
         
         self.defaults = userDefaults.dictionaryWithValues(forKeys: keys.map(\.rawValue))
-                .compactMapValues { ($0 is NSNull) ? nil : PropertyListValue($0) }
+            .compactMapValues(PropertyListValue.init)
         
         if types.contains(.settings) {
-            self.keyBindings = try KeyBindingManager.shared.userSettingsData()
+            self.menuKeyBindings = try KeyBindingManager.shared.userMenuSettingsData()
+            self.textKeyBindings = try KeyBindingManager.shared.userTextSettingsData()
         }
         
         self.replacements = types.contains(.replacements) ? ReplacementManager.shared.exportSettings() : [:]
@@ -258,7 +316,9 @@ struct PortableSettingsDocument: FileDocument {
         
         if types.contains(.syntaxes) {
             for (name, payload) in self.syntaxes {
-                try SyntaxManager.shared.importSetting(.payload(payload), name: name.deletingPathExtension, overwrite: true)
+                // -> Packages don't conform to `.data`.
+                let type = name.pathExtension.flatMap { UTType(filenameExtension: $0, conformingTo: .item) }
+                try SyntaxManager.shared.importSetting(.payload(payload), name: name.deletingPathExtension, type: type, overwrite: true)
             }
         }
         
@@ -269,13 +329,14 @@ struct PortableSettingsDocument: FileDocument {
         }
         
         if types.contains(.settings) {
-            let portableKeys = Set(DefaultSettings.portableKeys.map(\.rawValue))
-            let defaults = self.defaults.filter { portableKeys.contains($0.key) }
+            userDefaults.setValuesForKeys(self.portableDefaults.mapValues(\.any))
             
-            userDefaults.setValuesForKeys(defaults.mapValues(\.any))
-        }
-        if types.contains(.settings), let keyBindings {
-            try KeyBindingManager.shared.importSetting(data: keyBindings)
+            if let menuKeyBindings {
+                try KeyBindingManager.shared.importMenuSetting(data: menuKeyBindings)
+            }
+            if let textKeyBindings {
+                try KeyBindingManager.shared.importTextSetting(data: textKeyBindings)
+            }
         }
         
         if types.contains(.fileScopes),
@@ -291,17 +352,41 @@ struct PortableSettingsDocument: FileDocument {
 }
 
 
+extension PortableSettingsDocument.Info {
+    
+    /// Reads the metadata from an archive's information file.
+    ///
+    /// - Parameter fileURL: The URL of the archive's Info.plist file.
+    /// - Throws: An error if reading or decoding the metadata fails.
+    init(contentsOf fileURL: URL) throws {
+        
+        self = try PropertyListDecoder().decode(Self.self, from: Data(contentsOf: fileURL))
+    }
+}
+
+
 private extension FileWrapper {
+    
+    /// The contents of the regular file, or `nil` for the other types (`regularFileContents` raises an exception for them).
+    var fileContents: Data?  { self.isRegularFile ? self.regularFileContents : nil }
+    
+    
+    /// The child file wrappers of the directory, or `nil` for the other types (`fileWrappers` raises an exception for them).
+    var directoryContents: [String: FileWrapper]?  { self.isDirectory ? self.fileWrappers : nil }
+    
+    
+    /// The persisted representations of the child items except hidden files, keyed by filename.
+    var persistableChildren: [String: any Persistable] {
+        
+        (self.directoryContents ?? [:])
+            .filter { !$0.key.hasPrefix(".") }
+            .compactMapValues(\.persistable)
+    }
+    
     
     /// The persisted representation of the receiver, if supported for settings archives.
     var persistable: any Persistable? {
         
-        if self.isDirectory {
-            self
-        } else if self.isRegularFile {
-            self.regularFileContents
-        } else {
-            nil
-        }
+        self.isDirectory ? self : self.fileContents
     }
 }

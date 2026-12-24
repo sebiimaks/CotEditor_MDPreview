@@ -60,6 +60,7 @@ struct NSStringTests {
         #expect(("0\r\n0" as NSString).index(before: 1) == 0)
         #expect(("0\n" as NSString).index(before: 1) == 0)
         #expect(("0\n" as NSString).index(before: 2) == 1)
+        #expect(("\r\n\u{301}" as NSString).index(before: 3) == 0)
     }
     
     
@@ -93,7 +94,6 @@ struct NSStringTests {
         #expect(crlf.safeEndingRange(for: NSRange(1..<3)) == NSRange(1..<2))
         #expect(crlf.safeEndingRange(for: NSRange(1..<4)) == NSRange(1..<4))
         #expect(crlf.safeEndingRange(for: NSRange(1..<5)) == NSRange(1..<5))
-        #expect(crlf.safeEndingRange(for: NSRange(2..<2)) == NSRange(2..<2))
         #expect(crlf.safeEndingRange(for: NSRange(2..<3)) == NSRange(2..<2))
         #expect(crlf.safeEndingRange(for: NSRange(2..<4)) == NSRange(2..<4))
         #expect(crlf.safeEndingRange(for: .notFound) == .notFound)
@@ -125,33 +125,6 @@ struct NSStringTests {
         #expect(string.substring(with: string.rangeOfCharacter(until: set, at: 0)) == "abc")
         #expect(string.substring(with: string.rangeOfCharacter(until: set, at: 4)) == "d🐕f")
         #expect(string.substring(with: string.rangeOfCharacter(until: set, at: string.length - 1)) == "ghij")
-    }
-    
-    
-    @Test func composedCharacterSequence() {
-        
-        let blackDog = "🐕‍⬛"  // 4
-        #expect(blackDog.lowerBoundOfComposedCharacterSequence(2, offsetBy: 1) == 0)
-        
-        let abcDog = "🐕‍⬛abc"  // 4 1 1 1
-        #expect(abcDog.lowerBoundOfComposedCharacterSequence(6, offsetBy: 1) == "🐕‍⬛a".utf16.count)
-        #expect(abcDog.lowerBoundOfComposedCharacterSequence(5, offsetBy: 1) == "🐕‍⬛".utf16.count)
-        
-        let dogDog = "🐕‍⬛🐕"  // 4 2
-        #expect(dogDog.lowerBoundOfComposedCharacterSequence(5, offsetBy: 1) == 0)
-        #expect(dogDog.lowerBoundOfComposedCharacterSequence(6, offsetBy: 1) == "🐕‍⬛".utf16.count)
-        #expect(dogDog.lowerBoundOfComposedCharacterSequence(6, offsetBy: 0) == "🐕‍⬛🐕".utf16.count)
-        
-        let string = "🐕🏴‍☠️🇯🇵🧑‍💻"  // 2 5 4 5
-        #expect(string.lowerBoundOfComposedCharacterSequence(9, offsetBy: 3) == 0)
-        #expect(string.lowerBoundOfComposedCharacterSequence(9, offsetBy: 2) == 0)
-        #expect(string.lowerBoundOfComposedCharacterSequence(9, offsetBy: 1) == "🐕".utf16.count)
-        #expect(string.lowerBoundOfComposedCharacterSequence(9, offsetBy: 0) == "🐕🏴‍☠️".utf16.count)
-        
-        let abc = "abc"
-        #expect(abc.lowerBoundOfComposedCharacterSequence(1, offsetBy: 2) == 0)
-        #expect(abc.lowerBoundOfComposedCharacterSequence(1, offsetBy: 1) == 0)
-        #expect(abc.lowerBoundOfComposedCharacterSequence(1, offsetBy: 0) == 1)
     }
     
     

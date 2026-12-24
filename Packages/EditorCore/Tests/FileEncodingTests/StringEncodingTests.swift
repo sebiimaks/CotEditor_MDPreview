@@ -30,10 +30,34 @@ import Testing
 
 struct StringEncodingTests {
     
-    @Test func ianaCharsetName() {
+    // Keep localized encoding name lookup and sorting together because concurrent calls can crash in Foundation.
+    @Suite(.serialized) struct LocalizedNameTests {
         
-        #expect(String.Encoding.utf8.ianaCharSetName == "utf-8")
-        #expect(String.Encoding.isoLatin1.ianaCharSetName == "iso-8859-1")
+        @Test(arguments: [String.Encoding.utf8, .shiftJIS, .iso2022JP])
+        func encodingName(encoding: String.Encoding) {
+            
+            let localizedName = String.localizedName(of: encoding)
+            
+            #expect(String.Encoding(localizedName: localizedName) == encoding)
+        }
+        
+        
+        @Test func invalidEncodingName() {
+            
+            #expect(String.Encoding(localizedName: "") == nil)
+            #expect(String.Encoding(localizedName: "🐕") == nil)
+        }
+        
+        
+        /// Checks the sorted encoding list, which also looks up localized encoding names.
+        @Test func sortedAvailableStringEncodings() {
+            
+            let encodings = String.sortedAvailableStringEncodings
+            let compact = encodings.compactMap(\.self)
+            
+            #expect(encodings.contains(nil))
+            #expect(compact.count == String.availableStringEncodings.count)
+        }
     }
     
     
@@ -51,5 +75,27 @@ struct StringEncodingTests {
         #expect(String.Encoding.japaneseEUC.xattrEncodingData == eucJPData)
         #expect(eucJPData.decodingXattrEncoding == .japaneseEUC)
         #expect(Data("euc-jp".utf8).decodingXattrEncoding == .japaneseEUC)
+        
+        
+        #expect(Data("x;12345".utf8).decodingXattrEncoding == nil)
+        #expect(Data(";2569".utf8).decodingXattrEncoding == String.Encoding(cfEncoding: CFStringEncoding(CFStringEncodings.big5_E.rawValue)))
+    }
+    
+    
+    @Test func lossyData() {
+        
+        #expect("あ\u{3099}".lossyData(using: .shiftJIS) == Data([0x3F]))
+        #expect("a\u{0301}\u{0301}b".lossyData(using: .isoLatin1) == Data([0xE1, 0x3F, 0x62]))
+        #expect("\u{FFFE}a".lossyData(using: String.Encoding(cfEncoding: CFStringEncoding(CFStringEncodings.GB_18030_2000.rawValue))) == Data([0x3F, 0x61]))
+        #expect("é".lossyData(using: .ascii) == Data([0x65]))
+        #expect("é\\".lossyData(using: .nonLossyASCII) == Data("\\351\\\\".utf8))
+    }
+    
+    
+    @Test func decodeNonLossyASCII() throws {
+        
+        let data = Data("\\351\\\\".utf8)
+        
+        #expect(try String.string(data: data, decodingStrategy: .specific(.nonLossyASCII)).0 == "é\\")
     }
 }

@@ -67,6 +67,7 @@ struct ModeSettingsView: View {
         .onChange(of: self.selection, initial: true) { _, newValue in
             self.options = self.manager.setting(for: newValue)
         }
+        .frame(width: SettingsPane.width)
     }
 }
 
@@ -109,19 +110,27 @@ private struct ModeListView: View {
                         .tag(mode)
                         .foregroundStyle(available ? .primary : .secondary)
                         .lineLimit(1)
-                        .help(available ? "" : String(localized: "This syntax does not exist", table: "ModeSettings", comment: "tooltip"))
+                        .help(available ? "" : String(localized: "This syntax does not exist.", table: "ModeSettings", comment: "tooltip"))
                         .listRowSeparator(.hidden)
                     }
                 }
             }
         }
         .safeAreaBar(edge: .bottom) {
-            self.bottomAccessoryView
-                .padding(6)
+            if #available(macOS 27, *) {
+                self.bottomAccessoryView
+                    .padding(6)
+            } else {
+                VStack(spacing: 0) {
+                    Divider()
+                    self.bottomAccessoryView
+                        .padding(6)
+                }
+            }
         }
         .scrollEdgeEffectStyle(.hard, for: .bottom)
-        .clipShape(.rect(cornerRadius: 6, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator))
+        .clipShape(.rect(cornerRadius: 7))
+        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
         .contextMenu(forSelectionType: Mode.self) { selections in
             if let selection = selections.first {
                 self.contextMenu(for: selection)
@@ -130,6 +139,8 @@ private struct ModeListView: View {
         .onAppear {
             self.syntaxModes = self.manager.syntaxModes
         }
+        .alert(error: $error)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel(.init("Mode", table: "ModeSettings"))
     }
     
@@ -157,11 +168,9 @@ private struct ModeListView: View {
                 }
             } label: {
                 Label(.init("Action.add.label", defaultValue: "Add"), systemImage: "plus")
-                    .padding(2)
             }
             .help(.init("Action.add.tooltip", defaultValue: "Add new item"))
             .menuIndicator(.hidden)
-            .alert(error: $error)
             
             Button {
                 self.manager.removeSetting(for: self.selection)
@@ -172,11 +181,10 @@ private struct ModeListView: View {
                 }
             } label: {
                 Label(.init("Action.delete.label", defaultValue: "Delete"), systemImage: "minus")
-                    .padding(2)
                     .fontWeight(.medium)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.delete.tooltip", defaultValue: "Delete selected items"))
-            .frame(width: 16)
             .disabled(self.selection.syntaxName == nil)
             
             Spacer()
@@ -228,17 +236,17 @@ private struct ModeOptionsView: View {
             
             LabeledContent(.init("Substitution:", table: "ModeSettings")) {
                 VStack(alignment: .leading) {
-                    Toggle(.init("Smart copy/paste", table: "ModeSettings", comment: "use localization provided by Apple"),
+                    Toggle(.init("Smart copy/paste", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.smartInsertDelete)
-                    Toggle(.init("Smart quotes", table: "ModeSettings", comment: "use localization provided by Apple"),
+                    Toggle(.init("Smart quotes", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticQuoteSubstitution)
-                    Toggle(.init("Smart dashes", table: "ModeSettings", comment: "use localization provided by Apple"),
+                    Toggle(.init("Smart dashes", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticDashSubstitution)
-                    Toggle(.init("Text replacement", table: "ModeSettings", comment: "use localization provided by Apple"),
+                    Toggle(.init("Text replacement", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticTextReplacement)
-                    Toggle(.init("Add period with double-space", table: "ModeSettings", comment: "use localization provided by Apple"),
+                    Toggle(.init("Add period with double-space", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticPeriodSubstitution)
-                    Toggle(.init("Automatically insert closing brackets and quotes", table: "ModeSettings"),
+                    Toggle(.init("Automatically insert closing brackets and quotes", table: "ModeSettings", comment: "checkbox"),
                            isOn: $options.automaticSymbolBalancing)
                 }
                 .fixedSize(horizontal: false, vertical: true)  // allow line break in Toggle
@@ -247,34 +255,36 @@ private struct ModeOptionsView: View {
             
             LabeledContent(.init("Spelling:", table: "ModeSettings")) {
                 VStack(alignment: .leading) {
-                    Toggle(.init("Check spelling while typing", table: "ModeSettings", comment: "use localization provided by Apple"),
+                    Toggle(.init("Check spelling while typing", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.continuousSpellChecking)
-                    Toggle(.init("Check grammar with spelling", table: "ModeSettings", comment: "use localization provided by Apple"),
+                    Toggle(.init("Check grammar with spelling", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.grammarChecking)
-                    Toggle(.init("Correct spelling automatically", table: "ModeSettings", comment: "use localization provided by Apple"),
+                    Toggle(.init("Correct spelling automatically", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation"),
                            isOn: $options.automaticSpellingCorrection)
                 }
                 .fixedSize(horizontal: false, vertical: true)  // allow line break in Toggle
             }
             .padding(.bottom, 12)
             
-            LabeledContent(.init("Completion:", table: "ModeSettings")) {
+            LabeledContent(.init("Completion:", table: "ModeSettings", comment: "noun, word completion")) {
                 VStack(alignment: .leading) {
                     Text("Completion list includes:", tableName: "ModeSettings")
                         .foregroundStyle(self.isEnabled ? .primary : .tertiary)
                     Group {
-                        Toggle(.init("Standard words", table: "ModeSettings"),
+                        Toggle(.init("CompletionWordTypes.standard.label", defaultValue: "Standard words", table: "ModeSettings"),
                                isOn: $options.completionWordTypes.bind(.standard))
-                        Toggle(.init("Words in document", table: "ModeSettings"),
+                        Toggle(.init("CompletionWordTypes.document.label", defaultValue: "Words in the document", table: "ModeSettings"),
                                isOn: $options.completionWordTypes.bind(.document))
-                        Toggle(.init("Words defined in syntax", table: "ModeSettings"),
+                        Toggle(.init("CompletionWordTypes.syntax.label", defaultValue: "Words defined in the syntax", table: "ModeSettings"),
                                isOn: $options.completionWordTypes.bind(.syntax))
-                    }.padding(.leading, 20)
-                    Toggle(.init("Suggest completions while typing", table: "ModeSettings"),
+                    }
+                    .padding(.leading, 20)
+                    Toggle(.init("Suggest completions while typing", table: "ModeSettings", comment: "checkbox; refer to Apple’s translation in Script Editor.app"),
                            isOn: $options.automaticCompletion)
                     .disabled(self.options.completionWordTypes.isEmpty)
                 }
             }
+            .fixedSize(horizontal: false, vertical: true)  // allow line break in Toggle
             .padding(.bottom, 12)
             
             LabeledContent(.init("Indentation:", table: "ModeSettings")) {
@@ -299,16 +309,16 @@ private struct ModeIndentOptionsView: View {
     var body: some View {
         
         VStack(alignment: .leading) {
-            Toggle(.init("Use custom settings", table: "ModeSettings"),
+            Toggle(.init("Use custom settings", table: "ModeSettings", comment: "verb; checkbox"),
                    isOn: self.usesCustomIndentation)
             
             Group {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(.init("Prefer using", table: "EditSettings"))
+                    Text("Prefer using", tableName: "EditSettings")
                         .accessibilityLabeledPair(role: .label, id: "expandsTab", in: self.accessibility)
                     Picker(selection: self.expandsTab) {
-                        Text("Spaces", tableName: "EditSettings", comment: "indent style").tag(true)
-                        Text("Tabs", tableName: "EditSettings", comment: "indent style").tag(false)
+                        Text("Spaces", tableName: "EditSettings", comment: "noun; menu item; indent style").tag(true)
+                        Text("Tabs", tableName: "EditSettings", comment: "noun; menu item; indent style").tag(false)
                     } label: {
                         EmptyView()
                     }
@@ -336,11 +346,7 @@ private struct ModeIndentOptionsView: View {
         
         Binding(
             get: { self.options != nil },
-            set: { usesCustomIndentation in
-                self.options = usesCustomIndentation
-                    ? .init(expandsTab: self.defaultExpandsTab, width: self.defaultIndentWidth)
-                    : nil
-            })
+            set: { self.options = $0 ? .init(expandsTab: self.defaultExpandsTab, width: self.defaultIndentWidth) : nil })
     }
     
     
@@ -395,13 +401,9 @@ private extension FontType {
         
         switch self {
             case .standard:
-                .init("FontType.standard.label",
-                      defaultValue: "Standard",
-                      table: "ModeSettings")
+                .init("FontType.standard.label", defaultValue: "Standard", table: "ModeSettings")
             case .monospaced:
-                .init("FontType.monospaced.label",
-                      defaultValue: "Monospaced",
-                      table: "ModeSettings")
+                .init("FontType.monospaced.label", defaultValue: "Monospaced", table: "ModeSettings")
         }
     }
 }

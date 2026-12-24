@@ -78,13 +78,13 @@ private enum OSAUnicodeNormalizationType: String {
     
     // MARK: Private Properties
     
-    private weak let document: Document?  // weak to avoid cycle retain
+    private weak let document: TextDocument?  // weak to avoid cycle retain
     private let documentSpecifier: NSScriptObjectSpecifier
     
     
     // MARK: Lifecycle
     
-    required init(document: Document) {
+    required init(document: TextDocument) {
         
         self.document = document
         self.documentSpecifier = document.objectSpecifier
@@ -94,7 +94,7 @@ private enum OSAUnicodeNormalizationType: String {
     /// Returns object name which is determined in the sdef file.
     override var objectSpecifier: NSScriptObjectSpecifier? {
         
-        NSPropertySpecifier(containerSpecifier: self.documentSpecifier, key: "selection")
+        NSPropertySpecifier(containerSpecifier: self.documentSpecifier, key: "selectionObject")
     }
     
     
@@ -171,7 +171,7 @@ private enum OSAUnicodeNormalizationType: String {
             let string = textView.string
             
             let start = string.lineNumber(at: selectedRange.lowerBound)
-            let end = string.lineNumber(at: selectedRange.upperBound)
+            let end = string.lineNumber(at: max(selectedRange.upperBound - 1, selectedRange.lowerBound))
             
             return [start, end - start + 1]
         }
@@ -302,7 +302,7 @@ private enum OSAUnicodeNormalizationType: String {
     /// Converts straight quotes to typographical pairs.
     @objc func handleSmartenQuotes(_ command: NSScriptCommand) {
         
-        self.textView?.perform(Selector(("replaceQuotesInSelection:")))
+        self.textView?.perform(Selector(("replaceQuotesInSelection:")), with: command)
     }
     
     
@@ -316,7 +316,7 @@ private enum OSAUnicodeNormalizationType: String {
     /// Converts double hyphens to em dashes (—).
     @objc func handleSmartenDashes(_ command: NSScriptCommand) {
         
-        self.textView?.perform(Selector(("replaceDashesInSelection:")))
+        self.textView?.perform(Selector(("replaceDashesInSelection:")), with: command)
     }
     
     

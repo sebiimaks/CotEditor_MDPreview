@@ -2,13 +2,8 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Tab width:" : {
+      "comment" : "Tab refers to indentation",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ширина на табулацията:"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -37,6 +32,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Largeur de tabulation :"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टैब चौड़ाई :"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabulátorszélesség:"
           }
         },
         "it" : {
@@ -78,13 +85,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ширина столбца:"
+            "value" : "Ширина табуляции:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sekme genişliği:"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ширина табуляції:"
           }
         },
         "zh-Hans" : {

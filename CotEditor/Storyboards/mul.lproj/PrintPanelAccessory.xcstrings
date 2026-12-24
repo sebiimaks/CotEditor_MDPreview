@@ -5,12 +5,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Print Backgrounds\"; ObjectID = \"5eL-Aw-LdI\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Печат на фонове"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -45,6 +39,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imprimer l’arrière-plan"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पृष्ठभूमि प्रिंट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hátterek nyomtatása"
           }
         },
         "it" : {
@@ -95,6 +101,12 @@
             "value" : "Arka planları yazdır"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друкувати тло"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -119,12 +131,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Font Size\"; ObjectID = \"fSa-V2-D11\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Размер на шрифта"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -152,19 +158,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamaño letra"
+            "value" : "Tamaño de letra"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taille de police"
+            "value" : "Taille de la police"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ॉन्ट आकार"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betűméret"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dimensione font"
+            "value" : "Dimensioni font"
           }
         },
         "ja" : {
@@ -209,6 +227,12 @@
             "value" : "Font Puntosu"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розмір шрифту"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -233,12 +257,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Header\"; ObjectID = \"JlJ-Fc-tes\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заглавка"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -273,6 +291,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En-tête"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हेडर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fejléc"
           }
         },
         "it" : {
@@ -314,13 +344,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заголовок"
+            "value" : "Верхний колонтитул"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Üstbilgi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Верхній колонтитул"
           }
         },
         "zh-Hans" : {
@@ -338,7 +374,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "標頭"
+            "value" : "頁首"
           }
         }
       }
@@ -347,16 +383,10 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Print Headers and Footers\"; ObjectID = \"l4b-D2-DDX\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Печат на горни и долни колонтитули"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tisknout záhlaví a zápatí"
+            "value" : "Tisknout záhlaví a zápatí"
           }
         },
         "de" : {
@@ -387,6 +417,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imprimer les en-têtes et pieds de page"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हेडर और फ़ुटर प्रिंट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fejléc és lábléc nyomtatása"
           }
         },
         "it" : {
@@ -437,6 +479,12 @@
             "value" : "Üst Bilgileri ve Alt Bilgileri Yazdır"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друкувати колонтитули"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -452,7 +500,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "列印標頭與註腳"
+            "value" : "列印頁首與頁尾"
           }
         }
       }
@@ -461,12 +509,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Print Line Numbers\"; ObjectID = \"L7u-ng-jC7\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отпечатайте номера на редове"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -500,7 +542,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imprimer les numéros de lignes"
+            "value" : "Imprimer les numéros de ligne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति संख्याएँ प्रिंट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorszámok nyomtatása"
           }
         },
         "it" : {
@@ -551,6 +605,12 @@
             "value" : "Satır Numaralarını Yazdır"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друкувати номери рядків"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -575,12 +635,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Print Invisibles\"; ObjectID = \"M5e-Tg-MlQ\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Печат на невидимки"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -608,13 +662,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imprimir Invisibles"
+            "value" : "Imprimir caracteres invisibles"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imprimer les caractères invisibles"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अदृश्य वर्ण प्रिंट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Láthatatlan karakterek nyomtatása"
           }
         },
         "it" : {
@@ -638,7 +704,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Druk onzichtbaren af"
+            "value" : "Druk onzichtbare tekens af"
           }
         },
         "pl" : {
@@ -665,6 +731,12 @@
             "value" : "Görünmez Karakterleri Yazdır"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Друкувати невидимі символи"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -689,12 +761,6 @@
       "comment" : "Class = \"NSMenuItem\"; title = \"DUMMY\"; ObjectID = \"M42-Kl-i11\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "манекен"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -708,12 +774,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Footer\"; ObjectID = \"mY6-Zh-2Uc\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Долен колонтитул"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -750,10 +810,22 @@
             "value" : "Pied de page"
           }
         },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ुटर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lábléc"
+          }
+        },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pie’ di pagina"
+            "value" : "Piè di pagina"
           }
         },
         "ja" : {
@@ -798,6 +870,12 @@
             "value" : "Altbilgi"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нижній колонтитул"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -813,7 +891,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "註腳"
+            "value" : "頁尾"
           }
         }
       }
@@ -822,12 +900,6 @@
       "comment" : "Class = \"NSMenuItem\"; title = \"Black and White\"; ObjectID = \"nUs-hp-672\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Черно и Бяло"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -862,6 +934,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noir et blanc"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "श्वेत-श्याम"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fekete-fehér"
           }
         },
         "it" : {
@@ -912,6 +996,12 @@
             "value" : "Siyah - Beyaz"
           }
         },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чорно-білий"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -936,12 +1026,6 @@
       "comment" : "Class = \"NSMenuItem\"; title = \"DUMMY\"; ObjectID = \"qXf-Q9-bwe\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "манекен"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -955,12 +1039,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"pt\"; ObjectID = \"U13-G4-pKV\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "pt"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -992,6 +1070,18 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pt"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pt"
+          }
+        },
+        "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "pt"
@@ -1036,13 +1126,19 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "точек"
+            "value" : "пт"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "punto"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "пт"
           }
         },
         "zh-Hans" : {
@@ -1069,12 +1165,6 @@
       "comment" : "Class = \"NSMenuItem\"; title = \"DUMMY\"; ObjectID = \"VyN-kq-VID\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "манекен"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1088,12 +1178,6 @@
       "comment" : "Class = \"NSMenuItem\"; title = \"DUMMY\"; ObjectID = \"Y5Z-M5-b2b\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "манекен"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -1107,12 +1191,6 @@
       "comment" : "Class = \"NSTextFieldCell\"; title = \"Color\"; ObjectID = \"yQ7-YE-ZK9\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Цвят"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1147,6 +1225,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couleur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रंग"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szín"
           }
         },
         "it" : {
@@ -1195,6 +1285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renk"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір"
           }
         },
         "zh-Hans" : {

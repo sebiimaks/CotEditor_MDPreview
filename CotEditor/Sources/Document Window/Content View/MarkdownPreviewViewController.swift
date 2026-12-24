@@ -36,7 +36,7 @@ final class DocumentContentViewController: NSSplitViewController {
     
     // MARK: Private Properties
     
-    private let document: Document
+    private let document: TextDocument
     
     private var previewViewController: MarkdownPreviewViewController?
     private var previewViewItem: NSSplitViewItem?
@@ -45,7 +45,7 @@ final class DocumentContentViewController: NSSplitViewController {
     
     // MARK: Lifecycle
     
-    init(document: Document) {
+    init(document: TextDocument) {
         
         self.document = document
         self.editorViewController = DocumentViewController(document: document)
@@ -160,7 +160,7 @@ enum MarkdownPreviewLayout {
     
     // MARK: Private Properties
     
-    private let document: Document
+    private let document: TextDocument
     private let renderer = MarkdownPreviewRenderer()
     private lazy var textView: NSTextView = {
         let textView = NSTextView(frame: .zero)
@@ -213,7 +213,7 @@ enum MarkdownPreviewLayout {
     
     // MARK: Lifecycle
     
-    init(document: Document) {
+    init(document: TextDocument) {
         
         self.document = document
         

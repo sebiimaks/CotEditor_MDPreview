@@ -46,6 +46,8 @@ final class DirectoryDocument: NSDocument {
     
     weak var fileBrowserViewController: FileBrowserViewController?
     
+    private(set) lazy var gitStatusScanner = GitStatusScanner { [weak self] in self?.fileURL }
+    
     
     // MARK: Private Properties
     
@@ -67,7 +69,14 @@ final class DirectoryDocument: NSDocument {
         
         didSet {
             Task { @MainActor in
+                self.gitStatusScanner.invalidate()
                 NotificationCenter.default.post(NSDocument.DidChangeFileURLMessage(), subject: self)
+                
+                // workaround the issue that subitem changes are notified only for the location where the presenter was registered (2026-11, macOS 27.2, FB25612177)
+                if NSFileCoordinator.filePresenters.contains(where: { $0 === self }) {
+                    NSFileCoordinator.removeFilePresenter(self)
+                    NSFileCoordinator.addFilePresenter(self)
+                }
             }
         }
     }
@@ -114,7 +123,7 @@ final class DirectoryDocument: NSDocument {
         
         // observe document updates for the edited marker in the close button
         if self.documentObserver == nil {
-            self.documentObserver = NotificationCenter.default.addObserver(for: Document.DidUpdateChangeMessage.self) { [unowned self] _ in
+            self.documentObserver = NotificationCenter.default.addObserver(for: TextDocument.DidUpdateChangeMessage.self) { [unowned self] _ in
                 let hasEditedDocuments = self.documents.contains(where: \.isDocumentEdited)
                 self.windowController?.setDocumentEdited(hasEditedDocuments)
             }
@@ -131,6 +140,7 @@ final class DirectoryDocument: NSDocument {
         MainActor.assumeIsolated {
             self.fileNode = FileNode(file: file)
             self.windowController?.synchronizeWindowTitleWithDocumentName()
+            self.gitStatusScanner.invalidate()
         }
     }
     
@@ -187,6 +197,7 @@ final class DirectoryDocument: NSDocument {
         }
         
         self.documentObserver = nil
+        self.gitStatusScanner.cancel()
     }
     
     
@@ -200,6 +211,14 @@ final class DirectoryDocument: NSDocument {
         
         // remake node tree if needed
         Task { @MainActor in
+            self.gitStatusScanner.invalidate()
+            
+            if url.pathComponents.contains(".git") {
+                for case let document as TextDocument in self.documents {
+                    document.gitChangeScanner.invalidate(delay: .milliseconds(300))
+                }
+            }
+            
             guard let node = self.fileNode?.invalidateChildren(at: url) else { return }
             
             self.notifyNodeUpdate(at: node)
@@ -260,7 +279,7 @@ final class DirectoryDocument: NSDocument {
     /// Returns the opened document at the given file node.
     ///
     /// - Parameter node: The file node to find.
-    /// - Returns: A Document if found.
+    /// - Returns: A document if found.
     func openedDocument(at node: FileNode) -> DataDocument? {
         
         self.documents.first { $0.fileURL == node.file.fileURL }
@@ -281,7 +300,7 @@ final class DirectoryDocument: NSDocument {
         
         if let currentDocument,
            fileURL == currentDocument.fileURL,
-           !asPlainText || currentDocument is Document
+           !asPlainText || currentDocument is TextDocument
         {
             return true  // already open
         }
@@ -294,7 +313,7 @@ final class DirectoryDocument: NSDocument {
         {
             if let currentDocument,
                resolvedURL == currentDocument.fileURL,
-               !asPlainText || currentDocument is Document
+               !asPlainText || currentDocument is TextDocument
             {
                 return true  // already open
             }
@@ -303,7 +322,7 @@ final class DirectoryDocument: NSDocument {
         }
         
         // existing document
-        if let document = NSDocumentController.shared.document(for: fileURL) as? Document {
+        if let document = NSDocumentController.shared.document(for: fileURL) as? TextDocument {
             if self.documents.contains(document) {
                 self.changeFrontmostDocument(to: document)
                 if recordsHistory {
@@ -450,7 +469,7 @@ final class DirectoryDocument: NSDocument {
             throw error
         }
         
-        if isCurrentDocument, let document = self.currentDocument as? Document {
+        if isCurrentDocument, let document = self.currentDocument as? TextDocument {
             // -> At this point, the document hasn’t updated its fileURL yet.
             document.invalidateSyntax(filename: name)
         }
@@ -489,19 +508,7 @@ final class DirectoryDocument: NSDocument {
         let destinationURL = destinationNode.file.fileURL.appending(component: fileURL.lastPathComponent)
             .appendingUniqueNumber()
         
-        var coordinationError: NSError?
-        var copyingError: any Error?
-        NSFileCoordinator(filePresenter: self).coordinate(readingItemAt: fileURL, options: .withoutChanges, writingItemAt: destinationURL, error: &coordinationError) { newSourceURL, newDestinationURL in
-            do {
-                try FileManager.default.copyItem(at: newSourceURL, to: newDestinationURL)
-            } catch {
-                copyingError = error
-            }
-        }
-        
-        if let error = coordinationError ?? copyingError {
-            throw error
-        }
+        try self.copyFile(from: fileURL, to: destinationURL)
         
         let file = try File(at: destinationURL)
         let node = FileNode(file: file, parent: destinationNode)
@@ -520,26 +527,16 @@ final class DirectoryDocument: NSDocument {
         
         let format = NumberingFormat { base in
             String(localized: "FileCopyFormat.single", defaultValue: "\(base) copy",
-                   comment: "duplicated form of filename")
+                   comment: "duplicated form of filename; refer to Apple’s translation in the Finder")
         } numbered: { base, count in
+            // -> `NumberingFormat` reads the number only in ASCII digits without grouping separators.
             String(localized: "FileCopyFormat.numbered", defaultValue: "\(base) copy \(count)",
-                   comment: "duplicated form of filename with number")
+                   locale: Locale(identifier: "en_US_POSIX"),
+                   comment: "duplicated form of filename with number; refer to Apple’s translation in the Finder")
         }
         let duplicatedURL = node.file.fileURL.appendingUniqueNumber(format: format)
         
-        var coordinationError: NSError?
-        var copyError: any Error?
-        NSFileCoordinator(filePresenter: self).coordinate(readingItemAt: node.file.fileURL, options: .withoutChanges, writingItemAt: duplicatedURL, error: &coordinationError) { newSourceURL, newDestinationURL in
-            do {
-                try FileManager.default.copyItem(at: newSourceURL, to: newDestinationURL)
-            } catch {
-                copyError = error
-            }
-        }
-        
-        if let error = coordinationError ?? copyError {
-            throw error
-        }
+        try self.copyFile(from: node.file.fileURL, to: duplicatedURL)
         
         let file = try File(at: duplicatedURL)
         let duplicatedNode = FileNode(file: file, parent: node.parent)
@@ -558,7 +555,7 @@ final class DirectoryDocument: NSDocument {
         let documentsToClose = self.documents.filter { document in
             guard let fileURL = document.fileURL else { return false }
             
-            return fileURL == node.file.fileURL || node.file.fileURL.isAncestor(of: fileURL)
+            return fileURL == node.file.fileURL || (node.file.isDirectory && node.file.fileURL.isAncestor(of: fileURL))
         }
         
         var trashedURL: NSURL?
@@ -588,7 +585,7 @@ final class DirectoryDocument: NSDocument {
             }
             
             for document in documentsToClose {
-                self.documents.removeFirst(document)
+                self.documents.removeFirst(element: document)
                 document.close()
             }
             self.invalidateRestorableState()
@@ -657,10 +654,10 @@ final class DirectoryDocument: NSDocument {
                 self.windowController?.fileDocument = nil
                 self.currentDocument = nil
             }
-            self.documents.removeFirst(document)
+            self.documents.removeFirst(element: document)
             self.invalidateRestorableState()
             
-            if let document = document as? Document {
+            if let document = document as? TextDocument {
                 // create a new window for the document
                 document.windowController = nil
                 document.makeWindowControllers()
@@ -783,9 +780,35 @@ final class DirectoryDocument: NSDocument {
         // -> postpone closing opened document if edited
         for document in self.documents where !document.isDocumentEdited && document != self.currentDocument {
             document.close()
-            self.documents.removeFirst(document)
+            self.documents.removeFirst(element: document)
         }
         self.invalidateRestorableState()
+    }
+    
+    
+    /// Copies the file to a new destination inside the directory.
+    ///
+    /// - Note: This method doesn't update the file node.
+    ///
+    /// - Parameters:
+    ///   - sourceURL: The source file URL.
+    ///   - destinationURL: The destination.
+    /// - Throws: A file coordination or copying error.
+    private func copyFile(from sourceURL: URL, to destinationURL: URL) throws {
+        
+        var coordinationError: NSError?
+        var copyingError: any Error?
+        NSFileCoordinator(filePresenter: self).coordinate(readingItemAt: sourceURL, options: .withoutChanges, writingItemAt: destinationURL, error: &coordinationError) { newSourceURL, newDestinationURL in
+            do {
+                try FileManager.default.copyItem(at: newSourceURL, to: newDestinationURL)
+            } catch {
+                copyingError = error
+            }
+        }
+        
+        if let error = coordinationError ?? copyingError {
+            throw error
+        }
     }
     
     

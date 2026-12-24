@@ -65,6 +65,8 @@ public enum FolderFind {
         public var includesHiddenFiles: Bool
         public var excludedNames: Set<String>
         public var maximumFileSize: Int
+        public var maximumMatchCount: Int
+        public var maximumMatchCountPerFile: Int
         public var fileScope: FileScope?
         public var decodingOptions: String.DetectionOptions
         
@@ -76,6 +78,8 @@ public enum FolderFind {
         ///   - includesHiddenFiles: Whether hidden files should be included.
         ///   - excludedNames: File or folder names to exclude from traversal.
         ///   - maximumFileSize: The maximum file size in bytes to search. Files larger than this size are skipped.
+        ///   - maximumMatchCount: The maximum number of matches to collect in total. The search stops when it is reached.
+        ///   - maximumMatchCountPerFile: The maximum number of matches to collect per file. The remaining matches in the file are neither listed nor counted.
         ///   - fileScope: The file scope to search.
         ///   - decodingOptions: The text decoding options to use for reading files.
         public init(
@@ -83,6 +87,8 @@ public enum FolderFind {
             includesHiddenFiles: Bool = false,
             excludedNames: Set<String> = [".DS_Store", ".git"],
             maximumFileSize: Int = 1_000_000_000,  // 1 GB
+            maximumMatchCount: Int = 500_000,
+            maximumMatchCountPerFile: Int = 5_000,
             fileScope: FileScope? = nil,
             decodingOptions: String.DetectionOptions = .init(candidates: [.utf8])
         ) {
@@ -91,6 +97,8 @@ public enum FolderFind {
             self.includesHiddenFiles = includesHiddenFiles
             self.excludedNames = excludedNames
             self.maximumFileSize = maximumFileSize
+            self.maximumMatchCount = maximumMatchCount
+            self.maximumMatchCountPerFile = maximumMatchCountPerFile
             self.fileScope = fileScope
             self.decodingOptions = decodingOptions
         }
@@ -128,13 +136,15 @@ public enum FolderFind {
         public var findString: String
         public var matchCount: Int = 0
         public var matchedFileCount: Int = 0
+        public var hasUnsearchedFiles = false
     }
     
     
     public struct Summary: Equatable, Sendable {
         
-        public var metrics: Metrics
-        public var files: [FileResult]  { didSet { self.updateMatchCounts() } }
+        public private(set) var metrics: Metrics
+        public private(set) var files: [FileResult]
+        
         
         /// Initializes a folder find summary.
         ///
@@ -147,6 +157,13 @@ public enum FolderFind {
             self.files = files
             
             self.updateMatchCounts()
+        }
+        
+        
+        /// Whether more matches exist than counted, so that the metrics are lower bounds.
+        public var isTruncated: Bool {
+            
+            self.metrics.hasUnsearchedFiles || self.files.contains(where: \.isTruncated)
         }
         
         
@@ -164,6 +181,9 @@ public enum FolderFind {
         public var fileURL: URL
         public var directoryPathComponents: [String]
         public var matches: [Match]
+        
+        /// Whether the file has more matches than listed.
+        public var isTruncated = false
         
         /// The stable identity of the file result.
         public var id: URL  { self.fileURL }
@@ -240,30 +260,41 @@ public extension FolderFind.Summary {
     }
     
     
-    /// Removes the search result for the given ID.
+    /// Removes the search results for the given IDs.
     ///
-    /// - Parameter id: The result ID to remove.
-    mutating func removeResult(for id: FolderFind.ResultID) {
+    /// - Parameter ids: The result IDs to remove.
+    mutating func removeResults(for ids: Set<FolderFind.ResultID>) {
         
-        switch id {
-            case .file(let fileID):
-                self.files.removeAll { $0.id == fileID }
-                
-            case .match(let fileID, let matchID):
-                guard let fileIndex = self.files.firstIndex(where: { $0.id == fileID }) else { return }
-                
-                self.files[fileIndex].matches.removeAll { $0.id == matchID }
-                
-                if self.files[fileIndex].matches.isEmpty {
-                    self.files.remove(at: fileIndex)
-                }
+        guard !ids.isEmpty else { return }
+        
+        var fileIDs: Set<FolderFind.FileResult.ID> = []
+        var matchIDs: [FolderFind.FileResult.ID: Set<FolderFind.Match.ID>] = [:]
+        for id in ids {
+            switch id {
+                case .file(let fileID):
+                    fileIDs.insert(fileID)
+                case .match(let fileID, let matchID):
+                    matchIDs[fileID, default: []].insert(matchID)
+            }
         }
+        
+        self.files = self.files.compactMap { file in
+            guard !fileIDs.contains(file.id) else { return nil }
+            guard let removedMatchIDs = matchIDs[file.id] else { return file }
+            
+            var file = file
+            file.matches.removeAll { removedMatchIDs.contains($0.id) }
+            
+            return file.matches.isEmpty ? nil : file
+        }
+        self.updateMatchCounts()
     }
     
     
     /// Updates match ranges in the file after text editing.
     ///
     /// This method updates only the ranges used to reveal matches. The display line snapshots are intentionally kept unchanged.
+    /// A match within a larger edit becomes an empty range at the beginning of the edit, because its position is unknown.
     ///
     /// - Parameters:
     ///   - fileURL: The URL of the edited file.
@@ -275,7 +306,6 @@ public extension FolderFind.Summary {
         
         guard let fileIndex = self.files.firstIndex(where: { $0.fileURL == fileURL }) else { return false }
         
-        // update a local copy to avoid invoking `didSet` of `files` for every single match
         var file = self.files[fileIndex]
         var didUpdate = false
         for matchIndex in file.matches.indices {
@@ -306,6 +336,18 @@ private extension FolderFind.Match {
         let oldRange = self.range
         let oldEditedLength = max(editedRange.length - changeInLength, 0)
         let oldEditedRange = NSRange(location: editedRange.location, length: oldEditedLength)
+        
+        // -> The position of a match within a larger edit is unknown,
+        //    because an edit can consist of several replacements at once, such as Replace All.
+        if oldEditedRange != oldRange,
+           oldEditedRange.contains(oldRange.lowerBound),
+           oldRange.upperBound <= oldEditedRange.upperBound
+        {
+            self.range = NSRange(location: min(editedRange.location, length), length: 0)
+            
+            return self.range != oldRange
+        }
+        
         let newLowerBound = Self.updatedLowerBound(of: self.range, oldEditedRange: oldEditedRange,
                                                    editedRange: editedRange, changeInLength: changeInLength)
         let newUpperBound = Self.updatedUpperBound(of: self.range, oldEditedRange: oldEditedRange,

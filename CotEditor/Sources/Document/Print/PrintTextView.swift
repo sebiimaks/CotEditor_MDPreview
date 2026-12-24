@@ -26,17 +26,27 @@
 
 import AppKit
 import Defaults
+import Invisible
 import StringUtils
-import URLUtils
 
 final class PrintTextView: NSTextView {
     
     struct DocumentInfo {
         
         var name: String
-        var fileURL: URL?
+        var filePath: String?
         var lastModifiedDate: Date?
         var syntaxName: String
+    }
+    
+    
+    struct Options {
+        
+        var lineHeight: Double
+        var enablesHangingIndent: Bool
+        var hangingIndentWidth: Int
+        var shownInvisible: Set<Invisible>
+        var autoLinkDetection: Bool
     }
     
     
@@ -73,22 +83,23 @@ final class PrintTextView: NSTextView {
     ///   - textStorage: The text storage to print.
     ///   - lineEndingScanner: The line ending scanner for the document.
     ///   - info: The document information to display in headers and footers.
-    init(textStorage: NSTextStorage, lineEndingScanner: LineEndingScanner, info: DocumentInfo) {
+    init(textStorage: NSTextStorage, lineEndingScanner: LineEndingScanner, info: DocumentInfo, options: Options) {
         
         self.documentInfo = info
-        self.lineHeight = (UserDefaults.standard[.lineHeight] > 0) ? UserDefaults.standard[.lineHeight] : 1
+        self.lineHeight = (options.lineHeight > 0) ? options.lineHeight : 1
         
         // setup textContainer
         let textContainer = TextContainer()
         textContainer.widthTracksTextView = true
-        textContainer.isHangingIndentEnabled = UserDefaults.standard[.enablesHangingIndent]
-        textContainer.hangingIndentWidth = UserDefaults.standard[.hangingIndentWidth]
+        textContainer.isHangingIndentEnabled = options.enablesHangingIndent
+        textContainer.hangingIndentWidth = options.hangingIndentWidth
         textContainer.lineFragmentPadding = self.lineFragmentPadding
         // -> If padding is changed while printing, the print area can be cropped due to text wrapping.
         
         // setup textView components
         let layoutManager = PrintLayoutManager(lineEndingScanner: lineEndingScanner)
-        layoutManager.shownInvisibles = UserDefaults.standard.shownInvisible
+        layoutManager.shownInvisibles = options.shownInvisible
+        layoutManager.lineHeightMultiple = self.lineHeight
         textStorage.addLayoutManager(layoutManager)
         layoutManager.addTextContainer(textContainer)
         
@@ -98,12 +109,13 @@ final class PrintTextView: NSTextView {
         self.isHorizontallyResizable = false
         self.isVerticallyResizable = true
         
-        self.linkTextAttributes = UserDefaults.standard[.autoLinkDetection]
+        self.linkTextAttributes = options.autoLinkDetection
             ? [.underlineStyle: NSUnderlineStyle.single.rawValue]
             : [:]
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -144,7 +156,18 @@ final class PrintTextView: NSTextView {
     
     override var font: NSFont? {
         
-        didSet {
+        get {
+            // make sure to return the font defined by user
+            (self.layoutManager as? LayoutManager)?.textFont ?? super.font
+        }
+        
+        set {
+            guard let font = newValue else { return }
+            
+            // set to the layout manager first because the font affects the glyph generation
+            (self.layoutManager as? LayoutManager)?.textFont = font
+            super.font = font
+            
             self.needsUpdateTextStyle = true
         }
     }
@@ -156,20 +179,27 @@ final class PrintTextView: NSTextView {
             self.apply(printInfo: printInfo)
             self.updateTextStyleIfNeeded()
             
-            // adjust paddings considering the line numbers
-            let printsAtLeft = (self.printsLineNumber && self.baseWritingDirection != .rightToLeft)
-            self.xOffset = printsAtLeft ? self.lineFragmentPadding : 0
-            self.textContainerInset.width = printsAtLeft ? self.lineFragmentPadding : 0
-            
-            // set scope to print
-            (self.layoutManager as? PrintLayoutManager)?.visibleRange = printInfo.isSelectionOnly ? self.selectedRange : nil
+            // reserve the area for the line numbers
+            let lineNumberAreaWidth = self.printsLineNumber ? self.lineNumberAreaWidth() : 0
+            self.xOffset = (self.baseWritingDirection != .rightToLeft) ? lineNumberAreaWidth : 0
+            self.textContainerInset.width = lineNumberAreaWidth / 2  // applied to both sides
             
             // adjust content size based on print setting
             let paperContentSize = printInfo.paperContentSize
             if self.lastPaperContentSize != paperContentSize {
                 self.lastPaperContentSize = paperContentSize
                 self.frame.size = paperContentSize
-                self.layoutManager?.doForegroundLayout()
+            }
+            
+            // set scope to print
+            (self.layoutManager as? PrintLayoutManager)?.visibleRange = printInfo.isSelectionOnly ? self.selectedRange : nil
+            
+            // lay out the entire text at once
+            // -> Otherwise, NSTextView does it page by page, which takes much longer with large documents.
+            // -> Generate all glyphs first, or the text hidden after the selection can take an extra line.
+            if let textContainer {
+                self.layoutManager?.ensureGlyphs(forCharacterRange: self.string.range)
+                self.layoutManager?.ensureLayout(for: textContainer)
             }
         }
         
@@ -204,8 +234,7 @@ final class PrintTextView: NSTextView {
                 } else { return }
             
             // prepare text attributes for line numbers
-            let numberFontSize = (0.9 * (self.font?.pointSize ?? 12)).rounded()
-            let numberFont = NSFont.lineNumberFont(ofSize: numberFontSize)
+            let numberFont = self.lineNumberFont
             let attrs: [NSAttributedString.Key: Any] = [
                 .font: numberFont,
                 .foregroundColor: self.theme?.text.color ?? .textColor,
@@ -217,7 +246,7 @@ final class PrintTextView: NSTextView {
             // adjust values for line number drawing
             let horizontalOrigin = self.baseWritingDirection != .rightToLeft
                 ? self.textContainerOrigin.x + textContainer.lineFragmentPadding - self.lineNumberPadding
-                : self.textContainerOrigin.x + textContainer.size.width
+                : self.bounds.width
             let baselineOffset = layoutManager.baselineOffset(for: self.layoutOrientation)
             let numberAscender = numberFont.ascender
             
@@ -254,6 +283,29 @@ final class PrintTextView: NSTextView {
     
     // MARK: Private Methods
     
+    /// The font for line numbers.
+    private var lineNumberFont: NSFont {
+        
+        .lineNumberFont(ofSize: (0.9 * (self.font?.pointSize ?? 12)).rounded())
+    }
+    
+    
+    /// Calculates the width to add beside the text for drawing the line numbers.
+    ///
+    /// - Returns: The width in the line direction.
+    private func lineNumberAreaWidth() -> CGFloat {
+        
+        let digitSize = NSAttributedString(string: "8", attributes: [.font: self.lineNumberFont]).size()
+        let lastLineNumber = self.lineNumber(at: max((self.string as NSString).length - 1, 0))
+        let numberWidth = (self.layoutOrientation == .vertical)
+            ? digitSize.height
+            : CGFloat(String(lastLineNumber).count) * digitSize.width
+        
+        // -> The line fragment padding is also available for the line numbers.
+        return max(self.lineFragmentPadding, (numberWidth + self.lineNumberPadding - self.lineFragmentPadding).rounded(.up))
+    }
+    
+    
     /// Updates the text style if needed.
     private func updateTextStyleIfNeeded() {
         
@@ -264,7 +316,11 @@ final class PrintTextView: NSTextView {
         
         let spaceWidth = font.width(of: " ")
         
-        (self.textContainer as? TextContainer)?.spaceWidth = spaceWidth
+        // set whitespace widths for hanging indentation
+        if let textContainer = self.textContainer as? TextContainer {
+            textContainer.spaceWidth = spaceWidth
+            textContainer.tabWidth = self.tabWidth
+        }
         
         // setup paragraph style
         let paragraphStyle = (self.defaultParagraphStyle ?? .default).mutable
@@ -274,15 +330,6 @@ final class PrintTextView: NSTextView {
         self.defaultParagraphStyle = paragraphStyle
         self.typingAttributes[.paragraphStyle] = paragraphStyle
         self.textStorage?.addAttribute(.paragraphStyle, value: paragraphStyle, range: self.string.range)
-        
-        // set attributes for the hanging indent width calculation
-        (self.textContainer as? TextContainer)?.indentAttributes = [.font: font, .paragraphStyle: paragraphStyle]
-        
-        // set also to layout manager
-        if let layoutManager = self.layoutManager as? LayoutManager {
-            layoutManager.textFont = font
-            layoutManager.lineHeightMultiple = paragraphStyle.lineHeightMultiple
-        }
         
         self.needsUpdateTextStyle = false
     }
@@ -406,7 +453,7 @@ final class PrintTextView: NSTextView {
             case .syntaxName:
                 self.documentInfo.syntaxName
             case .filePath:
-                self.documentInfo.fileURL?.pathAbbreviatingWithTilde ?? self.documentInfo.name
+                self.documentInfo.filePath ?? self.documentInfo.name
             case .printDate:
                 String(localized: "Printed on \(.now, format: .dateTime)", comment: "print header/footer (%@ is date)")
             case .lastModifiedDate:
@@ -418,21 +465,6 @@ final class PrintTextView: NSTextView {
             case .none:
                 nil
         }
-    }
-}
-
-
-private extension NSLayoutManager {
-    
-    /// This method causes the text to be laid out in the foreground.
-    ///
-    /// - Note: This method is based on `textEditDoForegroundLayoutToCharacterIndex:` in Apple's TextView.app source code.
-    func doForegroundLayout() {
-        
-        guard self.numberOfGlyphs > 0 else { return }
-        
-        // cause layout by asking a question which has to determine where the glyph is
-        self.textContainer(forGlyphAt: self.numberOfGlyphs - 1, effectiveRange: nil)
     }
 }
 
@@ -449,9 +481,13 @@ private final class PrintLayoutManager: LayoutManager {
             let range = self.attributedString().range
             self.invalidateGlyphs(forCharacterRange: range, changeInLength: 0, actualCharacterRange: nil)
             self.invalidateLayout(forCharacterRange: range, actualCharacterRange: nil)  // important for vertical orientation
-            self.ensureGlyphs(forCharacterRange: range)
-            self.ensureLayout(forCharacterRange: range)
         }
+    }
+    
+    
+    override func setExtraLineFragmentRect(_ fragmentRect: NSRect, usedRect: NSRect, textContainer container: NSTextContainer) {
+        
+        // ignore the last empty line to avoid printing a blank page just for it
     }
     
     
@@ -467,7 +503,7 @@ private final class PrintLayoutManager: LayoutManager {
         
         guard !glyphIndexesToHide.isEmpty else { return 0 }
         
-        let newProperties = UnsafeMutablePointer(mutating: properties)
+        var newProperties = Array(UnsafeBufferPointer(start: properties, count: glyphRange.length))
         for index in glyphIndexesToHide {
             newProperties[index].insert(.null)
         }

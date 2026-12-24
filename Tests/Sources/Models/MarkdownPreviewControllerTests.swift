@@ -29,9 +29,42 @@ import Testing
 
 @MainActor struct MarkdownPreviewControllerTests {
     
+    @Test func switchingToMarkdownUpdatesToolbarImmediately() throws {
+        
+        let plainText = TextDocument()
+        let markdown = TextDocument()
+        markdown.invalidateSyntax(filename: "README.md")
+        try #require(markdown.syntaxName == SyntaxName.markdown)
+        let controller = DocumentWindowController(document: plainText)
+        defer { controller.close() }
+        
+        let toolbar = try #require(controller.window?.toolbar)
+        let buttons = toolbar.items.compactMap { $0.view as? NSStackView }.flatMap(\.arrangedSubviews)
+        let preview = try #require(buttons.first { $0.identifier?.rawValue == "markdownPreviewButton" } as? NSButton)
+        let syntax = try #require(buttons.first { $0.identifier?.rawValue == "syntaxPopUpButton" } as? NSPopUpButton)
+        #expect(preview.isHidden)
+        
+        controller.fileDocument = markdown
+        #expect(syntax.selectedItem?.representedObject as? String == SyntaxName.markdown)
+        #expect(!preview.isHidden)
+        #expect(preview.isEnabled)
+        #expect(preview.state == .off)
+        
+        let content = try #require(controller.contentViewController as? WindowContentViewController)
+        preview.performClick(nil)
+        #expect(content.showsMarkdownPreview)
+        
+        controller.fileDocument = plainText
+        #expect(!content.showsMarkdownPreview)
+        #expect(preview.isHidden)
+        #expect(!preview.isEnabled)
+        #expect(preview.state == .off)
+    }
+    
+    
     @Test func togglingPreviewPreservesEditorControllerAndSplitState() throws {
         
-        let document = Document()
+        let document = TextDocument()
         document.textStorage.replaceCharacters(
             in: NSRange(location: 0, length: document.textStorage.length),
             with: "# Preview\n\nBody"
@@ -41,25 +74,32 @@ import Testing
         contentViewController.loadViewIfNeeded()
         
         let editorViewController = try #require(contentViewController.documentViewController)
-        let numberOfEditorSplits = editorViewController.splitViewItems.count
+        editorViewController.loadViewIfNeeded()
+        editorViewController.openSplitTextView(nil)
+        let focusedTextView = try #require(editorViewController.focusedTextView)
+        try #require(editorViewController.splitViewItems.count == 2)
         
         contentViewController.setMarkdownPreviewVisible(true)
         
         #expect(contentViewController.showsMarkdownPreview)
         #expect(contentViewController.documentViewController === editorViewController)
-        #expect(editorViewController.splitViewItems.count == numberOfEditorSplits)
+        #expect(editorViewController.splitViewItems.count == 2)
+        #expect(editorViewController.splitState.canClose)
+        #expect(editorViewController.focusedTextView === focusedTextView)
         
         contentViewController.setMarkdownPreviewVisible(false)
         
         #expect(!contentViewController.showsMarkdownPreview)
         #expect(contentViewController.documentViewController === editorViewController)
-        #expect(editorViewController.splitViewItems.count == numberOfEditorSplits)
+        #expect(editorViewController.splitViewItems.count == 2)
+        #expect(editorViewController.splitState.canClose)
+        #expect(editorViewController.focusedTextView === focusedTextView)
     }
     
     
     @Test func changingDocumentResetsPreviewState() throws {
         
-        let firstDocument = Document()
+        let firstDocument = TextDocument()
         let contentViewController = ContentViewController(document: firstDocument)
         contentViewController.loadViewIfNeeded()
         
@@ -67,7 +107,7 @@ import Testing
         contentViewController.setMarkdownPreviewVisible(true)
         #expect(contentViewController.showsMarkdownPreview)
         
-        contentViewController.document = Document()
+        contentViewController.document = TextDocument()
         
         #expect(!contentViewController.showsMarkdownPreview)
         #expect(contentViewController.documentViewController !== firstEditorViewController)

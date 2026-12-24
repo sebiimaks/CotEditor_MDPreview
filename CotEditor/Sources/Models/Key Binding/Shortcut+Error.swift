@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2014-2025 1024jp
+//  © 2014-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -42,7 +42,7 @@ extension Shortcut {
             switch self {
                 case .singleType:
                     String(localized: "Shortcut.CustomizationError.singleType.description",
-                           defaultValue: "Single type is invalid for a shortcut.")
+                           defaultValue: "A single key without a modifier key can’t be used as a shortcut.")
                     
                 case .alreadyTaken(let shortcut, let name):
                     String(localized: "Shortcut.CustomizationError.alreadyTaken.description",
@@ -54,21 +54,40 @@ extension Shortcut {
                     
                 case .unsupported(let shortcut):
                     String(localized: "Shortcut.CustomizationError.unsupported.description",
-                           defaultValue: "The combination “\(shortcut.symbol)” is not supported for the shortcut customization.")
+                           defaultValue: "The key combination “\(shortcut.symbol)” can’t be used as a shortcut.")
             }
+        }
+        
+        
+        /// The error description for assistive technologies, such as VoiceOver.
+        var accessibilityDescription: AttributedString {
+            
+            var description = AttributedString(self.localizedDescription)
+            
+            switch self {
+                case .alreadyTaken(let shortcut, _), .unsupported(let shortcut):
+                    if let range = description.range(of: shortcut.symbol) {
+                        description.replaceSubrange(range, with: shortcut.accessibilityLabel)
+                    }
+                case .singleType, .shiftOnlyModifier:
+                    break
+            }
+            
+            return description
         }
     }
     
     
-    /// Validates whether the shortcut is available for user customization.
+    /// Validates whether the key combination itself is available for user customization regardless of existing assignments.
     ///
-    /// - Parameter menu: The menu tree for duplication check.
-    @MainActor func checkCustomizationAvailability(for menu: NSMenu?) throws(Shortcut.CustomizationError) {
+    /// - Parameter allowsTextEditingKeys: Whether arrow keys and Forward Delete can be assigned without modifiers.
+    /// - Throws: If the shortcut is unsupported.
+    func checkCustomizationAvailability(allowsTextEditingKeys: Bool) throws(Shortcut.CustomizationError) {
         
         // throw unsupported combinations
         if self.keyEquivalent == "\u{9}" ||  // Tab
             self.keyEquivalent == "\u{19}" ||  // Backtab
-            self == Shortcut(.newline, modifiers: .shift)  // Shift+Return
+            self == Shortcut(.carriageReturn, modifiers: .shift)  // Shift-Return
         {
             throw .unsupported(self)
         }
@@ -80,13 +99,12 @@ extension Shortcut {
         }
         
         // single key is invalid
-        if !self.isValid {
+        // -> Delete alone is reserved to clear the shortcut field.
+        let textEditingKeys: [NSEvent.SpecialKey] = [.leftArrow, .rightArrow, .upArrow, .downArrow, .deleteForward]
+        if !self.isAssignable,
+           !(allowsTextEditingKeys && textEditingKeys.contains { self == Shortcut($0, modifiers: []) })
+        {
             throw .singleType
-        }
-        
-        // duplication check
-        if let duplicatedName = menu?.commandName(for: self) {
-            throw .alreadyTaken(self, name: duplicatedName)
         }
     }
 }

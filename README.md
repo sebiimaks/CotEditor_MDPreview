@@ -5,15 +5,44 @@ CotEditor is a lightweight plain text editor designed for macOS. The project aim
 This fork adds an optional native Markdown preview while retaining the CotEditor application name and its existing plain-text editing behavior.
 
 - __Requirement__: macOS Tahoe 26 or later
-- __Web Site__: <https://coteditor.com>
+- __Website__: <https://coteditor.com>
 - __Mac App Store__: <https://apps.apple.com/app/coteditor/id1024640650>
-- __Languages__: English, Bulgarian, Simplified Chinese, Traditional Chinese, Chinese (Hong Kong), Czech, Dutch, English (UK), French, German, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, and Turkish
+- __Languages__:
+    English,
+    Simplified Chinese,
+    Traditional Chinese,
+    Chinese (Hong Kong),
+    Czech,
+    Dutch,
+    English (UK),
+    French,
+    German,
+    Hindi,
+    Hungarian,
+    Italian,
+    Japanese,
+    Korean,
+    Polish,
+    Portuguese,
+    Russian,
+    Spanish,
+    Turkish,
+    and Ukrainian
 
 ![screenshot](screenshot@2x.png)
 
 
 
 ## Fork Change Log
+
+<details>
+<summary>CotEditor 7.3.0-beta.3 compatibility</summary>
+
+The Markdown preview now uses CotEditor’s new text document model. Opening a Markdown file or switching files in a folder immediately updates the preview button beside the syntax selector. The preview stays separate from the editor splits so toggling it preserves the active editor and the split controls in the status bar.
+
+This update also brings [upstream changes](CHANGELOG.md) including EditorConfig support and Git change indicators. When upgrading from a build earlier than 844, CotEditor resets the document toolbar layout to accommodate the updated controls.
+
+</details>
 
 <details>
 <summary>Native Markdown preview</summary>
@@ -68,8 +97,8 @@ CotEditor is a purely macOS native application written in Swift. It adheres to C
 
 ### Development Environment
 
-- macOS 27 Beta
-- Xcode 27 Beta
+- macOS 27
+- Xcode 27.3
 - Sandbox and hardened runtime enabled
 
 
@@ -89,7 +118,6 @@ For those people who just want to build and play with CotEditor locally.
 1. Open `CotEditor.xcodeproj` in Xcode.
 1. Switch to ad-hoc build mode:
     1. Open `Configurations/CodeSigning.xcconfig`.
-    1. Comment out `#include "CodeSigning-Default.xcconfig"`.
     1. Uncomment `#include "CodeSigning-AdHoc.xcconfig"`.
 1. Build the “CotEditor” scheme.
 

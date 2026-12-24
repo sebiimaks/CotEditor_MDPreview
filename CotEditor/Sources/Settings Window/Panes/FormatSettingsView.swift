@@ -47,6 +47,8 @@ struct FormatSettingsView: View {
     }
     
     
+    @Environment(\.locale) private var locale
+    
     @Namespace private var accessibility
     
     @AppStorage(.lineEndCharCode) private var lineEnding
@@ -130,17 +132,19 @@ struct FormatSettingsView: View {
                     .gridColumnAlignment(.trailing)
                 
                 VStack(alignment: .leading) {
-                    Button(.init("Edit List…", table: "FormatSettings")) {
+                    Button(.init("Edit List…", table: "FormatSettings", comment: "verb; button")) {
                         self.isEncodingListPresented.toggle()
                     }
                     .sheet(isPresented: $isEncodingListPresented) {
-                        EncodingListView(defaultEncoding: self.encodingManager.defaultEncoding)
+                        EncodingListView(defaultEncoding: UserDefaults.standard.defaultEncoding)
                             .scenePadding()
                             .presentationSizing(.fitted)
                     }
                     
-                    Toggle(.init("Refer to encoding declaration in document", table: "FormatSettings"), isOn: $referToEncodingTag)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Toggle(.init("Refer to encoding declarations in documents", table: "FormatSettings", comment: "verb; checkbox"), isOn: $referToEncodingTag)
+                        // workaround .fixedSize() doesn't work with this label (2027-11, macOS 27.2)
+                        // .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(2, reservesSpace: self.locale.language.languageCode.map([.spanish].contains) == true)
                 }
                 .accessibilityLabeledPair(role: .content, id: "encodingPriority", in: self.accessibility)
             }
@@ -161,7 +165,7 @@ struct FormatSettingsView: View {
                     
                     if !(self.syntaxNames + [SyntaxName.none]).contains(self.syntax) {
                         Text(self.syntax).tag(self.syntax)
-                            .help(.init("This syntax does not exist",
+                            .help(.init("This syntax does not exist.",
                                         table: "FormatSettings", comment: "tooltip"))
                             .foregroundStyle(.secondary)
                     }
@@ -202,6 +206,7 @@ struct FormatSettingsView: View {
             self.handledEncodingListRequestID = requestID
             self.isEncodingListPresented = true
         }
+        .frame(width: SettingsPane.width)
     }
 }
 
@@ -252,7 +257,7 @@ private struct SyntaxListView: View {
                 Circle()
                     .frame(width: 4)
                     .foregroundStyle(Color.secondary)
-                    .help(state.isCustomized ? String(localized: "This syntax is customized.", table: "FormatSettings") : "")
+                    .help(state.isCustomized ? String(localized: "This syntax is customized.", table: "FormatSettings", comment: "tooltip") : "")
                     .opacity(state.isCustomized ? 1 : 0)
                     .accessibilityHidden(!state.isCustomized)
             }
@@ -269,13 +274,21 @@ private struct SyntaxListView: View {
             .tag(state)
         }
         .safeAreaBar(edge: .bottom) {
-            self.bottomAccessoryView
-                .padding(6)
+            if #available(macOS 27, *) {
+                self.bottomAccessoryView
+                    .padding(6)
+            } else {
+                VStack(spacing: 0) {
+                    Divider()
+                    self.bottomAccessoryView
+                        .padding(6)
+                }
+            }
         }
         .scrollEdgeEffectStyle(.hard, for: .bottom)
         .listStyle(.plain)
-        .clipShape(.rect(cornerRadius: 6, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.separator))
+        .clipShape(.rect(cornerRadius: 7))
+        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(.separator))
         .dragContainer { draggedItemIDs in
             draggedItemIDs.compactMap { name in
                 self.manager.urlForUserSetting(name: name)
@@ -315,7 +328,7 @@ private struct SyntaxListView: View {
         } primaryAction: { selections in
             self.editingMode = selections.first.map { .edit($0) }
         }
-        .accessibilityRotor(.init("Customized Syntaxes", table: "FormatSettings"),
+        .accessibilityRotor(.init("Customized Syntaxes", table: "FormatSettings", comment: "heading"),
                             entries: self.settingStates.filter(\.isCustomized), entryID: \.id, entryLabel: \.name)
         .onChange(of: self.settingNames, initial: true) { _, settingNames in
             self.settingStates = settingNames.compactMap(self.manager.state(of:))
@@ -340,7 +353,7 @@ private struct SyntaxListView: View {
         .fileDialogConfirmationLabel(.init("Action.import.label", defaultValue: "Import"))
         .confirmationDialog(.init("ImportDuplicationError.description",
                                   defaultValue: "“\(self.importingError?.name ?? String(localized: .unknown))” already exists. Do you want to replace it?",
-                                  comment: "%@ is a name of a setting. Refer to the same expression by Apple."),
+                                  comment: "%@ is a name of a setting. Refer to Apple’s translation."),
                             item: $importingError) { item in
             Button(.init("Action.replace.label", defaultValue: "Replace")) {
                 do {
@@ -412,32 +425,29 @@ private struct SyntaxListView: View {
                 self.editingMode = .new
             } label: {
                 Label(.init("Action.add.label", defaultValue: "Add"), systemImage: "plus")
-                    .padding(2)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.add.tooltip", defaultValue: "Add new item"))
             .labelStyle(.iconOnly)
-            .frame(width: 16)
             
             Button {
                 self.deletingItem = self.selection?.name
             } label: {
                 Label(.init("Action.delete.label", defaultValue: "Delete"), systemImage: "minus")
-                    .padding(2)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.delete.tooltip", defaultValue: "Delete selected items"))
             .labelStyle(.iconOnly)
-            .frame(width: 16)
             .disabled(self.selection?.isBundled != false)
             
             Button {
                 self.editingMode = .edit(self.selection!)
             } label: {
                 Label(.init("Action.edit.label", defaultValue: "Edit"), systemImage: "pencil")
-                    .padding(2)
+                    .frame(width: 16, height: 16)
             }
             .help(.init("Action.edit.tooltip", defaultValue: "Edit selected item"))
             .labelStyle(.iconOnly)
-            .frame(width: 16)
             .disabled(self.selection == nil)
             
             Spacer()
@@ -502,8 +512,8 @@ private struct SyntaxListView: View {
             }
             
             Button(isContext
-                   ? .init("Action.export.label", defaultValue: "Export…")
-                   : .init("Action.export.named.label", defaultValue: "Export “\(selection.name)”…"),
+                   ? .init("Action.export.ellipsis.label", defaultValue: "Export…")
+                   : .init("Action.export.ellipsis.named.label", defaultValue: "Export “\(selection.name)”…"),
                    systemImage: "square.and.arrow.up")
             {
                 if let url = self.manager.urlForUserSetting(name: selection.name) {
@@ -537,7 +547,7 @@ private struct SyntaxListView: View {
                 self.isImporterPresented = true
             }
             .modifierKeyAlternate(.option) {
-                Button(.init("Reload All Syntaxes", table: "FormatSettings"), systemImage: "arrow.clockwise") {
+                Button(.init("Reload All Syntaxes", table: "FormatSettings", comment: "verb; menu item"), systemImage: "arrow.clockwise") {
                     Task {
                         await self.manager.invalidateUserSettings()
                     }
@@ -546,11 +556,11 @@ private struct SyntaxListView: View {
             
             Divider()
             
-            Button(.init("Customize Syntax Menu…", table: "FormatSettings"), systemImage: "square.and.pencil") {
+            Button(.init("Customize Syntax Menu…", table: "FormatSettings", comment: "verb; menu item"), systemImage: "square.and.pencil") {
                 self.isListCustomizationViewPresented = true
             }
             
-            Button(.init("Show File Mapping Conflicts", table: "FormatSettings"), systemImage: "exclamationmark.triangle") {
+            Button(.init("Show File Mapping Conflicts", table: "FormatSettings", comment: "verb; menu item"), systemImage: "exclamationmark.triangle") {
                 self.isFileMappingConflictPresented = true
             }
             .disabled(self.manager.mappingConflicts.isEmpty)
@@ -563,9 +573,7 @@ private struct SyntaxListView: View {
     /// - Parameter urls: The file URLs to import.
     private func importSettings(at urls: [URL]) {
         
-        for url in urls {
-            guard url.isFileURL else { continue }
-            
+        for url in urls where url.isFileURL {
             let accessing = url.startAccessingSecurityScopedResource()
             defer {
                 if accessing { url.stopAccessingSecurityScopedResource() }

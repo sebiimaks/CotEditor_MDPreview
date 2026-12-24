@@ -37,6 +37,7 @@ struct WindowSettingsView: View {
     @AppStorage(.windowHeight) private var windowHeight
     
     @AppStorage(.showLineNumbers) private var showLineNumbers
+    @AppStorage(.showsGitChanges) private var showsGitChanges
     @AppStorage(.showInvisibles) private var showInvisibles
     @AppStorage(.showInvisibleNewLine) private var showInvisibleNewLine
     @AppStorage(.showInvisibleTab) private var showInvisibleTab
@@ -67,12 +68,12 @@ struct WindowSettingsView: View {
         Grid(alignment: .leadingFirstTextBaseline, verticalSpacing: 8) {
             GridRow(alignment: .lastTextBaseline) {
                 Text("Open documents in tabs:", tableName: "WindowSettings",
-                     comment: "Omit “documents” if label becomes too long.")
+                     comment: "Omit “documents” if the text becomes too long.")
                     .accessibilityLabeledPair(role: .label, id: "windowTabbing", in: self.accessibility)
                 
                 Picker(selection: $windowTabbing) {
                     Text(
-                        AttributedString(localized: "Respect System Setting", table: "WindowSettings") +
+                        AttributedString(localized: "Use System Setting", table: "WindowSettings", comment: "verb; menu item") +
                         AttributedString(" (\(String(localized: NSWindow.userTabbingPreference.label)))",
                                          attributes: .init().foregroundColor(.secondary))
                     ).tag(-1)
@@ -99,7 +100,7 @@ struct WindowSettingsView: View {
                             TextField(value: $windowWidth, format: .number, prompt: Text("Auto", tableName: "WindowSettings", comment: "placeholder for window size field"), label: EmptyView.init)
                                 .monospacedDigit()
                                 .multilineTextAlignment(self.layoutDirection == .rightToLeft ? .leading : .trailing)
-                                .frame(width: 64)
+                                .frame(width: 72)
                                 .accessibilityLabeledPair(role: .content, id: "windowWidth", in: self.accessibility)
                             Text("Width", tableName: "WindowSettings")
                                 .controlSize(.small)
@@ -116,7 +117,7 @@ struct WindowSettingsView: View {
                             TextField(value: $windowHeight, format: .number, prompt: Text("Auto", tableName: "WindowSettings", comment: "placeholder for window size field"), label: EmptyView.init)
                                 .monospacedDigit()
                                 .multilineTextAlignment(self.layoutDirection == .rightToLeft ? .leading : .trailing)
-                                .frame(width: 64)
+                                .frame(width: 72)
                                 .accessibilityLabeledPair(role: .content, id: "windowHeight", in: self.accessibility)
                             Text("Height", tableName: "WindowSettings")
                                 .controlSize(.small)
@@ -139,10 +140,13 @@ struct WindowSettingsView: View {
                     .gridColumnAlignment(.trailing)
                 
                 VStack(alignment: .leading) {
-                    Toggle(.init("Line numbers", table: "WindowSettings"), isOn: $showLineNumbers)
+                    Toggle(.init("Line numbers", table: "WindowSettings", comment: "noun; checkbox"), isOn: $showLineNumbers)
+                    Toggle(.init("Git changes", table: "WindowSettings", comment: "noun; checkbox; changes since last git commit"), isOn: $showsGitChanges)
+                        .disabled(!self.showLineNumbers)
+                        .padding(.leading, 20)
                     
-                    Toggle(.init("Invisible characters", table: "WindowSettings"), isOn: $showInvisibles)
-                    Grid(alignment: .leading, horizontalSpacing: 20) {
+                    Toggle(.init("Invisible characters", table: "WindowSettings", comment: "noun; checkbox"), isOn: $showInvisibles)
+                    Grid(alignment: .leading, horizontalSpacing: 12) {
                         GridRow {
                             Toggle(.init("Line ending", table: "WindowSettings", comment: "invisible character type"), isOn: $showInvisibleNewLine)
                             Toggle(.init("Tab", table: "WindowSettings", comment: "invisible character type"), isOn: $showInvisibleTab)
@@ -157,11 +161,12 @@ struct WindowSettingsView: View {
                     .padding(.leading, 20)
                     .fixedSize()
                     
-                    Toggle(.init("Indent guides", table: "WindowSettings"), isOn: $showIndentGuides)
+                    Toggle(.init("Indent guides", table: "WindowSettings", comment: "noun; checkbox"), isOn: $showIndentGuides)
                     HStack(alignment: .firstTextBaseline) {
                         Toggle(.init("Page guide at column:", table: "WindowSettings"), isOn: $showPageGuide)
+                            .fixedSize()
                         StepperNumberField(value: $pageGuideColumn, default: UserDefaults.standard[initial: .pageGuideColumn], in: 1...999)
-                            .accessibilityLabel(.init("Page guide at column:", table: "WindowSettings"))
+                            .accessibilityLabel(.init("Page guide at column:", table: "WindowSettings", comment: "followed by a number field for the column"))
                             .disabled(!self.showPageGuide)
                     }
                 }
@@ -171,7 +176,7 @@ struct WindowSettingsView: View {
                 Text("Current line:", tableName: "WindowSettings")
                     .gridColumnAlignment(.trailing)
                 
-                Toggle(.init("Change background color", table: "WindowSettings"), isOn: $highlightCurrentLine)
+                Toggle(.init("Change background color", table: "WindowSettings", comment: "verb; checkbox"), isOn: $highlightCurrentLine)
             }
             
             Divider()
@@ -182,13 +187,13 @@ struct WindowSettingsView: View {
                     .gridColumnAlignment(.trailing)
                 
                 VStack(alignment: .leading) {
-                    Toggle(.init("Wrap lines to editor width", table: "WindowSettings"), isOn: $wrapLines)
+                    Toggle(.init("Wrap lines to editor width", table: "WindowSettings", comment: "refer to Apple’s translation in Script Editor.app"), isOn: $wrapLines)
                     HStack(alignment: .firstTextBaseline) {
-                        Toggle(.init("Indent wrapped lines by", table: "WindowSettings"), isOn: $enablesHangingIndent)
+                        Toggle(.init("Indent wrapped lines by", table: "WindowSettings", comment: "refer to Apple’s translation in Script Editor.app"), isOn: $enablesHangingIndent)
                         StepperNumberField(value: $hangingIndentWidth, default: UserDefaults.standard[initial: .hangingIndentWidth], in: 0...99)
                             .disabled(!self.enablesHangingIndent)
-                            .accessibilityLabel(.init("wrapped line indent spaces", table: "WindowSettings", comment: "accessibility label"))
-                        Text("spaces", tableName: "WindowSettings", comment: "unit for indentation")
+                            .accessibilityLabel(.init("wrapped line indent spaces", table: "WindowSettings", comment: "accessibility label; refer to Apple’s translation in Script Editor.app"))
+                        Text("spaces", tableName: "WindowSettings", comment: "unit for indentation; refer to Apple’s translation in Script Editor.app")
                     }
                 }
             }
@@ -230,7 +235,7 @@ struct WindowSettingsView: View {
                     .accessibilityLabeledPair(role: .label, id: "sideBarShows", in: self.accessibility)
                     .gridColumnAlignment(.trailing)
                 
-                HStack(alignment: .firstTextBaseline, spacing: 20) {
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
                     VStack(alignment: .leading) {
                         Toggle(.init("Line count", table: "WindowSettings"), isOn: $showStatusBarLines)
                         Toggle(.init("Character count", table: "WindowSettings"), isOn: $showStatusBarChars)
@@ -251,6 +256,7 @@ struct WindowSettingsView: View {
                 HelpLink(anchor: "settings_window")
             }.padding(.top, -8)
         }
+        .frame(minWidth: SettingsPane.width)
     }
 }
 

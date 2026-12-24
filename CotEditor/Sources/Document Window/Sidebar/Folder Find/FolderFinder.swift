@@ -54,15 +54,32 @@ import TextFind
     
     let document: DirectoryDocument
     
-    private(set) var state: SearchState = .idle  { didSet { self.updateTextStorageObservation() } }
+    private(set) var state: SearchState = .idle {
+        
+        didSet {
+            if case .finished = self.state { } else {
+                self.liveSummary = nil
+                self.unhighlight()
+            }
+            self.updateTextStorageObservation()
+        }
+    }
     private(set) var resultRevision = 0
     
     
     // MARK: Private Properties
     
+    /// The search results whose match ranges follow document edits.
+    ///
+    /// The ranges are used only to reveal and highlight matches, so they are kept apart from the displayed results
+    /// to avoid updating the results view on every edit.
+    private var liveSummary: FolderFind.Summary?
+    
     private var searchTask: Task<Void, Never>?
     private var selectionTask: Task<Void, Never>?
     private var textEditingObserver: any NSObjectProtocol?
+    private var highlightObserver: NotificationCenter.ObservationToken?
+    private weak var highlightedTextView: NSTextView?
     private var submittedFindString = ""
     
     
@@ -82,6 +99,7 @@ import TextFind
         self.searchTask?.cancel()
         self.selectionTask?.cancel()
         self.textEditingObserver.map(NotificationCenter.default.removeObserver)
+        self.unhighlight()
     }
     
     
@@ -147,7 +165,7 @@ import TextFind
             includesOtherFileTypes: includesOtherFileTypes,
             includesHiddenFiles: includesHiddenFiles,
             fileScope: fileScope,
-            decodingOptions: .init(candidates: EncodingManager.shared.fileEncodingCandidates)
+            decodingOptions: .init(candidates: UserDefaults.standard.fileEncodingCandidates)
         )
         let syntaxMappingTable = SyntaxManager.shared.fileMappingTable
         let progress = FolderFindProgress(findString: findString)
@@ -157,10 +175,16 @@ import TextFind
         
         self.searchTask = Task { [weak self] in
             do {
-                let summary = try await Self.search(rootURL: rootURL, pattern: pattern, options: options, progress: progress, syntaxMappingTable: syntaxMappingTable)
+                let summary: FolderFind.Summary = try await { @concurrent () async throws in
+                    var search = try Search(rootURL: rootURL, pattern: pattern, options: options, progress: progress) { candidate in
+                        syntaxMappingTable.syntaxName(forFilename: candidate.fileURL.lastPathComponent) != nil
+                    }
+                    return try await search.run()
+                }()
                 
                 try Task.checkCancellation()
                 
+                self?.liveSummary = summary
                 self?.state = .finished(summary)
                 self?.resultRevision += 1
                 
@@ -177,29 +201,58 @@ import TextFind
     }
     
     
-    /// Opens the file for the selected result and selects the matched range if supplied.
+    /// Returns the search result for the given ID with the match range following document edits.
     ///
-    /// - Parameters:
-    ///   - fileURL: The file URL to open.
-    ///   - range: The matched character range to select.
-    func selectResult(fileURL: URL, range: NSRange?) {
+    /// - Parameter id: The result ID to resolve.
+    /// - Returns: The resolved search result, or `nil` if not found.
+    func result(for id: FolderFind.ResultID) -> FolderFind.Result? {
+        
+        self.liveSummary?.result(for: id)
+    }
+    
+    
+    /// Opens the file for the result, highlights all its matches until the editor gains focus, and selects the matched range if the result is a match.
+    ///
+    /// - Parameter id: The result ID to select.
+    func selectResult(for id: FolderFind.ResultID) {
+        
+        guard let result = self.result(for: id) else { return }
         
         self.selectionTask?.cancel()
-        self.selectionTask = Task { @MainActor in
+        self.unhighlight()
+        self.selectionTask = Task { [self] in
             guard
-                await self.document.openDocument(at: fileURL),
+                await self.document.openDocument(at: result.file.fileURL),
                 !Task.isCancelled
             else { return }
             
             guard
-                let range,
-                let document = self.document.currentDocument as? Document,
-                let textView = document.textView,
-                range.upperBound <= textView.string.utf16.count
+                let document = self.document.currentDocument as? TextDocument,
+                let textView = document.textView
             else { return }
             
+            let length = textView.string.utf16.count
+            let ranges = result.file.matches.map(\.range)
+                .filter { $0.length > 0 && $0.upperBound <= length }
+            
+            if let textStorage = textView.textStorage {
+                NotificationCenter.default.post(TextFinder.ClearFindAllHighlightsMessage(), subject: textStorage)
+            }
+            textView.updateBackgroundColor(.unemphasizedSelectedTextBackgroundColor, ranges: ranges)
+            self.highlightedTextView = textView
+            
+            self.highlightObserver.map(NotificationCenter.default.removeObserver)
+            self.highlightObserver = NotificationCenter.default.addObserver(for: EditorTextView.DidBecomeFirstResponderMessage.self) { [weak self, weak document] message in
+                guard document?.textViews.contains(where: { ObjectIdentifier($0) == message.subjectIdentifier }) == true else { return }
+                
+                self?.unhighlight()
+            }
+            
+            guard let range = result.match?.range, range.upperBound <= length else { return }
+            
             // ensure the newly swapped-in editor has its final visible rect before scrolling
-            textView.window?.contentView?.layoutSubtreeIfNeeded()
+            // and prevent the find indicator effect from cutting out (2026-09, macOS 26)
+            await Task.yield()
             
             textView.selectedRange = range
             textView.scrollRangeToVisible(range)
@@ -208,21 +261,36 @@ import TextFind
     }
     
     
-    /// Removes the selected result from the current search results.
+    /// Removes the selected results from the current search results.
     ///
-    /// - Parameter id: The result ID to remove.
-    func removeResult(for id: FolderFind.ResultID) {
+    /// - Parameter ids: The result IDs to remove.
+    func removeResults(for ids: Set<FolderFind.ResultID>) {
         
-        guard case .finished(var summary) = self.state else { return }
+        guard
+            !ids.isEmpty,
+            case .finished(var summary) = self.state
+        else { return }
         
-        summary.removeResult(for: id)
+        summary.removeResults(for: ids)
+        self.liveSummary?.removeResults(for: ids)
         self.selectionTask?.cancel()
         self.selectionTask = nil
+        self.unhighlight()
         self.state = .finished(summary)
     }
     
     
     // MARK: Private Methods
+    
+    /// Removes the folder find highlights and stops observing editor focus.
+    private func unhighlight() {
+        
+        self.highlightObserver.map(NotificationCenter.default.removeObserver)
+        self.highlightObserver = nil
+        self.highlightedTextView?.unhighlight(nil)
+        self.highlightedTextView = nil
+    }
+    
     
     /// Starts or stops observing text editing according to the current search state.
     private func updateTextStorageObservation() {
@@ -247,49 +315,35 @@ import TextFind
             
             guard textStorage.editedMask.contains(.editedCharacters) else { return }
             
+            let textStorageIdentifier = ObjectIdentifier(textStorage)
+            let editedRange = textStorage.editedRange
+            let changeInLength = textStorage.changeInLength
+            let length = textStorage.length
+            
             MainActor.assumeIsolated {
-                self?.documentTextDidChange(textStorage: textStorage)
+                self?.documentTextDidChange(textStorageIdentifier: textStorageIdentifier, editedRange: editedRange, changeInLength: changeInLength, length: length)
             }
         }
     }
     
     
-    /// Updates match ranges after the text of an open document changes.
+    /// Updates the live match ranges after the text of an open document changes.
     ///
     /// - Parameters:
-    ///   - textStorage: The edited text storage.
-    private func documentTextDidChange(textStorage: NSTextStorage) {
+    ///   - textStorageIdentifier: The identifier of the edited text storage.
+    ///   - editedRange: The range edited in the text storage.
+    ///   - changeInLength: The change in UTF-16 length caused by the edit.
+    ///   - length: The text storage length in UTF-16 units after the edit.
+    private func documentTextDidChange(textStorageIdentifier: ObjectIdentifier, editedRange: NSRange, changeInLength: Int, length: Int) {
         
         guard
-            case .finished(var summary) = self.state,
             let document = NSDocumentController.shared.documents
-                .compactMap({ $0 as? Document })
-                .first(where: { $0.textStorage === textStorage }),
+                .compactMap({ $0 as? TextDocument })
+                .first(where: { ObjectIdentifier($0.textStorage) == textStorageIdentifier }),
             let fileURL = document.fileURL
         else { return }
         
-        guard summary.updateMatchRanges(in: fileURL, editedRange: textStorage.editedRange, changeInLength: textStorage.changeInLength, length: textStorage.length) else { return }
-        
-        self.state = .finished(summary)
-    }
-    
-    
-    /// Searches the folder contents in the background.
-    ///
-    /// - Parameters:
-    ///   - rootURL: The file URL of the folder to search in.
-    ///   - pattern: The compiled find pattern.
-    ///   - options: The find options.
-    ///   - progress: The progress object to report the search state.
-    ///   - syntaxMappingTable: The syntax mapping table to determine whether a file is a plain-text type.
-    /// - Returns: The search summary.
-    /// - Throws: `CancellationError` or errors on searching.
-    @concurrent private static func search(rootURL: URL, pattern: TextFind.Pattern, options: FolderFind.Options, progress: FolderFindProgress, syntaxMappingTable: SyntaxMappingTable) async throws -> FolderFind.Summary {
-        
-        var search = try Search(rootURL: rootURL, pattern: pattern, options: options, progress: progress) { candidate in
-            syntaxMappingTable.syntaxName(forFilename: candidate.fileURL.lastPathComponent) != nil
-        }
-        return try await search.run()
+        self.liveSummary?.updateMatchRanges(in: fileURL, editedRange: editedRange, changeInLength: changeInLength, length: length)
     }
 }
 
@@ -304,7 +358,7 @@ private extension TextFind.Mode {
     init(usesRegularExpression: Bool, ignoresCase: Bool) {
         
         self = if usesRegularExpression {
-            .regularExpression(options: ignoresCase ? .caseInsensitive : [], unescapesReplacement: false)
+            .regularExpression(options: ignoresCase ? [.anchorsMatchLines, .caseInsensitive] : [.anchorsMatchLines], unescapesReplacement: false)
         } else {
             .textual(options: ignoresCase ? .caseInsensitive : [], fullWord: false)
         }

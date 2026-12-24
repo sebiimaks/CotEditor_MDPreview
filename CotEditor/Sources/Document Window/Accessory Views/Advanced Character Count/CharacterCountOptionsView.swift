@@ -59,15 +59,15 @@ struct CharacterCountOptionsView: View {
         
         Grid(alignment: .leadingFirstTextBaseline, verticalSpacing: 18) {
             GridRow {
-                Text("Whitespace:", tableName: "AdvancedCharacterCount", comment: "label")
+                Text("Whitespace:", tableName: "AdvancedCharacterCount")
                     .gridColumnAlignment(.trailing)
                 
                 VStack(alignment: .leading) {
-                    Toggle(.init("Ignore line endings", table: "AdvancedCharacterCount", comment: "setting option"),
+                    Toggle(.init("Ignore line endings", table: "AdvancedCharacterCount", comment: "verb; checkbox"),
                            isOn: $ignoresNewlines)
-                    Toggle(.init("Ignore whitespace", table: "AdvancedCharacterCount", comment: "setting option"),
+                    Toggle(.init("Ignore whitespace", table: "AdvancedCharacterCount", comment: "verb; checkbox"),
                            isOn: $ignoresWhitespaces)
-                    Toggle(.init("Treat consecutive whitespace as one space", table: "AdvancedCharacterCount", comment: "setting option"),
+                    Toggle(.init("Treat consecutive whitespace as one space", table: "AdvancedCharacterCount", comment: "verb; checkbox"),
                            isOn: $treatsConsecutiveWhitespaceAsSingle)
                     .disabled(self.ignoresNewlines && self.ignoresWhitespaces)
                 }
@@ -76,7 +76,7 @@ struct CharacterCountOptionsView: View {
             .accessibilityElement(children: .contain)
             
             GridRow {
-                Text("Unit:", tableName: "AdvancedCharacterCount", comment: "label")
+                Text("Unit:", tableName: "AdvancedCharacterCount")
                     .accessibilityLabeledPair(role: .label, id: "unit", in: self.accessibility)
                 
                 VStack(alignment: .leading) {
@@ -97,7 +97,7 @@ struct CharacterCountOptionsView: View {
                         .frame(width: max(300, self.contentWidth ?? 0), alignment: .leading)
                     
                     if self.unit == .byte {
-                        Picker(.init("Encoding:", table: "AdvancedCharacterCount", comment: "label"), selection: $encoding) {
+                        Picker(.init("Encoding:", table: "AdvancedCharacterCount"), selection: $encoding) {
                             ForEach(String.sortedAvailableStringEncodings.enumerated(), id: \.offset) { _, encoding in
                                 if let encoding {
                                     Text(String.localizedName(of: encoding))
@@ -112,8 +112,8 @@ struct CharacterCountOptionsView: View {
                     
                     if self.unit != .graphemeCluster {
                         HStack(alignment: .firstTextBaseline) {
-                            Toggle(.init("Normalization:", table: "AdvancedCharacterCount", comment: "label"), isOn: $normalizes)
-                            Picker(.init("Normalization:", table: "AdvancedCharacterCount", comment: "label"), selection: $normalizationForm) {
+                            Toggle(.init("Normalization:", table: "AdvancedCharacterCount"), isOn: $normalizes)
+                            Picker(.init("Normalization:", table: "AdvancedCharacterCount"), selection: $normalizationForm) {
                                 Section {
                                     ForEach(UnicodeNormalizationForm.standardForms, id: \.self) { form in
                                         Text(form.localizedName)
@@ -176,7 +176,7 @@ private extension CharacterCountOptions.CharacterUnit {
         switch self {
             case .graphemeCluster:
                 .init("CharacterUnit.graphemeCluster.description",
-                      defaultValue: "Count in the intuitive way defined in Unicode. A character consisting of multiple Unicode code points, such as emojis, is counted as one character.",
+                      defaultValue: "Count characters the way people perceive them, as defined in Unicode. A character consisting of multiple Unicode code points, such as emojis, is counted as one character.",
                       table: "AdvancedCharacterCount",
                       comment: "description for grapheme cluster")
             case .unicodeScalar:
@@ -186,12 +186,12 @@ private extension CharacterCountOptions.CharacterUnit {
                       comment: "description for unicode scalar")
             case .utf16:
                 .init("CharacterUnit.utf16.description",
-                      defaultValue: "Count Unicode code points but a surrogate pair as two characters.",
+                      defaultValue: "Count Unicode code points, but count each surrogate pair as two characters.",
                       table: "AdvancedCharacterCount",
                       comment: "description for UTF-16")
             case .byte:
                 .init("CharacterUnit.byte.description",
-                      defaultValue: "Count bytes of the text encoded with the specified encoding.",
+                      defaultValue: "Count the bytes of the text encoded in the specified encoding.",
                       table: "AdvancedCharacterCount",
                       comment: "description for byte")
         }

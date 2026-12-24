@@ -37,9 +37,9 @@ struct AboutView: View {
             
             switch self {
                 case .credits:
-                    .init("Credits", table: "About", comment: "button label")
+                    .init("Credits", table: "About", comment: "noun; pane")
                 case .license:
-                    .init("Licenses", table: "About", comment: "button label")
+                    .init("Licenses", table: "About", comment: "noun; pane")
             }
         }
     }
@@ -56,14 +56,14 @@ struct AboutView: View {
                     .accessibilityLabel(.init("\(Bundle.main.bundleName) icon", table: "About", comment: "%@ is application name"))
                 Text(Bundle.main.bundleName)
                     .font(.title)
-                Text("Version \(Bundle.main.shortVersion) (\(Bundle.main.bundleVersion))",
+                Text("Version \(Bundle.main.shortVersion!) (\(Bundle.main.bundleVersion!))",
                      tableName: "About",
                      comment: "%1$@ is version number and %2$@ is build number")
                 
                 Link(String("coteditor.com"), destination: URL(string: "https://coteditor.com")!)
                     .foregroundStyle(.tint)
                 
-                Text(Bundle.main.copyright)
+                Text(Bundle.main.copyright!)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -109,7 +109,7 @@ struct AboutView: View {
             }
             .scrollEdgeEffectStyle(.soft, for: .top)
             .contentMargins(20, for: .scrollContent)
-            .frame(width: 340)
+            .frame(width: 350)
         }
         .controlSize(.small)
         .frame(height: 320)
@@ -125,6 +125,7 @@ private struct Credits: Decodable {
         
         var name: String
         var url: String?
+        var description: String?
     }
     
     var project: [Contributor] = []
@@ -170,8 +171,16 @@ private struct CreditsView: View {
             }
             
             SectionView(.init("Code Contributors", table: "About", comment: "section heading")) {
-                Text(self.credits.contributors.map(\.name).sorted(using: .localized), format: .list(type: .and))
-                    .textSelection(.enabled)
+                WrappingHStack(alignment: .center, horizontalSpacing: 0, verticalSpacing: 2) {
+                    ForEach(self.codeContributors, id: \.contributor.name) { contributor, separator in
+                        Text(contributor.name + separator)
+                            .help(contributor.description ?? "")
+                    }
+                }
+                .accessibilityRepresentation {
+                    Text(self.codeContributors.map(\.contributor.name), format: .list(type: .and))
+                }
+                .textSelection(.enabled)
             }
             
             SectionView(.init("Special Thanks", table: "About", comment: "section heading")) {
@@ -214,15 +223,31 @@ private struct CreditsView: View {
     }
     
     
+    /// The code contributors sorted by name, each paired with the list separator that follows the name.
+    private var codeContributors: [(contributor: Credits.Contributor, separator: Substring)] {
+        
+        let contributors = self.credits.contributors.sorted(using: KeyPathComparator(\.name, comparator: .localized))
+        let list = contributors.map(\.name).formatted(.list(type: .and))
+        let ranges = contributors.reduce(into: [Range<String.Index>]()) { ranges, contributor in
+            let lowerBound = ranges.last?.upperBound ?? list.startIndex
+            ranges.append(list.range(of: contributor.name, range: lowerBound..<list.endIndex) ?? lowerBound..<lowerBound)
+        }
+        let separators = zip(ranges, ranges.dropFirst().map(\.lowerBound) + [list.endIndex])
+            .map { list[$0.upperBound..<$1] }
+        
+        return Array(zip(contributors, separators))
+    }
+    
+    
     private struct SectionView<Content: View>: View {
         
-        var label: LocalizedStringResource
+        var titleResource: LocalizedStringResource
         @ContentBuilder var content: Content
         
         
-        init(_ label: LocalizedStringResource, @ContentBuilder content: () -> Content) {
+        init(_ titleResource: LocalizedStringResource, @ContentBuilder content: () -> Content) {
             
-            self.label = label
+            self.titleResource = titleResource
             self.content = content()
         }
         
@@ -233,7 +258,7 @@ private struct CreditsView: View {
                 self.content
                     .padding(.bottom, 14)
             } header: {
-                Text(self.label)
+                Text(self.titleResource)
                     .fontWeight(.semibold)
                     .foregroundStyle(.secondary)
             }

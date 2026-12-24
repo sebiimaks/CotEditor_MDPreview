@@ -74,7 +74,7 @@ public extension LineRangeCalculating {
         
         assert(characterIndex <= self.length)
         
-        (self as? any LazyLineEndingCaching)?.ensureLineEndings(upTo: characterIndex - 1)
+        (self as? any LazyLineEndingCaching)?.ensureLine(at: characterIndex)
         
         return self.lineEndings.lineIndex(at: characterIndex) + 1
     }
@@ -88,7 +88,7 @@ public extension LineRangeCalculating {
         
         assert(characterIndex <= self.length)
         
-        (self as? any LazyLineEndingCaching)?.ensureLineEndings(upTo: characterIndex - 1)
+        (self as? any LazyLineEndingCaching)?.ensureLine(at: characterIndex)
         
         return self.lineEndings.lineBounds(for: NSRange(location: characterIndex, length: 0)).start
     }
@@ -102,11 +102,66 @@ public extension LineRangeCalculating {
         
         assert(characterIndex <= self.length)
         
-        (self as? any LazyLineEndingCaching)?.ensureLineEndings(upTo: characterIndex, needsNextEnd: true)
+        (self as? any LazyLineEndingCaching)?.ensureLine(at: characterIndex)
         
         let bounds = self.lineEndings.lineBounds(for: NSRange(location: characterIndex, length: 0))
         
         return NSRange(bounds.start..<(bounds.end?.upperBound ?? self.length))
+    }
+    
+    
+    /// Returns the range of the line with the given 1-based line number.
+    ///
+    /// - Note: The range includes the line ending. The last blank line is also a valid line.
+    ///
+    /// - Parameter lineNumber: The 1-based line number.
+    /// - Returns: The UTF16-based character range of the line, or `nil` if the line does not exist.
+    func lineRange(for lineNumber: Int) -> NSRange? {
+        
+        guard lineNumber > 0 else { return nil }
+        
+        if let cache = self as? any LazyLineEndingCaching {
+            while cache.lineEndings.count < lineNumber, cache.firstUnparsedIndex < self.length {
+                cache.ensureLine(at: cache.firstUnparsedIndex)
+            }
+        }
+        
+        let lineIndex = lineNumber - 1
+        guard lineIndex <= self.lineEndings.count else { return nil }
+        
+        let start = (lineIndex > 0) ? self.lineEndings[lineIndex - 1].upperBound : 0
+        let end = (lineIndex < self.lineEndings.count) ? self.lineEndings[lineIndex].upperBound : self.length
+        
+        return NSRange(start..<end)
+    }
+    
+    
+    /// Returns the line number and the offset from the line start at the given character index.
+    ///
+    /// - Parameters:
+    ///   - characterIndex: The character index.
+    /// - Returns: The 1-based line number and the UTF16-based offset.
+    func lineLocation(at characterIndex: Int) -> (lineNumber: Int, offset: Int) {
+        
+        let lineNumber = self.lineNumber(at: characterIndex)
+        let lineStart = self.lineRange(for: lineNumber)?.location ?? 0
+        
+        return (lineNumber, characterIndex - lineStart)
+    }
+    
+    
+    /// Returns the character index at the given line number and offset from the line start.
+    ///
+    /// - Parameters:
+    ///   - location: The 1-based line number and the UTF16-based offset.
+    /// - Returns: The character index clamped to the line, or the content length if the line does not exist.
+    func characterIndex(at location: (lineNumber: Int, offset: Int)) -> Int {
+        
+        assert(location.offset >= 0)
+        
+        guard let lineRange = self.lineRange(for: location.lineNumber) else { return self.length }
+        
+        return min(lineRange.location + location.offset, lineRange.upperBound)
     }
     
     
@@ -118,7 +173,7 @@ public extension LineRangeCalculating {
         
         assert(range.upperBound <= self.length)
         
-        (self as? any LazyLineEndingCaching)?.ensureLineEndings(upTo: range.upperBound, needsNextEnd: true)
+        (self as? any LazyLineEndingCaching)?.ensureLine(at: range.upperBound)
         
         let bounds = self.lineEndings.lineBounds(for: range)
         

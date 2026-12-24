@@ -8,7 +8,7 @@
 //
 //  ---------------------------------------------------------------------------
 //
-//  © 2015-2024 1024jp
+//  © 2015-2026 1024jp
 //
 //  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
@@ -30,28 +30,28 @@ import AppKit
     // MARK: Public Methods
     
     /// Opens new document with string via Services.
-    @objc func openSelection(_ pboard: NSPasteboard, userData: String, error errorPointer: NSErrorPointer) {
+    @objc func openSelection(_ pboard: NSPasteboard, userData: String, error errorPointer: AutoreleasingUnsafeMutablePointer<NSString?>?) {
         
         guard let selection = pboard.string(forType: .string) else { return assertionFailure() }
         
         do {
-            try (NSDocumentController.shared as! DocumentController).openUntitledDocument(content: selection, display: true)
+            try (NSDocumentController.shared as! DocumentController).openUntitledDocument(content: selection)
         } catch {
-            errorPointer?.pointee = error as NSError
+            errorPointer?.pointee = error.localizedDescription as NSString
             NSApp.presentError(error)
         }
     }
     
     
     /// Opens files via Services.
-    @objc func openFile(_ pboard: NSPasteboard, userData: String, error errorPointer: NSErrorPointer) {
+    @objc func openFile(_ pboard: NSPasteboard, userData: String, error errorPointer: AutoreleasingUnsafeMutablePointer<NSString?>?) {
         
         guard let fileURLs = pboard.readObjects(forClasses: [NSURL.self]) as? [URL] else { return assertionFailure() }
         
         for fileURL in fileURLs {
             NSDocumentController.shared.openDocument(withContentsOf: fileURL, display: true) { _, _, error in
+                // -> `errorPointer` is no longer valid here.
                 if let error {
-                    errorPointer?.pointee = error as NSError
                     NSApp.presentError(error)
                 }
             }

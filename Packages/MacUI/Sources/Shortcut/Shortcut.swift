@@ -40,7 +40,7 @@ public struct Shortcut: Sendable {
     
     // MARK: Lifecycle
     
-    /// Initializes Shortcut directly from a key equivalent character and modifiers.
+    /// Initializes Shortcut directly from a key equivalent string and modifiers.
     ///
     /// - Parameters:
     ///   - keyEquivalent: The key equivalent character.
@@ -55,6 +55,24 @@ public struct Shortcut: Sendable {
     }
     
     
+    /// Initializes Shortcut directly from a key equivalent character and modifiers.
+    ///
+    /// - Parameters:
+    ///   - keyEquivalent: The key equivalent character.
+    ///   - modifiers: The modifier flags.
+    /// - Note: This initializer accepts the Fn key while the others not.
+    public init(_ keyEquivalent: Character, modifiers: NSEvent.ModifierFlags) {
+        
+        self.keyEquivalent = Self.menuKeyEquivalent(for: String(keyEquivalent))
+        self.modifiers = modifiers
+    }
+    
+    
+    /// Initializes Shortcut from a special key and modifiers.
+    ///
+    /// - Parameters:
+    ///   - specialKey: The special key.
+    ///   - modifiers: The modifier flags.
     public init(_ specialKey: NSEvent.SpecialKey, modifiers: NSEvent.ModifierFlags) {
         
         self.keyEquivalent = Self.menuKeyEquivalent(for: specialKey)
@@ -64,62 +82,102 @@ public struct Shortcut: Sendable {
     
     /// Initializes Shortcut from a stored string.
     ///
+    /// - Note: Uses the Cocoa key-binding notation. A leading backslash after the modifiers quotes the key string.
+    ///
     /// - Parameter keySpecChars: The storable representation.
     public init?(keySpecChars: String) {
         
-        guard let keyEquivalent = keySpecChars.last else { return nil }
+        guard !keySpecChars.isEmpty else { return nil }
         
-        let modifierCharacters = keySpecChars.dropLast()
-        let modifiers = ModifierKey.validCases
+        // Keep a final modifier character as a key for compatibility with older CotEditor settings.
+        let keySpecCharCandidates = ModifierKey.keySpecCases.map(\.keySpecChar)
+        let modifierCharacters = keySpecChars.unicodeScalars.dropLast().prefix(while: keySpecCharCandidates.contains)
+        var keyEquivalent = String(keySpecChars.unicodeScalars.dropFirst(modifierCharacters.count))
+        if keyEquivalent.first == "\\", keyEquivalent.count > 1 {
+            keyEquivalent.removeFirst()
+        }
+        let modifiers = ModifierKey.keySpecCases
             .filter { modifierCharacters.contains($0.keySpecChar) }
             .mask
         
-        self.keyEquivalent = Self.menuKeyEquivalent(for: String(keyEquivalent))
-        self.modifiers = modifiers
+        self.init(keyEquivalent, modifiers: modifiers)
     }
     
     
     /// Initializes Shortcut from a display representation.
     ///
+    /// - Note: Display symbols can be ambiguous; preserve the original shortcut when editing an existing value.
+    ///
     /// - Parameter string: The shortcut string to display in GUI.
     public init?(symbolRepresentation string: String) {
         
-        let components = string.split(whereSeparator: \.isWhitespace)
+        var keySymbol = string[...]
+        var modifiers: NSEvent.ModifierFlags = []
         
-        guard let lastSymbol = components.last, !lastSymbol.isEmpty else { return nil }
+        while let modifier = ModifierKey.displayCases.first(where: { keySymbol.hasPrefix($0.symbol) }) {
+            let remainder = keySymbol.dropFirst(modifier.symbol.count)
+            guard remainder.first?.isWhitespace == true else { break }
+            modifiers.insert(modifier.mask)
+            keySymbol = remainder.dropFirst()
+        }
         
-        let keyEquivalent = Self.menuKeyEquivalent(forSymbol: String(lastSymbol)) ?? lastSymbol.lowercased()
+        guard !keySymbol.isEmpty else { return nil }
         
-        let modifierCharacters = components.dropLast().joined()
-        let modifiers = ModifierKey.validCases
-            .filter { modifierCharacters.contains($0.symbol) }
-            .mask
+        let keyEquivalent = Self.menuKeyEquivalent(forSymbol: String(keySymbol))
+            ?? ((keySymbol.count == 1) ? keySymbol.lowercased() : String(keySymbol))
         
-        self.keyEquivalent = keyEquivalent
-        self.modifiers = modifiers
+        self.init(keyEquivalent, modifiers: modifiers)
     }
     
     
     /// Initializes Shortcut from a key down event.
+    ///
+    /// - Note: The Fn modifier that function keys carry by themselves is removed.
     ///
     /// - Parameter event: The key down event.
     public init?(keyDownEvent event: NSEvent) {
         
         assert(event.type == .keyDown)
         
+        self.init(charactersIgnoringModifiers: event.charactersIgnoringModifiers, specialKey: event.specialKey, modifierFlags: event.modifierFlags)
+    }
+    
+    
+    /// Initializes Shortcut from the properties of a key down event.
+    ///
+    /// - Note: The Fn modifier that function keys carry by themselves is removed.
+    ///
+    /// - Parameters:
+    ///   - charactersIgnoringModifiers: The characters of the key, applying only Shift.
+    ///   - specialKey: The special key of the event.
+    ///   - modifierFlags: The modifier flags of the event.
+    init?(charactersIgnoringModifiers: String?, specialKey: NSEvent.SpecialKey?, modifierFlags: NSEvent.ModifierFlags) {
+        
         guard
-            let charactersIgnoringModifiers = event.charactersIgnoringModifiers,
-            charactersIgnoringModifiers.count == 1
+            let charactersIgnoringModifiers,
+            !charactersIgnoringModifiers.isEmpty
         else { return nil }
         
         // correct deletion keys for the NSMenuItem key equivalent
-        let keyEquivalent = event.specialKey.map(Self.menuKeyEquivalent(for:)) ?? charactersIgnoringModifiers
+        let keyEquivalent = if charactersIgnoringModifiers.unicodeScalars.count == 1,
+                               let specialKey
+        {
+            Self.menuKeyEquivalent(for: specialKey)
+        } else {
+            charactersIgnoringModifiers
+        }
         
         // remove unwanted Shift
-        let ignoresShift = "`~!@#$%^&()_{}|\":<>?=/*-+.'".contains(keyEquivalent)
-        let modifiers = event.modifierFlags
-            .intersection(ModifierKey.allCases.mask)
+        let ignoresShift = keyEquivalent.count == 1 && "`~!@#$%^&()_{}|\":<>?=/*-+.'".contains(keyEquivalent)
+        
+        // remove Fn that function keys, including navigation keys, carry by themselves
+        // -> AppKit reserves the Unicode range U+F700...U+F8FF for these keys.
+        let ignoresFunction = specialKey.map { (0xF700...0xF8FF).contains($0.rawValue) } ?? false
+        
+        let modifiers = modifierFlags
+            .intersection(ModifierKey.displayCases.mask)
             .subtracting(ignoresShift ? .shift : [])
+            .subtracting(ignoresFunction ? .function : [])
         
         self.keyEquivalent = keyEquivalent
         self.modifiers = modifiers
@@ -128,14 +186,20 @@ public struct Shortcut: Sendable {
     
     // MARK: Public Methods
     
-    /// The unique string to store in plist.
+    /// The Cocoa key-binding string to store in plist.
     public var keySpecChars: String {
         
         let shortcut = self.normalized
-        let modifierCharacters = ModifierKey.validCases
+        let modifierCharacters = ModifierKey.keySpecCases
             .filter { shortcut.modifiers.contains($0.mask) }
-            .map(\.keySpecChar)
+            .map { String($0.keySpecChar) }
             .joined()
+        
+        if let first = shortcut.keyEquivalent.unicodeScalars.first,
+           ModifierKey.keySpecCases.contains(where: { $0.keySpecChar == first }) || first == "\\"
+        {
+            return modifierCharacters + "\\" + shortcut.keyEquivalent
+        }
         
         return modifierCharacters + shortcut.keyEquivalent
     }
@@ -150,11 +214,28 @@ public struct Shortcut: Sendable {
     }
     
     
-    /// Whether key combination is valid for a shortcut.
-    public var isValid: Bool {
+    /// The shortcut string for assistive technologies, such as VoiceOver.
+    ///
+    /// The string is marked to be spoken with punctuation, such as the comma key.
+    public var accessibilityLabel: AttributedString {
+        
+        let shortcut = self.normalized
+        let modifierLabels = ModifierKey.displayCases
+            .filter { shortcut.modifiers.contains($0.mask) }
+            .map(\.accessibilityLabel)
+        
+        var label = AttributedString((modifierLabels + [shortcut.keyEquivalentAccessibilityLabel]).joined(separator: " "))
+        label.accessibilitySpeechIncludesPunctuation = true
+        
+        return label
+    }
+    
+    
+    /// Whether the key combination meets the basic requirements for shortcut assignment.
+    public var isAssignable: Bool {
         
         guard
-            self.keyEquivalent.count == 1,
+            !self.keyEquivalent.isEmpty,
             !self.modifiers.contains(.function)
         else { return false }
         
@@ -164,14 +245,14 @@ public struct Shortcut: Sendable {
         
         guard !self.modifiers.isEmpty else { return false }
         
-        return self.modifiers.isSubset(of: ModifierKey.validCases.mask)
+        return self.modifiers.isSubset(of: [.control, .option, .shift, .command])
     }
     
     
     /// Modifier key strings to display.
     public var modifierSymbols: [String] {
         
-        ModifierKey.allCases
+        ModifierKey.displayCases
             .filter { self.modifiers.contains($0.mask) }
             .map(\.symbol)
     }
@@ -180,7 +261,7 @@ public struct Shortcut: Sendable {
     /// The SF Symbol names for modifier keys to display.
     public var modifierSymbolNames: [String] {
         
-        ModifierKey.allCases
+        ModifierKey.displayCases
             .filter { self.modifiers.contains($0.mask) }
             .map(\.symbolName)
     }
@@ -189,25 +270,51 @@ public struct Shortcut: Sendable {
     /// The key equivalent to display.
     public var keyEquivalentSymbol: String {
         
-        guard let scalar = self.keyEquivalent.unicodeScalars.first else { return "" }
+        let scalars = self.keyEquivalent.unicodeScalars
         
-        return Self.keyEquivalentSymbols[scalar] ?? String(scalar).uppercased()
+        guard
+            scalars.count == 1,
+            let scalar = scalars.first,
+            let symbol = Self.keyEquivalentSymbols[scalar]
+        else { return self.keyEquivalent.uppercased() }
+        
+        return symbol
     }
     
     
     /// The SF Symbol name for key equivalent, if exists.
     public var keyEquivalentSymbolName: String? {
         
-        guard let scalar = self.keyEquivalent.unicodeScalars.first else { return nil }
+        let scalars = self.keyEquivalent.unicodeScalars
+        
+        guard scalars.count == 1, let scalar = scalars.first else { return nil }
         
         return Self.keyEquivalentSymbolNames[scalar]
+    }
+    
+    
+    /// The key equivalent for assistive technologies.
+    private var keyEquivalentAccessibilityLabel: String {
+        
+        let scalars = self.keyEquivalent.unicodeScalars
+        
+        guard
+            scalars.count == 1,
+            let scalar = scalars.first,
+            let label = Self.keyEquivalentAccessibilityLabels[scalar]
+        else { return self.keyEquivalentSymbol }
+        
+        return label
     }
     
     
     /// The normalized Shortcut by preferring to use the Shift key rather than an upper key equivalent character.
     ///
     /// According to the AppKit's specification, Command-Shift-c and Command-C should be considered to be identical.
+    /// Multi-character key strings retain their original case and modifiers.
     public var normalized: Self {
+        
+        guard self.keyEquivalent.count == 1 else { return self }
         
         let needsShift = self.keyEquivalent.last?.isUppercase == true
         
@@ -384,7 +491,8 @@ public struct Shortcut: Sendable {
         .f33: "F33",
         .f34: "F34",
         .f35: "F35",
-        .space: String(localized: "Space", bundle: .module, comment: "keyboard key name"),
+        .space: String(localized: "SpecialKey.space.label",
+                       defaultValue: "Space", bundle: .module, comment: "keyboard key name to display"),
         .mic: "🎤︎",  // U+1F3A4, U+FE0E
     ].mapKeys(\.unicodeScalar)
     
@@ -414,6 +522,71 @@ public struct Shortcut: Sendable {
         .help: "questionmark.circle",
         .escape: "escape",
         .mic: "mic",
+    ].mapKeys(\.unicodeScalar)
+    
+    
+    private static let keyEquivalentAccessibilityLabels: [Unicode.Scalar: String] = [
+        NSEvent.SpecialKey
+        .backspace:
+            String(localized: "SpecialKey.backspace.accessibilityLabel",
+                   defaultValue: "Delete", bundle: .module),
+        .carriageReturn:
+            String(localized: "SpecialKey.carriageReturn.accessibilityLabel",
+                   defaultValue: "Return", bundle: .module),
+        .newline:
+            String(localized: "SpecialKey.carriageReturn.accessibilityLabel",
+                   defaultValue: "Return", bundle: .module),
+        .enter:
+            String(localized: "SpecialKey.enter.accessibilityLabel",
+                   defaultValue: "Enter", bundle: .module),
+        .delete:
+            String(localized: "SpecialKey.deleteForward.accessibilityLabel",
+                   defaultValue: "Forward Delete", bundle: .module),
+        .deleteForward:
+            String(localized: "SpecialKey.deleteForward.accessibilityLabel",
+                   defaultValue: "Forward Delete", bundle: .module),
+        .tab:
+            String(localized: "SpecialKey.tab.accessibilityLabel",
+                   defaultValue: "Tab", bundle: .module),
+        .backTab:
+            String(localized: "SpecialKey.tab.accessibilityLabel",
+                   defaultValue: "Tab", bundle: .module),
+        .upArrow:
+            String(localized: "SpecialKey.upArrow.accessibilityLabel",
+                   defaultValue: "Up Arrow", bundle: .module),
+        .downArrow:
+            String(localized: "SpecialKey.downArrow.accessibilityLabel",
+                   defaultValue: "Down Arrow", bundle: .module),
+        .leftArrow:
+            String(localized: "SpecialKey.leftArrow.accessibilityLabel",
+                   defaultValue: "Left Arrow", bundle: .module),
+        .rightArrow:
+            String(localized: "SpecialKey.rightArrow.accessibilityLabel",
+                   defaultValue: "Right Arrow", bundle: .module),
+        .pageUp:
+            String(localized: "SpecialKey.pageUp.accessibilityLabel",
+                   defaultValue: "Page Up", bundle: .module),
+        .pageDown:
+            String(localized: "SpecialKey.pageDown.accessibilityLabel",
+                   defaultValue: "Page Down", bundle: .module),
+        .home:
+            String(localized: "SpecialKey.home.accessibilityLabel",
+                   defaultValue: "Home", bundle: .module),
+        .end:
+            String(localized: "SpecialKey.end.accessibilityLabel",
+                   defaultValue: "End", bundle: .module),
+        .clearDisplay:
+            String(localized: "SpecialKey.clearDisplay.accessibilityLabel",
+                   defaultValue: "Clear", bundle: .module),
+        .clearLine:
+            String(localized: "SpecialKey.clearDisplay.accessibilityLabel",
+                   defaultValue: "Clear", bundle: .module),
+        .help:
+            String(localized: "SpecialKey.help.accessibilityLabel",
+                   defaultValue: "Help", bundle: .module),
+        .escape:
+            String(localized: "SpecialKey.escape.accessibilityLabel",
+                   defaultValue: "Escape", bundle: .module),
     ].mapKeys(\.unicodeScalar)
 }
 
@@ -495,9 +668,14 @@ private extension Dictionary {
     ///
     /// - Parameter transform: A closure that transforms a key. Every transformed key must be unique.
     /// - Returns: A dictionary containing transformed keys and the values of this dictionary.
-    func mapKeys<T>(_ transform: (Key) throws -> T) rethrows -> [T: Value] {
+    /// - Throws: An error thrown by `transform`.
+    func mapKeys<T, E: Error>(_ transform: (Key) throws(E) -> T) throws(E) -> [T: Value] {
         
-        try self.reduce(into: [:]) { $0[try transform($1.key)] = $1.value }
+        var result: [T: Value] = [:]
+        for (key, value) in self {
+            result[try transform(key)] = value
+        }
+        return result
     }
     
     

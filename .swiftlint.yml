@@ -28,7 +28,6 @@ opt_in_rules:
   - last_where
   - legacy_multiple
   - let_var_whitespace
-  - local_doc_comment
   - lower_acl_than_parent
   - multiline_function_chains
   - multiline_parameters
@@ -85,7 +84,7 @@ vertical_whitespace:
   max_empty_lines: 2
 
 file_length:
-  warning: 2000
+  warning: 2200
 
 line_length:
   warning: 1000

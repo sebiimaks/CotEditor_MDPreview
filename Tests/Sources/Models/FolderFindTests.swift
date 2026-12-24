@@ -37,7 +37,7 @@ import UniformTypeIdentifiers
     @Test(.timeLimit(.minutes(1)))
     func findUpdatesStateWithSummary() async throws {
         
-        let rootURL = try Self.makeTemporaryDirectory()
+        let rootURL = try FileManager.default.makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: rootURL) }
         
         try Data("needle\nhay\n".utf8).write(to: rootURL.appending(path: "a.txt"))
@@ -65,32 +65,37 @@ import UniformTypeIdentifiers
     
     
     @Test(.timeLimit(.minutes(1)))
-    func removeResultUpdatesStateWithSummary() async throws {
+    func removeResultsUpdatesStateWithSummary() async throws {
         
-        let rootURL = try Self.makeTemporaryDirectory()
+        let rootURL = try FileManager.default.makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: rootURL) }
         
-        try Data("needle\nneedle\n".utf8).write(to: rootURL.appending(path: "a.txt"))
+        try Data("needle\nneedle\nneedle\n".utf8).write(to: rootURL.appending(path: "a.txt"))
         
         let model = try Self.makeModel(rootURL: rootURL)
         model.find(findString: "needle", usesRegularExpression: false, ignoresCase: false, includesHiddenFiles: false)
         
         let summary = try await Self.finishedSummary(from: model)
         let file = try #require(summary.files.first)
-        let match = try #require(file.matches.first)
+        try #require(file.matches.count == 3)
         
-        model.removeResult(for: .match(fileID: file.id, matchID: match.id))
+        model.removeResults(for: [
+            .match(fileID: file.id, matchID: file.matches[0].id),
+            .match(fileID: file.id, matchID: file.matches[2].id),
+        ])
         
         switch model.state {
             case .finished(let summary):
                 #expect(summary.metrics.matchCount == 1)
-                #expect(summary.files.first?.matches.count == 1)
+                #expect(summary.files.first?.matches == [file.matches[1]])
             default:
                 Issue.record("Unexpected state: \(model.state)")
                 throw WaitError.unexpectedState
         }
+        #expect(model.result(for: .match(fileID: file.id, matchID: file.matches[0].id)) == nil)
+        #expect(model.result(for: .match(fileID: file.id, matchID: file.matches[1].id))?.match == file.matches[1])
         
-        model.removeResult(for: .file(file.id))
+        model.removeResults(for: [.file(file.id)])
         
         switch model.state {
             case .finished(let summary):
@@ -106,7 +111,7 @@ import UniformTypeIdentifiers
     @Test(.timeLimit(.minutes(1)))
     func editingIndependentDocumentUpdatesMatchRanges() async throws {
         
-        let rootURL = try Self.makeTemporaryDirectory()
+        let rootURL = try FileManager.default.makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: rootURL) }
         
         let fileURL = rootURL.appending(path: "a.txt").standardizedFileURL
@@ -116,30 +121,48 @@ import UniformTypeIdentifiers
         model.find(findString: "needle", usesRegularExpression: false, ignoresCase: false, includesHiddenFiles: false)
         
         let summary = try await Self.finishedSummary(from: model)
-        #expect(summary.files.first?.matches.map(\.range) == [NSRange(location: 4, length: 6)])
+        let file = try #require(summary.files.first)
+        let match = try #require(file.matches.first)
+        let id = FolderFind.ResultID.match(fileID: file.id, matchID: match.id)
+        #expect(match.range == NSRange(location: 4, length: 6))
+        #expect(model.result(for: id)?.match?.range == NSRange(location: 4, length: 6))
         
         // edit the file in a document that is not part of the directory document
-        let document = try Document(contentsOf: fileURL, ofType: UTType.plainText.identifier)
+        let document = try TextDocument(contentsOf: fileURL, ofType: UTType.plainText.identifier)
         NSDocumentController.shared.addDocument(document)
         defer { document.close() }
         
         document.textStorage.replaceCharacters(in: NSRange(location: 0, length: 0), with: "!!")
         
-        for await state in Observations({ model.state }) {
-            guard
-                case .finished(let updated) = state,
-                updated.files.first?.matches.map(\.range) == [NSRange(location: 6, length: 6)]
-            else { continue }
-            
-            break
+        // the live result follows the edit while the displayed results stay unchanged
+        while model.result(for: id)?.match?.range != NSRange(location: 6, length: 6) {
+            try await Task.sleep(for: .milliseconds(10))
         }
+        #expect(model.state == .finished(summary))
+    }
+    
+    
+    @Test(.timeLimit(.minutes(1)))
+    func regularExpressionAnchorsMatchLines() async throws {
+        
+        let rootURL = try FileManager.default.makeTemporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: rootURL) }
+        
+        try Data("import a\nimport b\n".utf8).write(to: rootURL.appending(path: "a.txt"))
+        
+        let model = try Self.makeModel(rootURL: rootURL)
+        model.find(findString: "^import", usesRegularExpression: true, ignoresCase: false, includesHiddenFiles: false)
+        
+        let summary = try await Self.finishedSummary(from: model)
+        
+        #expect(summary.metrics.matchCount == 2)
     }
     
     
     @Test(.timeLimit(.minutes(1)))
     func invalidRegularExpressionFails() async throws {
         
-        let rootURL = try Self.makeTemporaryDirectory()
+        let rootURL = try FileManager.default.makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: rootURL) }
         
         try Data("needle\n".utf8).write(to: rootURL.appending(path: "a.txt"))
@@ -240,19 +263,6 @@ import UniformTypeIdentifiers
         }
         
         throw WaitError.unexpectedState
-    }
-    
-    
-    /// Creates a temporary directory for a test.
-    ///
-    /// - Returns: The created directory URL.
-    private static func makeTemporaryDirectory() throws -> URL {
-        
-        let url = FileManager.default.temporaryDirectory
-            .appending(path: UUID().uuidString, directoryHint: .isDirectory)
-        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-        
-        return url
     }
 }
 

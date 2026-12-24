@@ -83,6 +83,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -98,6 +99,23 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         // register dragged type
         self.tableView?.registerForDraggedTypes([.row])
         self.tableView?.setDraggingSourceOperationMask([.delete], forLocal: false)
+        
+        let contextMenu = NSMenu()
+        contextMenu.items = [
+            NSMenuItem(title: String(localized: "Action.moveUp.label", defaultValue: "Move Up"),
+                       action: #selector(moveRulesUp), keyEquivalent: ""),
+            NSMenuItem(title: String(localized: "Action.moveDown.label", defaultValue: "Move Down"),
+                       action: #selector(moveRulesDown), keyEquivalent: ""),
+        ]
+        for item in contextMenu.items {
+            item.target = self
+        }
+        self.tableView?.menu = contextMenu
+        
+        // set accessibility label to blank or abbreviated columns
+        for column in self.tableView?.tableColumns ?? [] where column.headerToolTip != nil {
+            column.headerCell.setAccessibilityLabel(column.headerToolTip)
+        }
         
         self.addRemoveButton?.setToolTip(String(localized: "Action.add.tooltip", defaultValue: "Add new item"), forSegment: 0)
         self.addRemoveButton?.setToolTip(String(localized: "Action.delete.tooltip", defaultValue: "Delete selected items"), forSegment: 1)
@@ -136,6 +154,10 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         switch item.action {
             case #selector(batchReplaceAll):
                 return self.client?.isEditable == true
+            case #selector(moveRulesUp):
+                return self.canMoveRules(at: self.clickedRows, down: false)
+            case #selector(moveRulesDown):
+                return self.canMoveRules(at: self.clickedRows, down: true)
             case nil:
                 return false
             default:
@@ -189,6 +211,20 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
         if self.definition.replacements.isEmpty {
             self.add(nil)
         }
+    }
+    
+    
+    /// Moves the clicked rules up by one row.
+    @IBAction func moveRulesUp(_ sender: Any?) {
+        
+        self.moveRules(at: self.clickedRows, down: false)
+    }
+    
+    
+    /// Moves the clicked rules down by one row.
+    @IBAction func moveRulesDown(_ sender: Any?) {
+        
+        self.moveRules(at: self.clickedRows, down: true)
     }
     
     
@@ -293,6 +329,24 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
+    /// Commits the cell being edited, keeping the focus in the table.
+    private func endEditing() {
+        
+        guard let window = self.viewIfLoaded?.window else { return }
+        
+        window.discardMarkedTextIfNeeded()
+        
+        guard
+            let tableView = self.tableView,
+            let fieldEditor = window.firstResponder as? NSTextView,
+            let textField = fieldEditor.delegate as? NSTextField,
+            textField.isDescendant(of: tableView)
+        else { return }
+        
+        window.makeFirstResponder(tableView)
+    }
+    
+    
     /// Notifies the update to delegate.
     private func notifyUpdate() {
         
@@ -328,6 +382,48 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
     }
     
     
+    /// The rows of the rules the context menu targets.
+    private var clickedRows: IndexSet {
+        
+        guard let tableView = self.tableView, tableView.clickedRow >= 0 else { return [] }
+        
+        return tableView.selectedRowIndexes.contains(tableView.clickedRow)
+            ? tableView.selectedRowIndexes
+            : [tableView.clickedRow]
+    }
+    
+    
+    /// Returns whether the rules at the given rows can be moved by one row.
+    ///
+    /// - Parameters:
+    ///   - rows: The rows of the rules to move.
+    ///   - down: Whether to move the rules down instead of up.
+    /// - Returns: `true` if the rules can be moved.
+    private func canMoveRules(at rows: IndexSet, down: Bool) -> Bool {
+        
+        guard let row = down ? rows.last : rows.first else { return false }
+        
+        return self.definition.replacements.indices.contains(down ? row + 1 : row - 1)
+    }
+    
+    
+    /// Moves the rules at the given rows by one row, keeping their order.
+    ///
+    /// - Parameters:
+    ///   - rows: The rows of the rules to move.
+    ///   - down: Whether to move the rules down instead of up.
+    private func moveRules(at rows: IndexSet, down: Bool) {
+        
+        self.endEditing()
+        
+        guard self.canMoveRules(at: rows, down: down) else { return }
+        
+        let destinationRows = IndexSet(rows.map { down ? $0 + 1 : $0 - 1 })
+        
+        self.moveReplacements(from: rows, to: destinationRows)
+    }
+    
+    
     /// Validates the availability of the remove button.
     private func invalidateRemoveButton() {
         
@@ -351,7 +447,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
                 target.removeReplacements(at: rowIndexes)
             }
             if !undoManager.isUndoing {
-                undoManager.setActionName(String(localized: "Insert Rule", table: "MultipleReplace", comment: "action name"))
+                undoManager.setActionName(String(localized: "Insert Rule", table: "MultipleReplace", comment: "verb; undo action name"))
             }
         }
         
@@ -379,7 +475,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
                 target.insertReplacements(replacements, at: rowIndexes)
             }
             if !undoManager.isUndoing {
-                undoManager.setActionName(String(localized: "Delete Rules", table: "MultipleReplace", comment: "action name"))
+                undoManager.setActionName(String(localized: "Delete Rules", table: "MultipleReplace", comment: "verb; undo action name"))
             }
         }
         
@@ -411,7 +507,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
                 target.updateReplacements(replacements, at: rowIndexes)
             }
             if !undoManager.isUndoing {
-                undoManager.setActionName(String(localized: "Edit Rule", table: "MultipleReplace", comment: "action name"))
+                undoManager.setActionName(String(localized: "Edit Rule", table: "MultipleReplace", comment: "verb; undo action name"))
             }
         }
         
@@ -446,7 +542,7 @@ final class MultipleReplaceViewController: NSViewController, NSUserInterfaceVali
                 target.moveReplacements(from: destinationRows, to: sourceRows)
             }
             if !undoManager.isUndoing {
-                undoManager.setActionName(String(localized: "Move Rules", table: "MultipleReplace", comment: "action name"))
+                undoManager.setActionName(String(localized: "Move Rules", table: "MultipleReplace", comment: "verb; undo action name"))
             }
         }
         
@@ -616,6 +712,9 @@ extension MultipleReplaceViewController: NSTableViewDelegate {
                 return replacement
             }
         
+        // -> Text fields send the action also when the editing ends without changes.
+        guard replacements != self.definition.replacements.elements(at: rowIndexes) else { return }
+        
         self.updateReplacements(replacements, at: rowIndexes)
     }
 }
@@ -659,7 +758,7 @@ extension MultipleReplaceViewController: NSTableViewDataSource {
         // obtain original rows from pasteboard
         guard let sourceRows = info.draggingPasteboard.rows else { return false }
         
-        let destinationRow = row - sourceRows.count(in: 0...row)  // real insertion point after removing items to move
+        let destinationRow = row - sourceRows.count(in: 0..<row)  // real insertion point after removing items to move
         let destinationRows = IndexSet(destinationRow..<(destinationRow + sourceRows.count))
         
         self.moveReplacements(from: sourceRows, to: destinationRows)
@@ -680,16 +779,6 @@ extension MultipleReplaceViewController: NSTableViewDataSource {
             default:
                 break
         }
-    }
-}
-
-
-private extension NSViewController {
-    
-    /// Safely ends the current editing.
-    final func endEditing() {
-        
-        self.viewIfLoaded?.window?.discardMarkedTextIfNeeded()
     }
 }
 

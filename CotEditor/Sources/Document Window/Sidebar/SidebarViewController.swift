@@ -52,6 +52,7 @@ final class SidebarViewController: SidebarTabViewController {
     }
     
     
+    @available(*, unavailable)
     required init?(coder: NSCoder) {
         
         fatalError("init(coder:) has not been implemented")
@@ -75,7 +76,7 @@ final class SidebarViewController: SidebarTabViewController {
         // set accessibility
         self.view.setAccessibilityElement(true)
         self.view.setAccessibilityRole(.group)
-        self.view.setAccessibilityLabel(String(localized: "Sidebar", table: "Document", comment: "accessibility label"))
+        self.view.setAccessibilityLabel(String(localized: "Sidebar", comment: "accessibility label"))
     }
 }
 
@@ -90,7 +91,8 @@ extension SidebarPane {
                        defaultValue: "File Browser", table: "Document")
             case .find:
                 String(localized: "SidebarPane.find.label",
-                       defaultValue: "Folder Find", table: "Document")
+                       defaultValue: "Folder Find", table: "Document",
+                       comment: "noun; feature searching for text in documents within a folder")
         }
     }
 }
@@ -107,7 +109,7 @@ private extension SidebarPane {
     }
     
     
-    @MainActor func viewController(document: DirectoryDocument) -> sending NSViewController {
+    @MainActor func viewController(document: DirectoryDocument) -> NSViewController {
         
         switch self {
             case .fileBrowser:

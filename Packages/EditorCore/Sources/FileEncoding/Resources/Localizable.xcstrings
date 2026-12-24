@@ -4,12 +4,6 @@
     "%@ with BOM" : {
       "comment" : "encoding name for UTF-8 with BOM (%@ is the system localized name for UTF-8)",
       "localizations" : {
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ с BOM"
-          }
-        },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
@@ -38,6 +32,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ avec BOM"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BOM के साथ %@"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ BOM-mal"
           }
         },
         "it" : {
@@ -86,6 +92,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "BOM ile %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ з BOM"
           }
         },
         "zh-Hans" : {
