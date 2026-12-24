@@ -40,7 +40,9 @@ This fork adds an optional native Markdown preview while retaining the CotEditor
 
 The Markdown preview now uses CotEditor’s new text document model. Opening a Markdown file or switching files in a folder immediately updates the preview button beside the syntax selector. The preview stays separate from the editor splits so toggling it preserves the active editor and the split controls in the status bar.
 
-This update also brings [upstream changes](CHANGELOG.md) including EditorConfig support and Git change indicators. When upgrading from a build earlier than 844, CotEditor resets the document toolbar layout to accommodate the updated controls.
+Opening a file from Finder that is already open in a folder window now selects it in that window. This keeps the editor and its preview controls together. Other [upstream changes](CHANGELOG.md) include EditorConfig support and Git change indicators.
+
+When upgrading from a build earlier than 844, CotEditor resets the document toolbar layout to accommodate the updated controls.
 
 </details>
 

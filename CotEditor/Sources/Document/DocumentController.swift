@@ -48,8 +48,6 @@ protocol AdditionalDocumentPreparing: NSDocument {
     
     // MARK: Private Properties
     
-    private var deferredDocuments: [TextDocument]?  // non-nil while replacing a transient document
-    
     private var mainWindowObserver: AnyCancellable?
     private var fileDocumentObserver: AnyCancellable?
     private var syntaxObserver: Task<Void, Never>?
@@ -102,76 +100,19 @@ protocol AdditionalDocumentPreparing: NSDocument {
             return try await super.openDocument(withContentsOf: url, display: displayDocument)
         }
         
-        // obtain transient document if exists
-        let transientDocument: TextDocument?
-        if let document = self.transientDocument,
-           document.windowForSheet?.attachedSheet == nil
-        {
-            document.isTransient = false
-            self.deferredDocuments = []
-            transientDocument = document
-        } else {
-            transientDocument = nil
-        }
+        let (openedDocument, documentWasAlreadyOpen) = try await super.openDocument(withContentsOf: url, display: false)
         
-        let document: NSDocument
-        let documentWasAlreadyOpen: Bool
-        do {
-            (document, documentWasAlreadyOpen) = try await super.openDocument(withContentsOf: url, display: false)
-        } catch {
-            if let transientDocument {
-                // check the transient document is still intact
-                // -> The user may have edited the transient document while the file was being loaded.
-                if transientDocument.textStorage.length == 0 {
-                    if let document = self.deferredDocuments?.first {
-                        self.deferredDocuments?.removeFirst()
-                        self.replaceTransientDocument(transientDocument, with: document)
-                        document.makeWindowControllers()
-                        document.showWindows()
-                    } else {
-                        // restore the reserved transient document when the opening flow failed
-                        transientDocument.isTransient = true
-                    }
-                }
-                self.displayDeferredDocuments()
-            }
-            throw error
-        }
+        guard displayDocument else { return (openedDocument, documentWasAlreadyOpen) }
+        
+        // show the file already opened in a folder window there
+        let document = try await self.showInFolderWindow(openedDocument) ?? openedDocument
         
         if let document = document as? TextDocument {
-            if let transientDocument {
-                // check the transient document is still intact
-                // -> The user may have edited the transient document while the file was being loaded.
-                if transientDocument.textStorage.length == 0 {
-                    self.replaceTransientDocument(transientDocument, with: document)
-                }
-                if displayDocument {
-                    document.makeWindowControllers()
-                    document.showWindows()
-                }
-                
-                self.displayDeferredDocuments()
-                
-            } else if displayDocument {
-                if self.deferredDocuments != nil {
-                    // defer displaying this document, because the transient document has not yet been replaced
-                    self.deferredDocuments?.append(document)
-                } else {
-                    // display the document immediately, because the transient document has been replaced
-                    document.makeWindowControllers()
-                    document.showWindows()
-                }
-            }
-            
+            self.display(document)
         } else {
             assertionFailure("The opened document should be a TextDocument.")
-            
-            transientDocument?.isTransient = true
-            self.displayDeferredDocuments()
-            if displayDocument {
-                document.makeWindowControllers()
-                document.showWindows()
-            }
+            document.makeWindowControllers()
+            document.showWindows()
         }
         
         return (document, documentWasAlreadyOpen)
@@ -179,6 +120,9 @@ protocol AdditionalDocumentPreparing: NSDocument {
     
     
     override func openUntitledDocumentAndDisplay(_ displayDocument: Bool) throws -> NSDocument {
+        
+        // keep the transient document when the user creates another new document
+        self.transientDocument?.isTransient = false
         
         let document = try super.openUntitledDocumentAndDisplay(displayDocument)
         
@@ -233,16 +177,6 @@ protocol AdditionalDocumentPreparing: NSDocument {
     }
     
     
-    override func addDocument(_ document: NSDocument) {
-        
-        // clear the first document's transient status when a second document is added
-        // -> This happens when the user selects "New" when a transient document already exists.
-        self.transientDocument?.isTransient = false
-        
-        super.addDocument(document)
-    }
-    
-    
     override func beginOpenPanel(_ openPanel: NSOpenPanel, forTypes inTypes: [String]?) async -> Int {
         
         let model = OpenPanelModel(fileEncodings: EncodingManager.shared.fileEncodings)
@@ -262,18 +196,6 @@ protocol AdditionalDocumentPreparing: NSDocument {
         }
         
         return result
-    }
-    
-    
-    override func closeAllDocuments(withDelegate delegate: Any?, didCloseAllSelector: Selector?, contextInfo: UnsafeMutableRawPointer?) {
-        
-        guard (NSApp.delegate as? AppDelegate)?.needsRelaunch == true else {
-            return super.closeAllDocuments(withDelegate: delegate, didCloseAllSelector: didCloseAllSelector, contextInfo: contextInfo)
-        }
-        
-        let context = DelegateContext(delegate: delegate, selector: didCloseAllSelector, contextInfo: contextInfo)
-        
-        super.closeAllDocuments(withDelegate: self, didCloseAllSelector: #selector(documentController(_:didCloseAll:contextInfo:)), contextInfo: bridgeWrapped(context))
     }
     
     
@@ -343,13 +265,7 @@ protocol AdditionalDocumentPreparing: NSDocument {
     /// - Returns: Returns the new TextDocument object.
     @discardableResult func openUntitledDocument(content: String, title: String? = nil) throws -> TextDocument {
         
-        let document: TextDocument = if let transientDocument,
-                                        transientDocument.windowForSheet?.attachedSheet == nil
-        {
-            transientDocument
-        } else {
-            try self.openUntitledDocumentAndDisplay(false) as! TextDocument
-        }
+        let document = try self.transientDocument ?? self.openUntitledDocumentAndDisplay(false) as! TextDocument
         
         if !content.isEmpty {
             document.textStorage.replaceCharacters(in: document.textStorage.range, with: content)
@@ -377,22 +293,8 @@ protocol AdditionalDocumentPreparing: NSDocument {
     /// - Parameter document: The document to add and display.
     func addDocumentAndDisplay(_ document: TextDocument) {
         
-        // obtain the transient document before adding because adding clears the transient status
-        let transientDocument: TextDocument? = if let transientDocument = self.transientDocument,
-                                                  transientDocument.windowForSheet?.attachedSheet == nil
-        {
-            transientDocument
-        } else {
-            nil
-        }
-        
         self.addDocument(document)
-        
-        if let transientDocument {
-            self.replaceTransientDocument(transientDocument, with: document)
-        }
-        document.makeWindowControllers()
-        document.showWindows()
+        self.display(document)
     }
     
     
@@ -433,17 +335,49 @@ protocol AdditionalDocumentPreparing: NSDocument {
     
     // MARK: Private Methods
     
-    /// Transient document to be replaced or `nil`.
+    /// The transient document to be replaced, or `nil` if it is not available.
     private var transientDocument: TextDocument? {
         
+        self.documents
+            .compactMap { $0 as? TextDocument }
+            .first { $0.isTransient && $0.textStorage.length == 0 && $0.windowForSheet?.attachedSheet == nil }
+    }
+    
+    
+    /// Displays the given document, replacing the transient document if available.
+    ///
+    /// - Parameters:
+    ///   - document: The document to display.
+    private func display(_ document: TextDocument) {
+        
+        if document.windowController == nil {
+            if let transientDocument {
+                self.replaceTransientDocument(transientDocument, with: document)
+            }
+            document.makeWindowControllers()
+        }
+        document.showWindows()
+    }
+    
+    
+    /// Shows the given document in the folder window if it is already opened there.
+    ///
+    /// - Parameters:
+    ///   - document: The document to show.
+    /// - Returns: The document shown in the folder window, or `nil` if the document is not a member of any folder document.
+    /// - Throws: `CocoaError(.userCancelled)` if the document could not be shown as text.
+    private func showInFolderWindow(_ document: NSDocument) async throws -> TextDocument? {
+        
         guard
-            self.documents.count == 1,
-            let document = self.documents.first as? TextDocument,
-            document.isTransient,
-            document.textStorage.length == 0
+            let member = document as? DataDocument,
+            let directoryDocument = self.documents
+                .compactMap({ $0 as? DirectoryDocument })
+                .first(where: { $0.documents.contains(member) })
         else { return nil }
         
-        return document
+        guard let textDocument = await directoryDocument.showAsText(member) else { throw CocoaError(.userCancelled) }
+        
+        return textDocument
     }
     
     
@@ -509,38 +443,6 @@ protocol AdditionalDocumentPreparing: NSDocument {
         {
             throw DocumentOpeningError(.tooLarge(size: Int64(fileSize)), url: url)
         }
-    }
-    
-    
-    /// Callback from document after calling `closeAllDocuments(withDelegate:didCloseAllSelector:contextInfo)`.
-    ///
-    /// - Parameters:
-    ///   - documentController: The sender.
-    ///   - didCloseAll: The flag if the sender close all documents.
-    ///   - contextInfo: The context info.
-    @objc private func documentController(_ documentController: NSDocumentController, didCloseAll: Bool, contextInfo: UnsafeMutableRawPointer) {
-        
-        // cancel relaunching
-        if !didCloseAll {
-            (NSApp.delegate as? AppDelegate)?.needsRelaunch = false
-        }
-        
-        // manually invoke the original delegate method
-        let context: DelegateContext = bridgeUnwrapped(contextInfo)
-        context.perform(from: self, flag: didCloseAll)
-    }
-    
-    
-    /// Displays all documents deferred while replacing a transient document.
-    private func displayDeferredDocuments() {
-        
-        guard let deferredDocuments else { return }
-        
-        for deferredDocument in deferredDocuments {
-            deferredDocument.makeWindowControllers()
-            deferredDocument.showWindows()
-        }
-        self.deferredDocuments = nil
     }
 }
 
